@@ -1,7 +1,16 @@
+# Fintools
 
+Fintools is a financial planning tool that helps investors estimate when they can reach their financial goals based on their investments, interest rates, and target passive income.
+
+We use AIUP (Artificial Intelligence Unified Process) by Simon Martinelli to guide the development and management, through Use Cases and executable specifications.
+
+To handle the tasks and project management, we use Backlog.md.
+
+Every task should follow the Backlog.md workflow and guidelines, ensuring that it is properly created, executed, and finalized using the `backlog` CLI commands linked to requirements, glossary, entities, use cases, and other relevant project artifacts.
 
 <!-- BACKLOG.MD GUIDELINES START -->
 <!-- backlog.md-instructions-version: 1.57.4 -->
+
 <CRITICAL_INSTRUCTION>
 
 ## Backlog.md Workflow
@@ -13,6 +22,7 @@ This project uses Backlog.md for task and project management.
 Use the overview to decide whether to search, read, create, or update Backlog tasks.
 
 Before task lifecycle actions, read the matching detailed guide:
+
 - `backlog instructions task-creation` before creating or splitting tasks
 - `backlog instructions task-execution` before planning, changing status or assignee, adding a plan or implementation notes, or implementing task work
 - `backlog instructions task-finalization` before checking acceptance criteria, writing final summaries, or moving tasks to terminal statuses
@@ -22,4 +32,5 @@ Use `backlog <command> --help` before running unfamiliar commands. Help shows op
 Do not edit Backlog task, draft, document, decision, or milestone markdown files directly. Use the `backlog` CLI so metadata, relationships, and history stay consistent.
 
 </CRITICAL_INSTRUCTION>
+
 <!-- BACKLOG.MD GUIDELINES END -->
