@@ -14,9 +14,9 @@ retirementInvestor --> UC002
 retirementInvestor --> UC001
 
 note right of UC002
-  Ends with the option to transfer the
-  required capital as the target amount
-  of UC-001 (FR-006).
+  The investor copies the required capital
+  (FR-009) and pastes it as the target
+  amount of UC-001.
 end note
 
 @enduml

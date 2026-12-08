@@ -19,3 +19,4 @@
 | Required Capital                | The capital that pays the target monthly passive income at the annual dividend yield: target monthly passive income × 12 ÷ annual dividend yield.          | Required Amount, Nest Egg      |
 | Estimate Notice                 | The statement, shown with every result, that the result is an estimate under the assumptions of Fintools and not investment advice.                       | Disclaimer                     |
 | Reference Formula               | The spreadsheet formula against which every calculation of Fintools is verified, one for the required capital and one for the time to target.             |                                |
+| Shareable Link                  | The page address of a calculator whose query string holds the inputs of the investor's last calculation request, valid or not; each calculator has its own; opening it restores those inputs and calculates again. |                                |

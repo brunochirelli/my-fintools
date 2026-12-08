@@ -6,65 +6,75 @@
 **Use Case Name:** Calculate Time to Target  
 **Primary Actor:** Investor Saving for an Asset, Investor Planning for Retirement  
 **Goal:** The investor learns how many months it takes to reach a target amount at a given annual interest rate, monthly investment and initial amount, so that they can plan around that date.  
-**Trigger:** The investor asks for the time to target, or transfers the required capital from UC-002.  
+**Trigger:** The investor asks for the time to target, or opens a shareable link of the time-to-target calculator.  
 **Status:** Draft  
 
-**Requirements:** [FR-001, FR-002, FR-003, FR-004, FR-007, FR-008, NFR-002, NFR-005, NFR-006, NFR-007, C-003, C-005, C-006](../requirements.md)
+**Requirements:** [FR-001, FR-002, FR-003, FR-004, FR-007, FR-008, FR-010, NFR-002, NFR-005, NFR-006, NFR-007, C-003, C-005, C-006](../requirements.md)
 
 ## Preconditions
 
-- The time-to-target calculator is open in the investor's browser.
+_None._
 
 ## Main Success Scenario
 
-1. The investor enters the annual interest rate, the target amount, the monthly investment and the initial amount.
-2. The investor requests the calculation.
-3. The system checks every input against BR-001.
-4. The system converts the annual interest rate to the monthly interest rate (BR-002) and calculates the time to target (BR-003).
-5. The system shows the time to target in years and months and as total months (BR-006), together with the estimate notice (BR-007).
+1. The investor opens the time-to-target calculator.
+2. The investor enters the annual interest rate, the target amount, the monthly investment and the initial amount.
+3. The investor requests the calculation.
+4. The system puts the four inputs into the page address (BR-008).
+5. The system checks every input against BR-001.
+6. The system converts the annual interest rate to the monthly interest rate (BR-002) and calculates the time to target (BR-003).
+7. The system shows the time to target in years and months and as total months (BR-006), together with the estimate notice (BR-007).
 
 ## Alternative Flows
 
-### A1: Target Amount Transferred from UC-002
+### A1: Shareable Link Opened
 
-**Trigger:** The investor transferred the required capital from UC-002 (step 1)  
+**Trigger:** The investor opens a shareable link of the time-to-target calculator (step 1)  
 **Flow:**
 
-1. The system pre-fills the target amount with the transferred required capital and keeps the other inputs the investor already entered (BR-008).
-2. The investor enters the missing inputs and may change any input, the transferred target amount included.
-3. Use case continues at step 2.
+1. The system fills the four inputs from the page address (BR-008).
+2. Use case continues at step 5.
 
 ### A2: Invalid Input
 
-**Trigger:** One or more inputs break BR-001 (step 3)  
+**Trigger:** One or more inputs break BR-001 (step 5)  
 **Flow:**
 
 1. The system marks each invalid input at its field with a message that names the problem.
-2. The system shows no time to target.
+2. The system shows no time to target; the page address keeps the inputs as entered (BR-008).
 3. The investor corrects the marked inputs.
-4. Use case continues at step 2.
+4. Use case continues at step 3.
 
 ### A3: Target Already Reached
 
-**Trigger:** The initial amount is equal to or greater than the target amount (step 4)  
+**Trigger:** The initial amount is equal to or greater than the target amount (step 6)  
 **Flow:**
 
-1. The system shows a time to target of 0 months and states that the investor already holds the target amount (BR-004), together with the estimate notice (BR-007).
+1. The system shows a time to target of "0 meses" and states that the investor already holds the target amount (BR-004), together with the estimate notice (BR-007).
 2. Use case ends.
 
 ### A4: Target Not Reached Within the Calculation Horizon
 
-**Trigger:** The invested amount does not reach the target amount within the calculation horizon (step 4)  
+**Trigger:** The invested amount does not reach the target amount within the calculation horizon (step 6)  
 **Flow:**
 
 1. The system states that the target amount is not reached within 100 years and shows no time to target (BR-005), together with the estimate notice (BR-007).
 2. Use case ends.
+
+### A5: Input Changed After a Result
+
+**Trigger:** The investor changes an input while a result is shown (step 7)  
+**Flow:**
+
+1. The system clears the result and the inputs from the page address (BR-009).
+2. Use case continues at step 3.
 
 ## Postconditions
 
 ### Success Postconditions
 
 - The investor sees the time to target for the entered inputs in years and months and as total months, with the estimate notice.
+- The page address holds the inputs of this calculation, so that opening it shows the same time to target.
 
 ### Failure Postconditions
 
@@ -74,7 +84,7 @@ _None — the use case changes no data._
 
 ### BR-001: Valid Inputs
 
-All four inputs are required and numeric. The annual interest rate is a percentage of 0% or more with at most 2 decimal places. The target amount is greater than R$ 0,00. The monthly investment and the initial amount are R$ 0,00 or more. Every amount has at most 2 decimal places.
+All four inputs are required. Every input accepts digits only and is formatted while the investor types, with the last two digits as the decimal places: amounts in reais ("123456789" shows "1.234.567,89") and the annual interest rate as a percentage ("1250" shows "12,50%"). Any other character typed or pasted is dropped, and the last two digits of a pasted value are always the decimal places: a copied required capital (UC-002 BR-005) pastes as the target amount, and a pasted "500000" becomes R$ 5.000,00. The annual interest rate is 0% or more. The target amount is greater than R$ 0,00. The monthly investment and the initial amount are R$ 0,00 or more. No input has an upper limit.
 
 ### BR-002: Monthly Interest Rate
 
@@ -86,7 +96,7 @@ The invested amount starts at the initial amount at month 0. At the end of each 
 
 ### BR-004: Target Already Reached
 
-When the initial amount is equal to or greater than the target amount, the time to target is 0 months.
+When the initial amount is equal to or greater than the target amount, the time to target is 0 months, shown as "0 meses".
 
 ### BR-005: Calculation Horizon
 
@@ -94,12 +104,16 @@ The calculation horizon is 1,200 months (100 years). When the invested amount do
 
 ### BR-006: Display of the Time to Target
 
-Years are the time to target divided by 12, rounded down; months are the remainder. Both are shown in Portuguese (Brazil) with singular and plural forms, followed by the total months, e.g. "12 anos e 3 meses (147 meses)" or "1 ano e 1 mês (13 meses)". A part that is 0 is left out ("2 anos (24 meses)"). A time to target under 12 months is shown as months only, without the total ("5 meses"). A time to target of 0 months follows A3.
+Years are the time to target divided by 12, rounded down; months are the remainder. Both are shown in Portuguese (Brazil) with singular and plural forms, followed by the total months, e.g. "12 anos e 3 meses (147 meses)" or "1 ano e 1 mês (13 meses)". A part that is 0 is left out ("2 anos (24 meses)"). A time to target under 12 months is shown as months only, without the total ("5 meses"). A time to target of 0 months follows BR-004.
 
 ### BR-007: Estimate Notice
 
 Every result of this use case — a time to target, an already reached target, or a target not reached within the calculation horizon — is shown with the estimate notice.
 
-### BR-008: Transferred Target Amount
+### BR-008: Shareable Link
 
-The transferred required capital only pre-fills the target amount. The investor can change it, like every other input, at any time before or after a calculation.
+Each time the investor requests a calculation, before the inputs are checked, the query string of the page address takes the annual interest rate, the target amount, the monthly investment and the initial amount as entered, valid or not, and nothing else. Opening that address fills the four inputs and calculates without a further request by the investor. A link with a missing or invalid input opens with that input marked as in A2 and no result.
+
+### BR-009: Cleared Result
+
+When the investor changes an input after a result is shown — a time to target, an already reached target, or a target not reached within the calculation horizon — the result and the inputs in the page address are cleared until the next calculation. A result is never shown next to inputs it was not calculated from.

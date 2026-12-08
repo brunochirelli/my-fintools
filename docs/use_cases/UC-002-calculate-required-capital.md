@@ -6,48 +6,67 @@
 **Use Case Name:** Calculate Required Capital  
 **Primary Actor:** Investor Planning for Retirement  
 **Goal:** The investor learns the required capital that pays a target monthly passive income at a given annual dividend yield, so that they know how much capital they must accumulate.  
-**Trigger:** The investor asks for the required capital.  
+**Trigger:** The investor asks for the required capital, or opens a shareable link of the required-capital calculator.  
 **Status:** Draft  
 
-**Requirements:** [FR-005, FR-006, FR-007, FR-008, NFR-001, NFR-005, NFR-006, NFR-007, C-003, C-005, C-006](../requirements.md)
+**Requirements:** [FR-005, FR-007, FR-008, FR-009, FR-010, NFR-001, NFR-005, NFR-006, NFR-007, C-003, C-005, C-006](../requirements.md)
 
 ## Preconditions
 
-- The required-capital calculator is open in the investor's browser.
+_None._
 
 ## Main Success Scenario
 
-1. The investor enters the annual dividend yield and the target monthly passive income.
-2. The investor requests the calculation.
-3. The system checks both inputs against BR-001.
-4. The system calculates the required capital (BR-002).
-5. The system shows the required capital (BR-003), together with the estimate notice (BR-004), and offers to transfer it to the time-to-target calculator.
+1. The investor opens the required-capital calculator.
+2. The investor enters the annual dividend yield and the target monthly passive income.
+3. The investor requests the calculation.
+4. The system puts both inputs into the page address (BR-006).
+5. The system checks both inputs against BR-001.
+6. The system calculates the required capital (BR-002).
+7. The system shows the required capital (BR-003) with the estimate notice (BR-004) and the option to copy it.
 
 ## Alternative Flows
 
-### A1: Invalid Input
+### A1: Shareable Link Opened
 
-**Trigger:** One or both inputs break BR-001 (step 3)  
+**Trigger:** The investor opens a shareable link of the required-capital calculator (step 1)  
+**Flow:**
+
+1. The system fills the annual dividend yield and the target monthly passive income from the page address (BR-006).
+2. Use case continues at step 5.
+
+### A2: Invalid Input
+
+**Trigger:** One or both inputs break BR-001 (step 5)  
 **Flow:**
 
 1. The system marks each invalid input at its field with a message that names the problem.
-2. The system shows no required capital.
+2. The system shows no required capital; the page address keeps the inputs as entered (BR-006).
 3. The investor corrects the marked inputs.
-4. Use case continues at step 2.
+4. Use case continues at step 3.
 
-### A2: Transfer Required Capital
+### A3: Copy Required Capital
 
-**Trigger:** The investor chooses to transfer the required capital (step 5)  
+**Trigger:** The investor copies the required capital (step 7)  
 **Flow:**
 
-1. The system opens the time-to-target calculator with its target amount pre-filled with the required capital as shown (BR-005).
-2. Use case ends; the investor continues with UC-001.
+1. The system copies the required capital in the format of BR-005 and confirms that it was copied.
+2. Use case ends.
+
+### A4: Input Changed After a Result
+
+**Trigger:** The investor changes an input while a required capital is shown (step 7)  
+**Flow:**
+
+1. The system clears the required capital, the option to copy it, and the inputs from the page address (BR-007).
+2. Use case continues at step 3.
 
 ## Postconditions
 
 ### Success Postconditions
 
 - The investor sees the required capital for the entered inputs, with the estimate notice.
+- The page address holds the inputs of this calculation, so that opening it shows the same required capital.
 
 ### Failure Postconditions
 
@@ -57,7 +76,7 @@ _None — the use case changes no data._
 
 ### BR-001: Valid Inputs
 
-Both inputs are required and numeric. The annual dividend yield is a percentage greater than 0% with at most 2 decimal places. The target monthly passive income is greater than R$ 0,00 with at most 2 decimal places. No input has an upper limit.
+Both inputs are required. They accept digits only and are formatted while the investor types, as in UC-001 BR-001: the target monthly passive income in reais ("500000" shows "5.000,00") and the annual dividend yield as a percentage ("600" shows "6,00%"). The annual dividend yield is greater than 0%. The target monthly passive income is greater than R$ 0,00. No input has an upper limit.
 
 ### BR-002: Required Capital
 
@@ -71,6 +90,14 @@ The required capital is rounded to the nearest centavo, half up, and shown in th
 
 Every required capital this use case shows is shown with the estimate notice.
 
-### BR-005: Transferred Value
+### BR-005: Copied Value
 
-The value transferred to the time-to-target calculator is the required capital as shown, rounded to the centavo (BR-003). It only pre-fills the target amount; the investor can change it in UC-001 (UC-001 BR-008).
+The copied value is the required capital as shown, rounded to the centavo (BR-003), written with a decimal comma and without currency symbol or thousands separators, e.g. "1234567,89". It pastes as the target amount of UC-001 or as a number into a pt-BR spreadsheet.
+
+### BR-006: Shareable Link
+
+Each time the investor requests a calculation, before the inputs are checked, the query string of the page address takes the annual dividend yield and the target monthly passive income as entered, valid or not, and nothing else. Opening that address fills both inputs and calculates the required capital without a further request by the investor. A link with a missing or invalid input opens with that input marked as in A2 and no result.
+
+### BR-007: Cleared Result
+
+When the investor changes an input after a required capital is shown, the required capital, the option to copy it, and the inputs in the page address are cleared until the next calculation. A required capital is never shown next to inputs it was not calculated from.

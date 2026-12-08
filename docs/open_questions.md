@@ -222,3 +222,47 @@ can shift the time to target by a month at the edge.
 **Answer:** keep assumed  
 **Answered by:** Bruno Chirelli, 2026-12-08  
 **Resolved in:** UC-002 BR-005  
+
+## OQ-017: What does a shareable link hold, and when does it change?
+
+**Element:** FR-010  
+**Raised by:** /requirements, 2026-12-08  
+**Blocking:** No  
+**Status:** Resolved  
+**Assumed:** Each calculator has its own shareable link with only its own inputs; the page address changes after each successful calculation, not while the investor types; a link with invalid or missing inputs opens the calculator with those inputs marked as invalid input and no result.  
+
+Readings: (a) as assumed; (b) the address changes on every keystroke; (c) one link holds the inputs of both calculators.
+
+**Answer:** change the query string when the calculation starts  
+**Answered by:** Bruno Chirelli, 2026-12-08  
+**Resolved in:** FR-010, Glossary: Shareable Link  
+
+## OQ-018: In which formats are amounts accepted?
+
+**Element:** UC-001 BR-001  
+**Raised by:** /use-case-spec, 2026-12-08  
+**Blocking:** No  
+**Status:** Resolved  
+**Assumed:** Amounts are accepted with a decimal comma, with or without thousands dots ("1234567,89" and "1.234.567,89"); "R$" and a decimal point are not accepted.  
+
+The copied required capital (UC-002 BR-005) must paste as the target amount. Readings: (a) as assumed; (b) also accept
+"R$" in front, so a value copied from the screen pastes too; (c) also accept a decimal point.
+
+**Answer:** just numbers, the input will format as typed  
+**Answered by:** Bruno Chirelli, 2026-12-08  
+**Resolved in:** UC-001 BR-001  
+
+## OQ-019: Does the annual interest rate format as typed, and how is a pasted whole number read?
+
+**Element:** UC-001 BR-001  
+**Raised by:** /use-case-spec, 2026-12-08  
+**Blocking:** No  
+**Status:** Resolved  
+**Assumed:** The annual interest rate formats as typed like the amounts ("1250" shows "12,50%"). A pasted value keeps only its digits, and the last two are always read as decimals, so a pasted "500000" becomes R$ 5.000,00.  
+
+The answer to OQ-018 ("just numbers, the input will format as typed") names no field. Readings: (a) as assumed;
+(b) the rate field takes digits and a decimal comma; (c) a pasted value without a decimal comma is read as whole reais.
+
+**Answer:** keep assumed  
+**Answered by:** Bruno Chirelli, 2026-12-08  
+**Resolved in:** UC-001 BR-001  
