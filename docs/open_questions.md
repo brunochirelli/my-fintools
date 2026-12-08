@@ -1,0 +1,152 @@
+# Open Questions
+
+Questions about the specification that the specification does not answer yet. A question is `Resolved` only when
+the answer is in the specification itself; **Resolved in** names where. Resolved and withdrawn questions stay as
+history.
+
+## OQ-001: When are monthly investments added, and how is a partial month counted in the time to target?
+
+**Element:** FR-001  
+**Raised by:** /requirements, 2026-12-08  
+**Blocking:** No  
+**Status:** Resolved  
+**Assumed:** The initial amount is invested at month 0; each monthly investment is added at the end of its month, after that month's interest; the time to target is the first whole month at whose end the invested amount is at least the target amount (a partial month rounds up).  
+
+The vision asks for accuracy "to the month" against the reference formula but does not say how the spreadsheet
+counts. Readings: (a) end-of-month investment, round up, as assumed; (b) start-of-month investment (spreadsheet
+PMT type 1); (c) fractional months from NPER, rounded to the nearest month. Each reading can shift the result by one
+month. The use cases are to define the unreachable and already-reached targets.
+
+**Answer:** keep assumed  
+**Answered by:** Bruno Chirelli, 2026-12-08  
+**Resolved in:** Glossary: Monthly Investment, Glossary: Initial Amount, Glossary: Time to Target  
+
+## OQ-002: How many reference cases verify the required capital, and who provides them?
+
+**Element:** NFR-001  
+**Raised by:** /requirements, 2026-12-08  
+**Blocking:** No  
+**Status:** Resolved  
+**Assumed:** At least 50 reference cases taken from the reference spreadsheet, compared to R$ 0,01.  
+
+The vision demands accuracy "to the cent" but sets no size for the test set.
+
+**Answer:** it's a not real constraint is just estimatives, preciser the better, but it's not blocker  
+**Answered by:** Bruno Chirelli, 2026-12-08 (confirmed: keep accuracy to R$ 0,01, drop the minimum of 50 cases)  
+**Resolved in:** NFR-001  
+
+## OQ-003: How many reference cases verify the time to target, and who provides them?
+
+**Element:** NFR-002  
+**Raised by:** /requirements, 2026-12-08  
+**Blocking:** No  
+**Status:** Resolved  
+**Assumed:** At least 50 reference cases taken from the reference spreadsheet, compared to the month.  
+
+The vision demands accuracy "to the month" but sets no size for the test set.
+
+**Answer:** no need  
+**Answered by:** Bruno Chirelli, 2026-12-08  
+**Resolved in:** NFR-002  
+
+## OQ-004: Which response time must a result meet?
+
+**Element:** NFR-003  
+**Raised by:** /requirements, 2026-12-08  
+**Blocking:** No  
+**Status:** Resolved  
+**Assumed:** 95% of results within 1 second, on a mid-range smartphone on 4G.  
+
+The vision says Fintools answers "in seconds" without a number.
+
+**Answer:** remove this constraint, the calculation will be made at the browser, no external system is in place.  
+**Answered by:** Bruno Chirelli, 2026-12-08  
+**Resolved in:** NFR-003  
+
+## OQ-005: How is the under-one-minute goal measured?
+
+**Element:** NFR-004  
+**Raised by:** /requirements, 2026-12-08  
+**Blocking:** No  
+**Status:** Resolved  
+**Assumed:** A test with at least 5 first-time investors, at least 4 of whom finish both calculators in under 60 seconds.  
+
+The vision sets the one-minute goal but not who is measured or what share must pass.
+
+**Answer:** other requirement that can be removed, no need to check under 1 min.  
+**Answered by:** Bruno Chirelli, 2026-12-08  
+**Resolved in:** NFR-004  
+
+## OQ-006: Which smallest screen width must be supported?
+
+**Element:** NFR-005  
+**Raised by:** /requirements, 2026-12-08  
+**Blocking:** No  
+**Status:** Resolved  
+**Assumed:** 360 CSS pixels, the common width of small Android phones.  
+
+**Answer:** keep assumed  
+**Answered by:** Bruno Chirelli, 2026-12-08  
+**Resolved in:** NFR-005  
+
+## OQ-007: Which accessibility level applies?
+
+**Element:** NFR-006  
+**Raised by:** /requirements, 2026-12-08  
+**Blocking:** No  
+**Status:** Resolved  
+**Assumed:** WCAG 2.1 level AA, Medium priority.  
+
+The vision does not mention accessibility.
+
+**Answer:** Accessibility just for the keyboard navigation, add it as constraint too, but ignore the color.  
+**Answered by:** Bruno Chirelli, 2026-12-08  
+**Resolved in:** NFR-006, C-008  
+
+## OQ-008: Which minimum TLS version applies?
+
+**Element:** NFR-008  
+**Raised by:** /requirements, 2026-12-08  
+**Blocking:** No  
+**Status:** Resolved  
+**Assumed:** TLS 1.2 or higher, with HTTP redirected to HTTPS.  
+
+**Answer:** Keep HTTPS: served only over HTTPS with TLS 1.2 or newer, HTTP redirected.  
+**Answered by:** Bruno Chirelli, 2026-12-08  
+**Resolved in:** NFR-008  
+
+## OQ-009: Which browsers must be supported?
+
+**Element:** C-002  
+**Raised by:** /requirements, 2026-12-08  
+**Blocking:** No  
+**Status:** Resolved  
+**Assumed:** The latest 2 versions of Chrome, Safari, Firefox and Edge, desktop and mobile.  
+
+**Answer:** Keep assumed  
+**Answered by:** Bruno Chirelli, 2026-12-08  
+**Resolved in:** C-002  
+
+## OQ-010: Does a regulation govern the "not advice" statement?
+
+**Element:** C-007  
+**Raised by:** /requirements, 2026-12-08  
+**Blocking:** No  
+**Status:** Resolved  
+**Assumed:** No regulation is cited; the constraint is a Business decision of the vision. If Fintools must comply with a CVM rule on investment recommendations, C-007 becomes Regulatory with that rule as its Source.  
+
+**Answer:** It's private, but yes, it's better to be safe then sorry.  
+**Answered by:** Bruno Chirelli, 2026-12-08  
+**Resolved in:** C-007  
+
+## OQ-011: Which input values besides empty, non-numeric and negative are rejected?
+
+**Element:** FR-008  
+**Raised by:** /requirements, 2026-12-08  
+**Blocking:** No  
+**Status:** Resolved  
+**Assumed:** An annual dividend yield of 0% is also rejected (the required capital would divide by zero); an annual interest rate of 0% is accepted. Upper limits are left to the use cases.  
+
+**Answer:** keep assumed  
+**Answered by:** Bruno Chirelli, 2026-12-08  
+**Resolved in:** FR-008  

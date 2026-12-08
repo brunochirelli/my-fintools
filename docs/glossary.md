@@ -1,0 +1,20 @@
+# Glossary
+
+| Term                            | Definition                                                                                                                                                | Avoid                          |
+|---------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------|
+| Investor                        | A person who uses Fintools to plan toward a financial goal, either retirement on passive income or the purchase of a specific asset.                      | Customer, Client               |
+| Investor Planning for Retirement | An investor whose goal is to live on a target monthly passive income; uses both calculators in sequence.                                                 |                                |
+| Investor Saving for an Asset    | An investor whose goal is to accumulate the price of a specific asset, such as a house, a car or a business; uses the time-to-target calculator.          |                                |
+| Time-to-Target Calculator       | The calculator that turns an annual interest rate, a target amount, a monthly investment and an initial amount into a time to target.                      |                                |
+| Required-Capital Calculator     | The calculator that turns an annual dividend yield and a target monthly passive income into the required capital.                                         |                                |
+| Annual Interest Rate            | The yearly percentage return the investor expects on invested money; constant over the whole period.                                                       | Return Rate, Annual Return     |
+| Monthly Interest Rate           | The compound-equivalent of the annual interest rate for one month, (1 + annual interest rate)^(1/12) − 1; derived, never entered by the investor.          |                                |
+| Target Amount                   | The amount the investor wants to reach: the price of an asset, or the required capital.                                                                   | Goal Amount                    |
+| Monthly Investment              | The fixed amount the investor adds at the end of every month of the period, after that month's interest.                                                                                          | Contribution, Deposit          |
+| Initial Amount                  | The amount the investor already holds invested at the start of the period, before the first month.                                                                                    | Principal, Starting Balance    |
+| Time to Target                  | The number of whole months until the invested amount first reaches the target amount, shown in years and months and as total months.                      | Payback Period                 |
+| Annual Dividend Yield           | The yearly percentage of capital paid out as dividends; constant over the whole period.                                                                   | Dividend Rate                  |
+| Target Monthly Passive Income   | The income per month the investor wants to receive from dividends without working.                                                                        |                                |
+| Required Capital                | The capital that pays the target monthly passive income at the annual dividend yield: target monthly passive income × 12 ÷ annual dividend yield.          | Required Amount, Nest Egg      |
+| Estimate Notice                 | The statement, shown with every result, that the result is an estimate under the assumptions of Fintools and not investment advice.                       | Disclaimer                     |
+| Reference Formula               | The spreadsheet formula against which every calculation of Fintools is verified, one for the required capital and one for the time to target.             |                                |

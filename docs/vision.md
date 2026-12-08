@@ -46,7 +46,6 @@ Together they turn a goal ("I want to live on dividends" or "I want to buy this 
 
 - An investor can answer "when can I retire?" or "when can I buy this asset?" without opening a spreadsheet.
 - Zero reported calculation errors against the reference formulas.
-- Investors who use the required-capital calculator go on to use the time-to-target calculator with that value.
 
 ## Decisions
 
