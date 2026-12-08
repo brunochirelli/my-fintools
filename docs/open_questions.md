@@ -150,3 +150,45 @@ The vision does not mention accessibility.
 **Answer:** keep assumed  
 **Answered by:** Bruno Chirelli, 2026-12-08  
 **Resolved in:** FR-008  
+
+## OQ-012: Which limits apply to the inputs beyond the minimums?
+
+**Element:** UC-001 BR-001  
+**Raised by:** /use-case-spec, 2026-12-08  
+**Blocking:** No  
+**Status:** Resolved  
+**Assumed:** Rates and amounts take at most 2 decimal places; there is no upper limit on any input.  
+
+The requirements reject empty, non-numeric and negative inputs and leave the other limits to the use cases.
+Readings: (a) no upper limit, as assumed; (b) an upper limit such as 100% a year for the annual interest rate or
+R$ 1.000.000.000,00 for the amounts, to catch typing errors.
+
+**Answer:** keep assumed  
+**Answered by:** Bruno Chirelli, 2026-12-08  
+**Resolved in:** UC-001 BR-001  
+
+## OQ-013: What happens to inputs the investor already entered when the required capital is transferred?
+
+**Element:** UC-001 A1  
+**Raised by:** /use-case-spec, 2026-12-08  
+**Blocking:** No  
+**Status:** Resolved  
+**Assumed:** Only the target amount is replaced; the annual interest rate, monthly investment and initial amount the investor already entered on the open page are kept.  
+
+Readings: (a) keep the other inputs, as assumed; (b) clear them, so every transfer starts a fresh calculation.
+
+**Answer:** It's just a facilitating to pre fill the input, investor can change whenever he wants  
+**Answered by:** Bruno Chirelli, 2026-12-08  
+**Resolved in:** UC-001 BR-008  
+
+## OQ-014: How is the time to target worded on screen?
+
+**Element:** UC-001 BR-006  
+**Raised by:** /use-case-spec, 2026-12-08  
+**Blocking:** No  
+**Status:** Resolved  
+**Assumed:** "12 anos e 3 meses (147 meses)"; a part that is 0 is left out; under 12 months only the months are shown ("5 meses").  
+
+**Answer:** keep assumed  
+**Answered by:** Bruno Chirelli, 2026-12-08  
+**Resolved in:** UC-001 BR-006  
