@@ -1,0 +1,22 @@
+@startuml Use Cases Overview
+left to right direction
+
+actor "Investor Saving for an Asset" as assetInvestor
+actor "Investor Planning for Retirement" as retirementInvestor
+
+rectangle "Fintools" {
+    usecase "UC-001\nCalculate Time to Target" as UC001
+    usecase "UC-002\nCalculate Required Capital" as UC002
+}
+
+assetInvestor --> UC001
+retirementInvestor --> UC002
+retirementInvestor --> UC001
+
+note right of UC002
+  Ends with the option to transfer the
+  required capital as the target amount
+  of UC-001 (FR-006).
+end note
+
+@enduml
