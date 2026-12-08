@@ -192,3 +192,33 @@ Readings: (a) keep the other inputs, as assumed; (b) clear them, so every transf
 **Answer:** keep assumed  
 **Answered by:** Bruno Chirelli, 2026-12-08  
 **Resolved in:** UC-001 BR-006  
+
+## OQ-015: How is the required capital rounded?
+
+**Element:** UC-002 BR-003  
+**Raised by:** /use-case-spec, 2026-12-08  
+**Blocking:** No  
+**Status:** Resolved  
+**Assumed:** To the nearest centavo, half up, as the spreadsheet function ARRED (ROUND) does.  
+
+NFR-001 requires a match to R$ 0,01 against the reference formula. Readings: (a) half up, as assumed; (b) up to the
+next centavo, so the capital is never too small; (c) half to even.
+
+**Answer:** keep assumed  
+**Answered by:** Bruno Chirelli, 2026-12-08  
+**Resolved in:** UC-002 BR-003  
+
+## OQ-016: Which value is transferred to the time-to-target calculator?
+
+**Element:** UC-002 BR-005  
+**Raised by:** /use-case-spec, 2026-12-08  
+**Blocking:** No  
+**Status:** Resolved  
+**Assumed:** The required capital as shown, rounded to the centavo.  
+
+Readings: (a) the shown value, as assumed, which the investor can check on screen; (b) the unrounded value, which
+can shift the time to target by a month at the edge.
+
+**Answer:** keep assumed  
+**Answered by:** Bruno Chirelli, 2026-12-08  
+**Resolved in:** UC-002 BR-005  
