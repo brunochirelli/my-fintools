@@ -18,7 +18,7 @@ _None._
 ## Main Success Scenario
 
 1. The investor opens the time-to-target calculator.
-2. The investor enters the annual interest rate, the target amount, the monthly investment and the initial amount.
+2. The investor enters the annual interest rate, the target amount (BR-010), the monthly investment and the initial amount.
 3. The investor requests the calculation.
 4. The system puts the four inputs into the page address (BR-008).
 5. The system checks every input against BR-001.
@@ -116,4 +116,8 @@ Each time the investor requests a calculation, before the inputs are checked, th
 
 ### BR-009: Cleared Result
 
-When the investor changes an input after a result is shown — a time to target, an already reached target, or a target not reached within the calculation horizon — the result and the inputs in the page address are cleared until the next calculation. A result is never shown next to inputs it was not calculated from.
+When the investor changes an input after a result is shown — a time to target, an already reached target, or a target not reached within the calculation horizon — the result and the inputs in the page address are cleared until the next calculation. A result is never shown next to inputs it was not calculated from, and earlier results are not kept for comparison: the calculator shows one result at a time.
+
+### BR-010: Target Amount
+
+The investor enters the target amount from their own estimate. The system does not derive it from an asset price, a down payment or inflation. The investor planning for retirement can paste the required capital of UC-002 as the target amount (BR-001).

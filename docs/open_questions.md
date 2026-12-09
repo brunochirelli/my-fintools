@@ -266,3 +266,36 @@ The answer to OQ-018 ("just numbers, the input will format as typed") names no f
 **Answer:** keep assumed  
 **Answered by:** Bruno Chirelli, 2026-12-08  
 **Resolved in:** UC-001 BR-001  
+
+## OQ-020: Can the investor compare scenarios, or does changing an input always clear the result?
+
+**Element:** UC-001 BR-009  
+**Raised by:** Bruno Chirelli, 2026-12-09  
+**Blocking:** No  
+**Status:** Resolved  
+
+BR-009 clears the result as soon as an input changes, and UC-002 BR-007 does the same for the required capital; the
+answer applies to both. Planning around a date often means trying different numbers ("what if I invest R$ 500 more a
+month?"), and a cleared result makes the investor remember the previous one. Readings: (a) as specified, one result at
+a time; (b) keep the previous result visible, marked as calculated from other inputs, next to the new one; (c) a
+saved list of scenarios to compare side by side.
+
+**Answer:** No for now  
+**Answered by:** Bruno Chirelli, 2026-12-09  
+**Resolved in:** UC-001 BR-009, UC-002 BR-007  
+
+## OQ-021: Where does the asset investor's target amount come from?
+
+**Element:** UC-001 step 2  
+**Raised by:** Bruno Chirelli, 2026-12-09  
+**Blocking:** No  
+**Status:** Resolved  
+
+The investor saving for an asset starts with no calculator that produces the target amount, unlike the retirement
+investor, who copies it from UC-002. Readings: (a) as specified, the investor types the asset's price as they know it;
+(b) the system helps build the amount, for example a down payment as a share of the price; (c) the price is
+adjusted for inflation up to the target date.
+
+**Answer:** Investor will place the value from his own conception  
+**Answered by:** Bruno Chirelli, 2026-12-09  
+**Resolved in:** UC-001 BR-010  
