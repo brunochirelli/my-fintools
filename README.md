@@ -1,0 +1,25 @@
+# Fintools
+
+Estimate when you reach a financial goal: the capital a target passive income needs, and the time to reach a
+target amount. Everything runs in the browser. See [docs/vision.md](docs/vision.md).
+
+## Run
+
+Requires Node.js 22 or later.
+
+```sh
+npm install
+npm run dev
+```
+
+The app runs at http://localhost:5173.
+
+## Test and build
+
+| Purpose                  | Command         |
+|--------------------------|-----------------|
+| Unit and component tests | `npm test`      |
+| Production build         | `npm run build` |
+
+The stack, the layers and every command are recorded in [docs/architecture/stack.md](docs/architecture/stack.md).
+The reason for this stack is in [ADR-001](docs/architecture/decisions/ADR-001-static-react-spa-with-in-browser-calculation-module.md).
