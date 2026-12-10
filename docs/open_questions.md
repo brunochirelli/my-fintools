@@ -330,3 +330,20 @@ non-numeric or negative value can only arrive through a shareable link. The answ
 **Answer:** keep assumed  
 **Answered by:** Bruno Chirelli, 2026-12-10  
 **Resolved in:** UC-001 BR-001, UC-002 BR-001  
+
+## OQ-024: How is the estimate notice of the required capital worded?
+
+**Element:** UC-002 BR-004  
+**Raised by:** /use-case-spec, 2026-12-10  
+**Blocking:** No  
+**Status:** Resolved  
+**Assumed:** "Estimativa com base nos valores informados, considerando rendimento de dividendos constante, sem inflação, impostos ou taxas. Não é recomendação de investimento."  
+
+BR-004 used the notice of UC-001 BR-007, which names a constant monthly investment ("aporte mensal"). The required
+capital uses no monthly investment, so the assumed text follows the same full-assumptions style and names only the
+constant annual dividend yield. Readings: (a) as assumed; (b) one notice for both calculators that names no
+calculator-specific assumption.
+
+**Answer:** keep assumed  
+**Answered by:** Bruno Chirelli, 2026-12-10  
+**Resolved in:** UC-002 BR-004  

@@ -89,7 +89,7 @@ The required capital is rounded to the nearest centavo, half up, and shown in th
 
 ### BR-004: Estimate Notice
 
-Every required capital this use case shows is shown with the estimate notice, worded as in UC-001 BR-007: "Estimativa com base nos valores informados, considerando taxa e aporte mensal constantes, sem inflação, impostos ou taxas. Não é recomendação de investimento."
+Every required capital this use case shows is shown with the estimate notice, worded: "Estimativa com base nos valores informados, considerando rendimento de dividendos constante, sem inflação, impostos ou taxas. Não é recomendação de investimento." The notice names only the assumptions of this calculation; it differs from the notice of UC-001 BR-007, which also names the monthly investment.
 
 ### BR-005: Copied Value
 
