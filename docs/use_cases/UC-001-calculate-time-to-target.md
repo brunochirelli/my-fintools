@@ -7,7 +7,7 @@
 **Primary Actor:** Investor Saving for an Asset, Investor Planning for Retirement  
 **Goal:** The investor learns how many months it takes to reach a target amount at a given annual interest rate, monthly investment and initial amount, so that they can plan around that date.  
 **Trigger:** The investor asks for the time to target, or opens a shareable link of the time-to-target calculator.  
-**Status:** Draft  
+**Status:** Draft
 
 **Requirements:** [FR-001, FR-002, FR-003, FR-004, FR-007, FR-008, FR-010, NFR-002, NFR-005, NFR-006, NFR-007, C-003, C-005, C-006](../requirements.md)  
 **Layers:** UI
@@ -85,7 +85,21 @@ _None — the use case changes no data._
 
 ### BR-001: Valid Inputs
 
-All four inputs are required. Every input accepts digits only and is formatted while the investor types, with the last two digits as the decimal places: amounts in reais ("123456789" shows "1.234.567,89") and the annual interest rate as a percentage ("1250" shows "12,50%"). Any other character typed or pasted is dropped, and the last two digits of a pasted value are always the decimal places: a copied required capital (UC-002 BR-005) pastes as the target amount, and a pasted "500000" becomes R$ 5.000,00. The annual interest rate is 0% or more. The target amount is greater than R$ 0,00. The monthly investment and the initial amount are R$ 0,00 or more. Every amount is at most R$ 9.999.999.999.999,99 (15 digits) and the annual interest rate is at most 99.999,99% (7 digits). A field that holds its maximum number of digits ignores a further typed digit, and a pasted value with more digits than the field takes is ignored as a whole: the field keeps its value. The message at a marked input names the problem: "Campo obrigatório." for an empty input, "Informe um valor maior que zero." for a target amount of R$ 0,00, and "Valor inválido." for a value from a shareable link that is not a number, is negative, or is above its maximum (BR-008).
+All four inputs are required.
+
+Every input accepts digits only and is formatted while the investor types, with the last two digits as the decimal places: amounts in reais ("123456789" shows "1.234.567,89") and the annual interest rate as a percentage ("1250" shows "12,50%").
+
+Any other character typed is dropped.
+
+A pasted value replaces the whole value of the input, whatever the input held before: its other characters are dropped, and its last two digits are always the decimal places, so a copied required capital (UC-002 BR-005) pastes as the target amount, and a pasted "500000" becomes R$ 5.000,00.
+
+The annual interest rate is 0% or more. The target amount is greater than R$ 0,00.
+
+The monthly investment and the initial amount are R$ 0,00 or more. Every amount is at most R$ 9.999.999.999.999,99 (15 digits) and the annual interest rate is at most 99.999,99% (7 digits).
+
+An input that holds its maximum number of digits ignores a further typed digit, and a pasted value whose digits alone are more than the input takes is ignored as a whole: the input keeps its value.
+
+The message at a marked input names the problem: "Campo obrigatório." for an empty input, "Informe um valor maior que zero." for a target amount of R$ 0,00, and "Valor inválido." for a value from a shareable link that is not a number or is negative (it holds a character other than a digit) or is above its maximum (it holds more digits than its input takes) (BR-008).
 
 ### BR-002: Monthly Interest Rate
 
@@ -113,7 +127,7 @@ Every result of this use case — a time to target, an already reached target, o
 
 ### BR-008: Shareable Link
 
-Each time the investor requests a calculation, before the inputs are checked, the query string of the page address takes the annual interest rate, the target amount, the monthly investment and the initial amount as entered, valid or not, and nothing else. Opening that address fills the four inputs and calculates without a further request by the investor. A link with a missing or invalid input opens with that input marked as in A2 and no result. A page address that holds none of the four inputs is not a shareable link: the calculator opens with empty inputs, nothing marked and no result (step 1).
+Each time the investor requests a calculation, before the inputs are checked, the query string of the page address takes the annual interest rate, the target amount, the monthly investment and the initial amount as entered, valid or not, and nothing else. Each value is held as the digits of its input, without thousands separators, decimal separator, currency symbol or percent sign, with the last two digits as the decimal places as in BR-001: R$ 5.000,00 is held as "500000" and 12,50% as "1250". Opening that address fills the four inputs and calculates without a further request by the investor. A link with a missing or invalid input opens with that input marked as in A2 and no result. A page address that holds none of the four inputs is not a shareable link: the calculator opens with empty inputs, nothing marked and no result (step 1).
 
 ### BR-009: Cleared Result
 
