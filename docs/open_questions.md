@@ -347,3 +347,19 @@ calculator-specific assumption.
 **Answer:** keep assumed  
 **Answered by:** Bruno Chirelli, 2026-12-10  
 **Resolved in:** UC-002 BR-004  
+
+## OQ-025: Which precision and upper bound apply to the input amounts and rates?
+
+**Element:** UC-001 BR-001  
+**Raised by:** /entity-model, 2026-12-10  
+**Blocking:** No  
+**Status:** Answered  
+
+BR-001 says no input has an upper limit (OQ-012), but every number type has a ceiling, and the default precision of
+10,2 caps amounts below R$ 100.000.000,00. The answer applies to UC-002 BR-001 as well. The entity model holds no
+entities, so the answer was not applied there; it conflicts with "No input has an upper limit" and belongs in BR-001.
+Readings: (a) amounts 15,2 and rates 7,2, with the BR-001 lower bounds and the precision ceiling as the maximum;
+(b) the same precisions without a stated maximum; (c) 10,2, capping amounts at R$ 99.999.999,99.
+
+**Answer:** (a) amounts in reais with 15 digits and 2 decimal places (at most R$ 9.999.999.999.999,99); rates as percentages with 7 digits and 2 decimal places (at most 99.999,99%); the lower bounds of BR-001 stay; the precision ceiling is the upper limit of each input.  
+**Answered by:** Bruno Chirelli, 2026-12-10  
