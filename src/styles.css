@@ -44,7 +44,7 @@ form {
   text-align: right;
 }
 
-.field-box input[aria-invalid='true'] {
+.field-box input[aria-invalid="true"] {
   border-color: #b00020;
 }
 
