@@ -13,9 +13,9 @@
   the page address (C-005, FR-010).
 - No network request may carry an input value or a result, apart from the request for the page itself. Every
   calculation runs in the investor's browser (NFR-007).
-- The results must match the reference spreadsheet: to the cent for the required capital (NFR-001), and to the
-  month for the time to target (NFR-002). The calculation rules therefore need tests of their own, independent of
-  the UI.
+- The results must match the reference formulas that the business rules state: to the cent for the required
+  capital (NFR-001, UC-002 BR-002), and to the month for the time to target (NFR-002, UC-001 BR-003). The
+  calculation rules therefore need tests of their own, independent of the UI.
 
 Together, these leave the system nothing to do on a server except deliver static files. The AIUP layer catalog
 expects a client-side UI to reach a service through an API layer. That doesn't apply here. The layers are recorded in
@@ -47,8 +47,9 @@ expects a client-side UI to reach a service through an API layer. That doesn't a
 - No input or result can leave the browser through an application server, because there is none (NFR-007, C-005).
   The page address is the only state that outlives a render.
 - Hosting is a static file host. HTTPS (NFR-008) is a hosting choice, not application code.
-- The calculation module is tested directly against the reference spreadsheet cases (NFR-001, NFR-002), and UI
-  changes don't touch those tests.
+- The calculation module is tested directly against the reference formulas of UC-002 BR-002 and UC-001 BR-003
+  (NFR-001, NFR-002), and UI changes don't touch those tests. No source outside the specification checks the
+  formulas themselves.
 - The UI is its own integration layer: its component tests use the real calculation module and mock nothing.
 - Playwright's WebKit stands in for Safari in the browser tests (C-002).
 - No AIUP layer skill covers this stack. `/use-case-implement` builds the layers from its own knowledge, and

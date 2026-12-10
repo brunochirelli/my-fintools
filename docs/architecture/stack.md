@@ -47,8 +47,9 @@ Persistence, Client, or API layer. The app is a static single-page app, and its 
 
 **The Service layer runs in the browser.** In this project, the Service layer is a pure TypeScript calculation
 module under `src/calc/`. It holds the business rules (rate conversion, time to target, required capital), has no
-dependency on React, and is unit-tested on its own against the reference spreadsheet cases (NFR-001, NFR-002). The
-UI calls it directly, in the same process. There is no API between them.
+dependency on React, and is unit-tested on its own against the reference formulas of the business rules
+(UC-001 BR-003, UC-002 BR-002; NFR-001, NFR-002). The UI calls it directly, in the same process. There is no API
+between them.
 
 **This combination is outside the layer catalog.** The catalog expects a client-side UI to reach the service
 through an API layer. Here there is no server, so the UI imports the calculation module. There is no database
