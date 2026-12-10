@@ -9,7 +9,8 @@
 **Trigger:** The investor asks for the required capital, or opens a shareable link of the required-capital calculator.  
 **Status:** Draft  
 
-**Requirements:** [FR-005, FR-007, FR-008, FR-009, FR-010, NFR-001, NFR-005, NFR-006, NFR-007, C-003, C-005, C-006](../requirements.md)
+**Requirements:** [FR-005, FR-007, FR-008, FR-009, FR-010, NFR-001, NFR-005, NFR-006, NFR-007, C-003, C-005, C-006](../requirements.md)  
+**Layers:** UI
 
 ## Preconditions
 
@@ -76,7 +77,7 @@ _None — the use case changes no data._
 
 ### BR-001: Valid Inputs
 
-Both inputs are required. They accept digits only and are formatted while the investor types, as in UC-001 BR-001: the target monthly passive income in reais ("500000" shows "5.000,00") and the annual dividend yield as a percentage ("600" shows "6,00%"). The annual dividend yield is greater than 0%. The target monthly passive income is greater than R$ 0,00. No input has an upper limit.
+Both inputs are required. They accept digits only and are formatted while the investor types, as in UC-001 BR-001: the target monthly passive income in reais ("500000" shows "5.000,00") and the annual dividend yield as a percentage ("600" shows "6,00%"). The annual dividend yield is greater than 0%. The target monthly passive income is greater than R$ 0,00. No input has an upper limit. The message at a marked input names the problem, with the texts of UC-001 BR-001: "Campo obrigatório." for an empty input, "Informe um valor maior que zero." for an annual dividend yield of 0% or a target monthly passive income of R$ 0,00, and "Valor inválido." for a value from a shareable link that is not a number or is negative (BR-006).
 
 ### BR-002: Required Capital
 
@@ -88,7 +89,7 @@ The required capital is rounded to the nearest centavo, half up, and shown in th
 
 ### BR-004: Estimate Notice
 
-Every required capital this use case shows is shown with the estimate notice.
+Every required capital this use case shows is shown with the estimate notice, worded as in UC-001 BR-007: "Estimativa com base nos valores informados, considerando taxa e aporte mensal constantes, sem inflação, impostos ou taxas. Não é recomendação de investimento."
 
 ### BR-005: Copied Value
 
@@ -96,7 +97,7 @@ The copied value is the required capital as shown, rounded to the centavo (BR-00
 
 ### BR-006: Shareable Link
 
-Each time the investor requests a calculation, before the inputs are checked, the query string of the page address takes the annual dividend yield and the target monthly passive income as entered, valid or not, and nothing else. Opening that address fills both inputs and calculates the required capital without a further request by the investor. A link with a missing or invalid input opens with that input marked as in A2 and no result.
+Each time the investor requests a calculation, before the inputs are checked, the query string of the page address takes the annual dividend yield and the target monthly passive income as entered, valid or not, and nothing else. Opening that address fills both inputs and calculates the required capital without a further request by the investor. A link with a missing or invalid input opens with that input marked as in A2 and no result. A page address that holds neither input is not a shareable link: the calculator opens with empty inputs, nothing marked and no result (step 1).
 
 ### BR-007: Cleared Result
 

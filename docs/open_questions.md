@@ -299,3 +299,34 @@ adjusted for inflation up to the target date.
 **Answer:** Investor will place the value from his own conception  
 **Answered by:** Bruno Chirelli, 2026-12-09  
 **Resolved in:** UC-001 BR-010  
+
+## OQ-022: What does a calculator show when its page address holds no inputs?
+
+**Element:** UC-001 BR-008  
+**Raised by:** /use-case-spec, 2026-12-10  
+**Blocking:** No  
+**Status:** Resolved  
+**Assumed:** A page address that holds none of the calculator's inputs is not a shareable link: the calculator opens with empty inputs, nothing marked and no result. Only an address that holds at least one input calculates on opening.  
+
+BR-008 marks every missing input of a shareable link as invalid. Read literally, a first visit to the calculator,
+whose address holds no inputs, would open with every field marked. The answer applies to UC-002 BR-006 as well.
+Readings: (a) as assumed; (b) every address is a shareable link, so a first visit opens with all inputs marked.
+
+**Answer:** keep assumed  
+**Answered by:** Bruno Chirelli, 2026-12-10  
+**Resolved in:** UC-001 BR-008, UC-002 BR-006  
+
+## OQ-023: Which message names each input problem?
+
+**Element:** UC-001 BR-001  
+**Raised by:** /use-case-spec, 2026-12-10  
+**Blocking:** No  
+**Status:** Resolved  
+**Assumed:** "Campo obrigatório." for an empty input; "Informe um valor maior que zero." for a target amount of R$ 0,00, an annual dividend yield of 0% or a target monthly passive income of R$ 0,00; "Valor inválido." for a value from a shareable link that is not a number or is negative.  
+
+FR-008 asks for a message that names the problem but gives no wording. The fields accept digits only, so a
+non-numeric or negative value can only arrive through a shareable link. The answer applies to UC-002 BR-001 as well.
+
+**Answer:** keep assumed  
+**Answered by:** Bruno Chirelli, 2026-12-10  
+**Resolved in:** UC-001 BR-001, UC-002 BR-001  

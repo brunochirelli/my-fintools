@@ -9,7 +9,8 @@
 **Trigger:** The investor asks for the time to target, or opens a shareable link of the time-to-target calculator.  
 **Status:** Draft  
 
-**Requirements:** [FR-001, FR-002, FR-003, FR-004, FR-007, FR-008, FR-010, NFR-002, NFR-005, NFR-006, NFR-007, C-003, C-005, C-006](../requirements.md)
+**Requirements:** [FR-001, FR-002, FR-003, FR-004, FR-007, FR-008, FR-010, NFR-002, NFR-005, NFR-006, NFR-007, C-003, C-005, C-006](../requirements.md)  
+**Layers:** UI
 
 ## Preconditions
 
@@ -84,7 +85,7 @@ _None — the use case changes no data._
 
 ### BR-001: Valid Inputs
 
-All four inputs are required. Every input accepts digits only and is formatted while the investor types, with the last two digits as the decimal places: amounts in reais ("123456789" shows "1.234.567,89") and the annual interest rate as a percentage ("1250" shows "12,50%"). Any other character typed or pasted is dropped, and the last two digits of a pasted value are always the decimal places: a copied required capital (UC-002 BR-005) pastes as the target amount, and a pasted "500000" becomes R$ 5.000,00. The annual interest rate is 0% or more. The target amount is greater than R$ 0,00. The monthly investment and the initial amount are R$ 0,00 or more. No input has an upper limit.
+All four inputs are required. Every input accepts digits only and is formatted while the investor types, with the last two digits as the decimal places: amounts in reais ("123456789" shows "1.234.567,89") and the annual interest rate as a percentage ("1250" shows "12,50%"). Any other character typed or pasted is dropped, and the last two digits of a pasted value are always the decimal places: a copied required capital (UC-002 BR-005) pastes as the target amount, and a pasted "500000" becomes R$ 5.000,00. The annual interest rate is 0% or more. The target amount is greater than R$ 0,00. The monthly investment and the initial amount are R$ 0,00 or more. No input has an upper limit. The message at a marked input names the problem: "Campo obrigatório." for an empty input, "Informe um valor maior que zero." for a target amount of R$ 0,00, and "Valor inválido." for a value from a shareable link that is not a number or is negative (BR-008).
 
 ### BR-002: Monthly Interest Rate
 
@@ -108,11 +109,11 @@ Years are the time to target divided by 12, rounded down; months are the remaind
 
 ### BR-007: Estimate Notice
 
-Every result of this use case — a time to target, an already reached target, or a target not reached within the calculation horizon — is shown with the estimate notice.
+Every result of this use case — a time to target, an already reached target, or a target not reached within the calculation horizon — is shown with the estimate notice, worded: "Estimativa com base nos valores informados, considerando taxa e aporte mensal constantes, sem inflação, impostos ou taxas. Não é recomendação de investimento."
 
 ### BR-008: Shareable Link
 
-Each time the investor requests a calculation, before the inputs are checked, the query string of the page address takes the annual interest rate, the target amount, the monthly investment and the initial amount as entered, valid or not, and nothing else. Opening that address fills the four inputs and calculates without a further request by the investor. A link with a missing or invalid input opens with that input marked as in A2 and no result.
+Each time the investor requests a calculation, before the inputs are checked, the query string of the page address takes the annual interest rate, the target amount, the monthly investment and the initial amount as entered, valid or not, and nothing else. Opening that address fills the four inputs and calculates without a further request by the investor. A link with a missing or invalid input opens with that input marked as in A2 and no result. A page address that holds none of the four inputs is not a shareable link: the calculator opens with empty inputs, nothing marked and no result (step 1).
 
 ### BR-009: Cleared Result
 
