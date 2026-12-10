@@ -4,6 +4,7 @@ title: 'Required-capital calculator: shareable link and cleared result'
 status: To Do
 assignee: []
 created_date: '2026-12-09T08:11:51Z'
+updated_date: '2026-12-10T07:40:41Z'
 labels:
   - UC-002
   - R2
@@ -30,4 +31,5 @@ Story map step: 'Share or keep the link' (activity 'Plan around the date'). Same
 - [ ] #3 UC-002 BR-006: a link with a missing or invalid input opens with that input marked as in A2 and no result
 - [ ] #4 UC-002 A4/BR-007: changing any input after a result clears the required capital, the copy option, and the inputs in the address
 - [ ] #5 NFR-007: no network request carries an input or result other than the page address itself
+- [ ] #6 UC-002 BR-001/BR-006: a link value above its maximum (an income over R$ 9.999.999.999.999,99 or a yield over 99.999,99%) opens marked "Valor inválido." with no result
 <!-- AC:END -->

@@ -6,6 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-09T08:11:51Z'
+updated_date: '2026-12-10T07:40:41Z'
 labels:
   - UC-001
   - R1
@@ -34,4 +35,5 @@ Story map steps: 'Set the target amount', 'Enter what I have and what I'll inves
 - [ ] #4 UC-001 A2: after the investor corrects the marked inputs and requests again, the calculation proceeds
 - [ ] #5 Usable at 360 CSS px without horizontal scrolling (NFR-005) and operable by keyboard with visible focus (NFR-006)
 - [ ] #6 Tests carry the UC-001 id and cover each BR-001 rule
+- [ ] #7 UC-001 BR-001: amounts stop at R$ 9.999.999.999.999,99 and the annual interest rate at 99.999,99%; at its maximum a field ignores a further typed digit and ignores a longer pasted value as a whole
 <!-- AC:END -->

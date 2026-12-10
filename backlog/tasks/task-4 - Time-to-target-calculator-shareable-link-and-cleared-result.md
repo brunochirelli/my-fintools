@@ -4,6 +4,7 @@ title: 'Time-to-target calculator: shareable link and cleared result'
 status: To Do
 assignee: []
 created_date: '2026-12-09T08:11:51Z'
+updated_date: '2026-12-10T07:40:41Z'
 labels:
   - UC-001
   - R1
@@ -30,4 +31,5 @@ Story map step: 'Share or keep the link' (activity 'Plan around the date'). Inve
 - [ ] #3 UC-001 BR-008: a link with a missing or invalid input opens with that input marked as in A2 and no result
 - [ ] #4 UC-001 A5/BR-009: changing any input after a result clears the result and the inputs in the address until the next calculation
 - [ ] #5 NFR-007: no network request carries an input or result other than the page address itself
+- [ ] #6 UC-001 BR-001/BR-008: a link value above its maximum (an amount over R$ 9.999.999.999.999,99 or a rate over 99.999,99%) opens marked "Valor inválido." with no result
 <!-- AC:END -->
