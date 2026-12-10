@@ -1,0 +1,103 @@
+import { parseAsString, useQueryStates } from 'nuqs'
+import { useState, type FormEvent } from 'react'
+import { timeToTarget, type TimeToTarget } from '../calc/timeToTarget'
+import {
+  AMOUNT_MAX_DIGITS,
+  checkTimeToTargetInputs,
+  RATE_MAX_DIGITS,
+  type InputProblems,
+  type RawTimeToTargetFields,
+  type TimeToTargetField,
+  type TimeToTargetFields,
+} from '../calc/timeToTargetInputs'
+import { DigitInput } from '../ui/DigitInput'
+import { normalizeDigits } from '../ui/digits'
+import { PROBLEM_MESSAGES } from '../ui/problemMessages'
+import { TimeToTargetResult } from '../ui/TimeToTargetResult'
+
+
+const EMPTY: TimeToTargetFields = { annualRate: '', target: '', monthlyInvestment: '', initialAmount: '' }
+
+const INPUTS: { name: TimeToTargetField; id: string; label: string; maxDigits: number; prefix?: string; suffix?: string }[] = [
+  { name: 'annualRate', id: 'annual-rate', label: 'Taxa de juros anual', maxDigits: RATE_MAX_DIGITS, suffix: '%' },
+  { name: 'target', id: 'target', label: 'Valor da meta', maxDigits: AMOUNT_MAX_DIGITS, prefix: 'R$' },
+  { name: 'monthlyInvestment', id: 'monthly-investment', label: 'Aporte mensal', maxDigits: AMOUNT_MAX_DIGITS, prefix: 'R$' },
+  { name: 'initialAmount', id: 'initial-amount', label: 'Valor inicial', maxDigits: AMOUNT_MAX_DIGITS, prefix: 'R$' },
+]
+
+// UC-001 BR-008: the shareable link holds the four inputs, each as its digits, under these keys.
+const linkValue = parseAsString.withOptions({ history: 'replace' })
+const LINK_KEYS = { annualRate: linkValue, target: linkValue, monthlyInvestment: linkValue, initialAmount: linkValue }
+const LINK_URL_KEYS = { annualRate: 'taxa', target: 'meta', monthlyInvestment: 'aporte', initialAmount: 'inicial' }
+
+type CalculatorState = {
+  fields: TimeToTargetFields
+  problems: InputProblems
+  result: TimeToTarget | null
+}
+
+// UC-001 steps 5–6 and A2: every input is checked against BR-001; only valid inputs give a time to target.
+function calculate(fields: RawTimeToTargetFields): Omit<CalculatorState, 'fields'> {
+  const check = checkTimeToTargetInputs(fields)
+  return check.ok ? { problems: {}, result: timeToTarget(check.value) } : { problems: check.problems, result: null }
+}
+
+// UC-001 BR-008: (A1) opening a shareable link fills the four inputs and calculates without a request. An input that
+// is missing or invalid in the link opens empty and marked. An address with none of the four inputs is no link.
+function openLink(link: RawTimeToTargetFields): CalculatorState {
+  if (Object.values(link).every((value) => value == null)) return { fields: EMPTY, problems: {}, result: null }
+  const { problems, result } = calculate(link)
+  const fields = { ...EMPTY }
+  for (const name of Object.keys(fields) as TimeToTargetField[]) {
+    const value = link[name]
+    if (value != null && problems[name] !== 'invalid') fields[name] = normalizeDigits(value)
+  }
+  return { fields, problems, result }
+}
+
+export function TimeToTargetRoute() {
+  const [link, setLink] = useQueryStates(LINK_KEYS, { urlKeys: LINK_URL_KEYS })
+  const [{ fields, problems, result }, setState] = useState<CalculatorState>(() => openLink(link))
+
+  function change(name: TimeToTargetField, digits: string) {
+    // UC-001 BR-009: (A5) changing an input while a result is shown clears the result and the inputs in the page
+    // address until the next calculation.
+    if (result) void setLink(null)
+    setState((current) => ({
+      fields: { ...current.fields, [name]: digits },
+      // A mark stays until the investor changes that input.
+      problems: { ...current.problems, [name]: undefined },
+      result: null,
+    }))
+  }
+
+  // UC-001 steps 3–7: the investor requests the calculation.
+  function requestCalculation(event: FormEvent) {
+    event.preventDefault()
+    // UC-001 BR-008: (step 4) before the check, the page address takes the four inputs as entered, valid or not.
+    void setLink(fields)
+    setState({ fields, ...calculate(fields) })
+  }
+
+  return (
+    <section>
+      <h2>Tempo até a meta</h2>
+      <form noValidate onSubmit={requestCalculation}>
+        {INPUTS.map(({ name, ...input }) => {
+          const problem = problems[name]
+          return (
+            <DigitInput
+              key={name}
+              {...input}
+              value={fields[name]}
+              problem={problem && PROBLEM_MESSAGES[problem]}
+              onChange={(digits) => change(name, digits)}
+            />
+          )
+        })}
+        <button type="submit">Calcular</button>
+      </form>
+      {result && <TimeToTargetResult result={result} />}
+    </section>
+  )
+}
