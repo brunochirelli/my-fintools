@@ -79,11 +79,12 @@ A single flat Vite application at the repository root, with no workspace and no 
 
 | Path           | Layer   | Holds                                                                                              |
 |----------------|---------|----------------------------------------------------------------------------------------------------|
-| `src/layout/`  | UI      | The app shell around every route: header, navigation between the calculators, footer               |
-| `src/routes/`  | UI      | The React Router route modules, one per calculator. Each reads and writes its inputs as search params with nuqs |
+| `src/layout/`  | UI      | The app shell around every route (header, navigation between the calculators, footer). It hosts the nuqs adapter, which needs the router context |
+| `src/routes/`  | UI      | The route components, one per calculator. Each reads and writes its inputs as search params with nuqs |
 | `src/ui/`      | UI      | Presentational components: input fields, results, estimate notice, pt-BR formatting, and their component tests (`*.test.tsx`) |
 | `src/calc/`    | Service | Pure calculation functions, the Zod input schemas, and their Vitest unit tests (`*.test.ts`). No React, no router, no nuqs |
-| `src/main.tsx` | –       | Entry point: creates the router and mounts the app inside the nuqs adapter                         |
+| `src/router.tsx` | –     | The route table: wires `layout` to the route components. It sits above the chain, with the entry point |
+| `src/main.tsx` | –       | Entry point: creates the browser router from the route table and mounts it                         |
 | `e2e/`         | E2E     | Playwright browser tests (`*.spec.ts`)                                                             |
 
 **Dependency direction:** `layout → routes → ui → calc`. Each folder imports only from the folders to its right,
