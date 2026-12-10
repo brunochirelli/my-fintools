@@ -1,0 +1,109 @@
+# Stack
+
+**For the agent:** read before writing code. This file is the AI Unified Process record of the technical layers,
+independent of how the team documents its architecture. The Layers table says which layer skill builds and tests
+each technical layer: `/use-case-implement` runs the Skill column bottom-up, `/use-case-test` runs the Test skill
+column from the integration layer up, and `/use-case-coverage` searches for the markers in the last table.
+
+**Last updated:** 2026-12-10
+
+## Layers
+
+| Layer       | Technology                                                                                              | Skill | Test skill | Location                              |
+|-------------|---------------------------------------------------------------------------------------------------------|-------|------------|---------------------------------------|
+| Migration   | –                                                                                                       | –     | –          | –                                     |
+| Persistence | –                                                                                                       | –     | –          | –                                     |
+| Client      | –                                                                                                       | –     | –          | –                                     |
+| Service     | TypeScript calculation module (pure functions, runs in the browser), Zod 4 input schemas, Vitest        | –     | –          | `src/calc/`                           |
+| API         | –                                                                                                       | –     | –          | –                                     |
+| UI          | React 19 + Vite + TypeScript single-page app, React Router 8, nuqs 2, Vitest + Testing Library          | –     | –          | `src/layout/`, `src/routes/`, `src/ui/` |
+| E2E         | Playwright (Chromium, Firefox, WebKit)                                                                  | –     | –          | `e2e/`                                |
+
+**Integration layer:**
+
+| Use case offered through | Tested in | Test skill |
+|--------------------------|-----------|------------|
+| UI                       | UI        | –          |
+| Service                  | Service   | –          |
+
+A layer the project does not have is marked `–` in every column (a UI layer in a REST service). The Integration
+layer table keeps a row only when the project has that layer — a REST service drops the UI row, a Vaadin Flow
+project without a service layer drops the Service row. Its Test skill column names
+what the Layers table names for the layer in Tested in (`–` while the skill is not installed). A use
+case is tested in the first row its `**Layers:**` line names, or in the first row when it has no such line. That layer's tests run in process against the real database
+and exercise every layer below it, so `/use-case-test` runs its test skill and the ones above it and writes no tests
+of their own for the layers below unless a run names them (`/use-case-test UC-001 persistence`).
+
+**E2E scope:** Use cases and test cases
+
+`Use cases and test cases`: `/use-case-test` adds a browser test to every use case offered through the UI, and
+`/test-case-implement` automates the TC-* journeys. `Test cases only`: browser tests are written for the journeys
+alone, and a use case is tested in its integration layer. A project without an E2E layer drops the line.
+
+**Why there is no backend.** Fintools has no accounts (C-004), stores no input or result on a server or in browser
+storage (C-005), and runs every calculation in the investor's browser (NFR-007). So there is no Migration,
+Persistence, Client, or API layer. The app is a static single-page app, and its only state is the page address
+(FR-010). The use cases name no secondary actors, so the project calls no external system.
+
+**The Service layer runs in the browser.** In this project, the Service layer is a pure TypeScript calculation
+module under `src/calc/`. It holds the business rules (rate conversion, time to target, required capital), has no
+dependency on React, and is unit-tested on its own against the reference spreadsheet cases (NFR-001, NFR-002). The
+UI calls it directly, in the same process. There is no API between them.
+
+**This combination is outside the layer catalog.** The catalog expects a client-side UI to reach the service
+through an API layer. Here there is no server, so the UI imports the calculation module. There is no database
+either, so "in process, real database" means this: UI component tests run in jsdom with the real calculation
+module, and nothing is mocked. Because of that, the UI is its own integration layer. No layer skill is installed for
+any of these layers, so `/use-case-implement` builds them from its own knowledge. `aiup-angular` and `aiup-nextjs`
+were not chosen, because their skills build on an API layer.
+
+**Libraries.** Use the latest release of each major version below. These were current on 2026-12-10:
+
+| Library      | Version | Used for                                                                                                 |
+|--------------|---------|----------------------------------------------------------------------------------------------------------|
+| React        | 19.x (19.3.1) | Components                                                                                         |
+| React Router | 8.x (8.5.4)   | Routes: one route per calculator, in a browser router with no server rendering                     |
+| nuqs         | 2.x (2.10.3)  | Search-param state: the calculator inputs live in the page address (FR-010, C-005), through the `nuqs/adapters/react-router/v8` adapter |
+| Zod          | 4.x (4.6.7)   | Input validation: the schemas of the calculator inputs (BR-001, FR-008)                            |
+
+The Zod schemas are part of the calculation module, because the input rules are business rules. The UI only maps a
+failed check to the message shown at its field. The UI never stores inputs in `localStorage`, `sessionStorage`,
+or cookies (C-005). The page address is the only state that outlives a render.
+
+**E2E covers the browsers of C-002.** Playwright runs Chromium, Firefox, and WebKit (Safari's engine) at a desktop
+viewport and at a 360 CSS px mobile viewport (NFR-005).
+
+## Module layout
+
+A single flat Vite application at the repository root, with no workspace and no backend:
+
+| Path           | Layer   | Holds                                                                                              |
+|----------------|---------|----------------------------------------------------------------------------------------------------|
+| `src/layout/`  | UI      | The app shell around every route: header, navigation between the calculators, footer               |
+| `src/routes/`  | UI      | The React Router route modules, one per calculator. Each reads and writes its inputs as search params with nuqs |
+| `src/ui/`      | UI      | Presentational components: input fields, results, estimate notice, pt-BR formatting, and their component tests (`*.test.tsx`) |
+| `src/calc/`    | Service | Pure calculation functions, the Zod input schemas, and their Vitest unit tests (`*.test.ts`). No React, no router, no nuqs |
+| `src/main.tsx` | –       | Entry point: creates the router and mounts the app inside the nuqs adapter                         |
+| `e2e/`         | E2E     | Playwright browser tests (`*.spec.ts`)                                                             |
+
+**Dependency direction:** `layout → routes → ui → calc`. Each folder imports only from the folders to its right,
+never from the left. `calc` imports nothing from the app.
+
+## Commands
+
+| Purpose                     | Command              |
+|-----------------------------|----------------------|
+| Run locally                 | `npm run dev`        |
+| Build                       | `npm run build`      |
+| Unit and component tests    | `npm test`           |
+| Integration tests           | `npm test` (UI component tests with the real calculation module) |
+| End-to-end tests            | `npx playwright test` |
+
+## Markers
+
+Each layer skill keeps its own rows here: on every run it checks that the rows for its layer match its marker
+reference and corrects them. Do not edit the rows by hand; rerun the layer skill instead.
+
+| Layer | Skill | Kind | Marker to grep for |
+|-------|-------|------|--------------------|
+| All   | –     | Code | `// UC-XXX BR-YYY:` directly above the method, query condition, or validator that enforces the rule |
