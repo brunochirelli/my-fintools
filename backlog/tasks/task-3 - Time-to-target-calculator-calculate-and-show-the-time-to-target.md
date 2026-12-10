@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-09T08:11:51Z'
-updated_date: '2026-12-10T08:13:49Z'
+updated_date: '2026-12-10T08:15:13Z'
 labels:
   - UC-001
   - R1
@@ -55,4 +55,6 @@ Code review found that floating-point compounding reported a target reached exac
 Defaults the spec does not state (for /open-questions): A3 statement "Você já tem o valor da meta.", A4 statement "A meta não é alcançada em 100 anos.", totals of 1.000+ months with the pt-BR thousands separator ("1.200 meses").
 Verified: npm test 73 passed; tsc -b clean; mutation (simple annual/12 rate) turns 7 tests red; production build in Chrome at 360 px shows "1 ano (12 meses)" for the boundary case and the A3 statement with the notice.
 AC #7 left unchecked: it names a reference spreadsheet, but the glossary (Reference Formula) says no external spreadsheet is the reference and OQ-003 dropped the case count. The tests check the BR-003 reference formula instead; the AC wording needs the user's decision.
+
+Correction (2026-12-10): the tolerance figures above were wrong. The worst drift is ≈ 5 × 10⁻¹³ (2 × 1,200 × 2⁻⁵²), so 1e-11 is ≈ 20× it, not 40×. On the largest target (R$ 9.999.999.999.999,99) the tolerance is ≈ R$ 100,00, not 0,01 centavo; on R$ 1.000.000,00 it is 0,001 centavo. This is a numerical-accuracy decision for NFR-002 to record in an ADR.
 <!-- SECTION:NOTES:END -->

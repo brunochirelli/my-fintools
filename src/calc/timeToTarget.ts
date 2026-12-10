@@ -3,10 +3,11 @@ import type { TimeToTargetInputs } from './timeToTargetInputs'
 // UC-001 BR-005: the calculation horizon is 1,200 months (100 years).
 const CALCULATION_HORIZON_MONTHS = 1200
 
-// Floating-point compounding drifts from the exact amount by at most about 2 × 1,200 × 2⁻⁵² ≈ 3 × 10⁻¹³ of it over
-// the horizon. An invested amount within this share of the target counts as equal to it (BR-003 "equal to or
-// greater than"), so a target the exact amount meets is not reported a month late. On the largest target
-// (R$ 9.999.999.999.999,99) the tolerance is 0,01 centavo.
+// Floating-point compounding drifts from the exact amount by at most about 2 × 1,200 × 2⁻⁵² ≈ 5 × 10⁻¹³ of it over
+// the horizon. An invested amount within 10⁻¹¹ of the target (about 20× that drift) counts as equal to it
+// (BR-003 "equal to or greater than"), so a target the exact amount meets is not reported a month late. The
+// tolerance is 0,001 centavo on a target of R$ 1.000.000,00 and about R$ 100,00 on the largest target
+// (R$ 9.999.999.999.999,99), where the floating-point drift alone is already a few reais.
 const EQUALITY_TOLERANCE = 1e-11
 
 export type TimeToTarget =
