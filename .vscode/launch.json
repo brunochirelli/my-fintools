@@ -1,0 +1,29 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug Fintools (Chrome)",
+      "type": "chrome",
+      "request": "launch",
+      // Starts the dev server if needed (see tasks.json)
+      "preLaunchTask": "dev server",
+      "url": "http://localhost:5173",
+      "webRoot": "${workspaceFolder}",
+      // Saved Chrome profile: keeps extensions (React Developer Tools) and settings between sessions
+      "userDataDir": "${userHome}/.chrome-debug-profiles/fintools",
+      "skipFiles": [
+        "<node_internals>/**",
+        "**/node_modules/**",
+        // Scripts Vite injects into the page
+        "**/@vite/**",
+        "**/@react-refresh*",
+        // VS Code's own debugger scripts
+        "**/ms-vscode.js-debug/**",
+        // Browser extensions
+        "chrome-extension://**"
+        // Pattern to filter out external components:
+        // ^(Memo\()?(Router(Provider.*)?|DataRoutes|RenderErrorBoundary|RenderedRoute|Outlet|NavLink|Link|Navigate|Anonymous|.*\.Provider)\)?$
+      ]
+    }
+  ]
+}

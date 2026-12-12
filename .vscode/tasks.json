@@ -1,0 +1,23 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      // Starts the dev server, or reuses the one already running (Vite allows one per project)
+      "label": "dev server",
+      "type": "shell",
+      "command": "if curl -sf -o /dev/null http://localhost:5173; then echo 'Dev server ready in another terminal'; else npm run dev -- --port 5173 --strictPort; fi",
+      "isBackground": true,
+      "presentation": { "reveal": "silent", "panel": "dedicated" },
+      // Tells the debugger when the server is ready, so Chrome opens only after that
+      "problemMatcher": {
+        "owner": "vite",
+        "pattern": { "regexp": "^(.+):(\\d+):(\\d+): (.+)$", "file": 1, "line": 2, "column": 3, "message": 4 },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "> vite",
+          "endsPattern": "ready in"
+        }
+      }
+    }
+  ]
+}
