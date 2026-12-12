@@ -32,21 +32,21 @@ _None._
 **Flow:**
 
 1. The system retrieves the parameters associated with the shared calculation.
-2. The system continues validating the parameters.
+2. Use case continues at step 3.
 
 ### A2: Invalid Input
 
-**Trigger:** One or more inputs break BR-001 (step 5)  
+**Trigger:** One or more inputs break BR-001 (step 3)  
 **Flow:**
 
 1. The system informs the investor which parameters violate the calculation rules.
 2. The system does not produce a result.
 3. The investor corrects the invalid parameters.
-4. Use case continues at step 3.
+4. Use case continues at step 2.
 
 ### A3: Target Already Reached
 
-**Trigger:** The initial amount is equal to or greater than the target amount (step 6)  
+**Trigger:** The initial amount is equal to or greater than the target amount (step 4)  
 **Flow:**
 
 1. The system informs the investor that the target has already been reached.
@@ -54,7 +54,7 @@ _None._
 
 ### A4: Target Not Reached Within the Calculation Horizon
 
-**Trigger:** The invested amount does not reach the target amount within the calculation horizon (step 6)  
+**Trigger:** The invested amount does not reach the target amount within the calculation horizon (step 4)  
 **Flow:**
 
 1. The system informs the investor that the target cannot be reached within the 100-year calculation horizon.
@@ -62,18 +62,18 @@ _None._
 
 ### A5: Input Changed After a Result
 
-**Trigger:** The investor changes an input while a result is shown (step 7)  
+**Trigger:** The investor changes an input while a result is shown (step 5)  
 **Flow:**
 
-1. The system clears the result and the inputs from the page address (BR-009).
-2. Use case continues at step 3.
+1. The system clears the result (BR-009).
+2. Use case continues at step 2.
 
 ## Postconditions
 
 ### Success Postconditions
 
 - The investor sees the time to target for the entered inputs in years and months and as total months, with the estimate notice.
-- The page address holds the inputs of this calculation, so that opening it shows the same time to target.
+- The shareable link holds the inputs of this calculation, so that opening it shows the same time to target.
 
 ### Failure Postconditions
 
@@ -125,11 +125,11 @@ Every result of this use case — a time to target, an already reached target, o
 
 ### BR-008: Shareable Link
 
-Each time the investor requests a calculation, before the inputs are checked, the query string of the page address takes the annual interest rate, the target amount, the monthly investment and the initial amount as entered, valid or not, and nothing else. Each value is held as the digits of its input, without thousands separators, decimal separator, currency symbol or percent sign, with the last two digits as the decimal places as in BR-001: R$ 5.000,00 is held as "500000" and 12,50% as "1250". Opening that address fills the four inputs and calculates without a further request by the investor. A link with a missing or invalid input opens with that input marked as in A2 and no result. A page address that holds none of the four inputs is not a shareable link: the calculator opens with empty inputs, nothing marked and no result (step 1).
+Each time the investor requests a calculation, the shareable link takes the annual interest rate, the target amount, the monthly investment and the initial amount as entered, valid or not, and nothing else. Each value is held as the digits of its input, without thousands separators, decimal separator, currency symbol or percent sign, with the last two digits as the decimal places as in BR-001: R$ 5.000,00 is held as "500000" and 12,50% as "1250". Opening the link fills the four inputs and calculates without a further request by the investor. A link with a missing or invalid input opens with that input marked as in A2 and no result. When the investor opens the calculator without a shareable link, it opens with empty inputs, nothing marked and no result (step 1).
 
 ### BR-009: Cleared Result
 
-When the investor changes an input after a result is shown — a time to target, an already reached target, or a target not reached within the calculation horizon — the result and the inputs in the page address are cleared until the next calculation. A result is never shown next to inputs it was not calculated from, and earlier results are not kept for comparison: the calculator shows one result at a time.
+When the investor changes an input after a result is shown — a time to target, an already reached target, or a target not reached within the calculation horizon — the result is cleared and the shareable link holds no inputs until the next calculation. A result is never shown next to inputs it was not calculated from, and earlier results are not kept for comparison: the calculator shows one result at a time.
 
 ### BR-010: Target Amount
 

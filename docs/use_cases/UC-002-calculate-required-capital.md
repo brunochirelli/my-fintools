@@ -21,7 +21,7 @@ _None._
 1. The investor opens the required-capital calculator.
 2. The investor enters the annual dividend yield and the target monthly passive income.
 3. The investor requests the calculation.
-4. The system makes the calculation available for sharing, preserving the parameters required to reproduce the same result. (BR-006).
+4. The system makes the calculation available for sharing, preserving the parameters required to reproduce the same result (BR-006).
 5. The system validates the supplied parameters against the calculation rules.
 6. The system calculates the required capital (BR-002).
 7. The system informs the investor of the required capital and communicates that the result is an estimate.
@@ -54,6 +54,7 @@ _None._
 1. The investor requests a copy of the required capital.
 2. The system makes the required capital available for pasting elsewhere.
 3. The system confirms that the value was copied.
+4. Use case ends.
 
 ### A4: Input Changed After a Result
 
@@ -62,7 +63,7 @@ _None._
 
 1. The system invalidates the previous calculation.
 2. The investor requests a new calculation.
-3. Use case continues at step 5.
+3. Use case continues at step 4.
 
 ## Postconditions
 
@@ -79,7 +80,7 @@ _None — the use case changes no data._
 
 ### BR-001: Valid Inputs
 
-Both inputs are required. They accept digits only and are formatted while the investor types, as in UC-001 BR-001: the target monthly passive income in reais ("500000" shows "5.000,00") and the annual dividend yield as a percentage ("600" shows "6,00%"). The annual dividend yield is greater than 0%. The target monthly passive income is greater than R$ 0,00. The target monthly passive income is at most R$ 9.999.999.999.999,99 (15 digits) and the annual dividend yield is at most 99.999,99% (7 digits); a field that holds its maximum number of digits ignores further digits, typed or pasted, as in UC-001 BR-001. The message at a marked input names the problem, with the texts of UC-001 BR-001: "Campo obrigatório." for an empty input, "Informe um valor maior que zero." for an annual dividend yield of 0% or a target monthly passive income of R$ 0,00, and "Valor inválido." for a value from a shareable link that is not a number, is negative, or is above its maximum (BR-006).
+Both inputs are required. They accept digits only and are formatted while the investor types, as in UC-001 BR-001: the target monthly passive income in reais ("500000" shows "5.000,00") and the annual dividend yield as a percentage ("600" shows "6,00%"). The annual dividend yield is greater than 0%. The target monthly passive income is greater than R$ 0,00. The target monthly passive income is at most R$ 9.999.999.999.999,99 (15 digits) and the annual dividend yield is at most 99.999,99% (7 digits); an input that holds its maximum number of digits ignores a further typed digit, and a pasted value replaces the whole value or, when its digits are more than the input takes, is ignored as a whole, as in UC-001 BR-001. The message at a marked input names the problem, with the texts of UC-001 BR-001: "Campo obrigatório." for an empty input, "Informe um valor maior que zero." for an annual dividend yield of 0% or a target monthly passive income of R$ 0,00, and "Valor inválido." for a value from a shareable link that is not a number, is negative, or is above its maximum (BR-006).
 
 ### BR-002: Required Capital
 
@@ -99,8 +100,8 @@ The copied value is the required capital as shown, rounded to the centavo (BR-00
 
 ### BR-006: Shareable Link
 
-Each time the investor requests a calculation, before the inputs are checked, the query string of the page address takes the annual dividend yield and the target monthly passive income as entered, valid or not, and nothing else. Opening that address fills both inputs and calculates the required capital without a further request by the investor. A link with a missing or invalid input opens with that input marked as in A2 and no result. A page address that holds neither input is not a shareable link: the calculator opens with empty inputs, nothing marked and no result (step 1).
+Each time the investor requests a calculation, the shareable link takes the annual dividend yield and the target monthly passive income as entered, valid or not, and nothing else. Opening the link fills both inputs and calculates the required capital without a further request by the investor. A link with a missing or invalid input opens with that input marked as in A2 and no result. When the investor opens the calculator without a shareable link, it opens with empty inputs, nothing marked and no result (step 1).
 
 ### BR-007: Cleared Result
 
-When the investor changes an input after a required capital is shown, the required capital, the option to copy it, and the inputs in the page address are cleared until the next calculation. A required capital is never shown next to inputs it was not calculated from.
+When the investor changes an input after a required capital is shown, the required capital and the option to copy it are cleared, and the shareable link holds no inputs until the next calculation. A required capital is never shown next to inputs it was not calculated from.
