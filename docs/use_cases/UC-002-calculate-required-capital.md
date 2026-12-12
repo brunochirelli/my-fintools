@@ -5,9 +5,9 @@
 **Use Case ID:** UC-002  
 **Use Case Name:** Calculate Required Capital  
 **Primary Actor:** Investor Planning for Retirement  
-**Goal:** The investor learns the required capital that pays a target monthly passive income at a given annual dividend yield, so that they know how much capital they must accumulate.  
+**Goal:** The investor learns how much capital is required to generate a target monthly passive income at a given annual dividend yield, so they can determine how much capital they need to accumulate.  
 **Trigger:** The investor asks for the required capital, or opens a shareable link of the required-capital calculator.  
-**Status:** Draft  
+**Status:** Draft
 
 **Requirements:** [FR-005, FR-007, FR-008, FR-009, FR-010, NFR-001, NFR-005, NFR-006, NFR-007, C-003, C-005, C-006](../requirements.md)  
 **Layers:** UI
@@ -21,10 +21,10 @@ _None._
 1. The investor opens the required-capital calculator.
 2. The investor enters the annual dividend yield and the target monthly passive income.
 3. The investor requests the calculation.
-4. The system puts both inputs into the page address (BR-006).
-5. The system checks both inputs against BR-001.
+4. The system makes the calculation available for sharing, preserving the parameters required to reproduce the same result. (BR-006).
+5. The system validates the supplied parameters against the calculation rules.
 6. The system calculates the required capital (BR-002).
-7. The system shows the required capital (BR-003) with the estimate notice (BR-004) and the option to copy it.
+7. The system informs the investor of the required capital and communicates that the result is an estimate.
 
 ## Alternative Flows
 
@@ -33,7 +33,7 @@ _None._
 **Trigger:** The investor opens a shareable link of the required-capital calculator (step 1)  
 **Flow:**
 
-1. The system fills the annual dividend yield and the target monthly passive income from the page address (BR-006).
+1. The system retrieves the parameters associated with the shared calculation.
 2. Use case continues at step 5.
 
 ### A2: Invalid Input
@@ -41,9 +41,9 @@ _None._
 **Trigger:** One or both inputs break BR-001 (step 5)  
 **Flow:**
 
-1. The system marks each invalid input at its field with a message that names the problem.
-2. The system shows no required capital; the page address keeps the inputs as entered (BR-006).
-3. The investor corrects the marked inputs.
+1. The system informs the investor which parameters violate the calculation rules.
+2. The system does not produce a result.
+3. The investor corrects the invalid parameters.
 4. Use case continues at step 3.
 
 ### A3: Copy Required Capital
@@ -51,23 +51,25 @@ _None._
 **Trigger:** The investor copies the required capital (step 7)  
 **Flow:**
 
-1. The system copies the required capital in the format of BR-005 and confirms that it was copied.
-2. Use case ends.
+1. The investor requests a copy of the required capital.
+2. The system makes the required capital available for pasting elsewhere.
+3. The system confirms that the value was copied.
 
 ### A4: Input Changed After a Result
 
 **Trigger:** The investor changes an input while a required capital is shown (step 7)  
 **Flow:**
 
-1. The system clears the required capital, the option to copy it, and the inputs from the page address (BR-007).
-2. Use case continues at step 3.
+1. The system invalidates the previous calculation.
+2. The investor requests a new calculation.
+3. Use case continues at step 5.
 
 ## Postconditions
 
 ### Success Postconditions
 
-- The investor sees the required capital for the entered inputs, with the estimate notice.
-- The page address holds the inputs of this calculation, so that opening it shows the same required capital.
+- The investor receives the required capital for the entered inputs, with the estimate notice.
+- The calculation can be reproduced using the parameters associated with the shared calculation.
 
 ### Failure Postconditions
 
