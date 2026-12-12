@@ -66,6 +66,7 @@ were not chosen, because their skills build on an API layer.
 | React Router | 8.x (8.5.4)   | Routes: one route per calculator, in a browser router with no server rendering                     |
 | nuqs         | 2.x (2.10.3)  | Search-param state: the calculator inputs live in the page address (FR-010, C-005), through the `nuqs/adapters/react-router/v8` adapter |
 | Zod          | 4.x (4.6.7)   | Input validation: the schemas of the calculator inputs (BR-001, FR-008)                            |
+| Fontsource   | 5.x           | Self-hosted fonts, Pixelify Sans and IBM Plex Mono, so that no font request leaves the app (NFR-007)   |
 
 The Zod schemas are part of the calculation module, because the input rules are business rules. The UI only maps a
 failed check to the message shown at its field. The UI never stores inputs in `localStorage`, `sessionStorage`,

@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-09T08:11:51Z'
-updated_date: '2026-12-12T10:06:40Z'
+updated_date: '2026-12-12T11:37:27Z'
 labels:
   - UC-002
   - R2
@@ -51,4 +51,6 @@ Story map steps: 'Decide the monthly income I want', 'Pick a dividend yield I be
 
 <!-- SECTION:NOTES:BEGIN -->
 Built: src/calc/requiredCapitalInputs.ts and requiredCapital.ts (BigInt centavos, half up), RequiredCapitalResult, RequiredCapitalRoute at /capital-necessario, navigation between the calculators below the content (a header navigation would precede the form in the Tab order that the UC-001 test fixes). Checked: npm run build; the 73 existing tests pass unedited; production build driven in Chrome at 360 px with a scratchpad script. No automated UC-002 tests exist yet, so no acceptance criterion is checked; next is /use-case-test UC-002. AC #5 still names the reference spreadsheet; NFR-001 now names the reference formula, so the wording needs the same change TASK-3 AC #7 had.
+
+TASK-11 moved the navigation to the header and updated the UC-001 Tab-order test to expect the two menu links first. Do not move it back below the content for that test.
 <!-- SECTION:NOTES:END -->

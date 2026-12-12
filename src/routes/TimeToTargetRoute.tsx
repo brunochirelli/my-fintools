@@ -1,5 +1,6 @@
 import { parseAsString, useQueryStates } from 'nuqs'
-import { useState, type FormEvent } from 'react'
+import { useRef, useState, type FormEvent } from 'react'
+import { flushSync } from 'react-dom'
 import { timeToTarget, type TimeToTarget } from '../calc/timeToTarget'
 import {
   AMOUNT_MAX_DIGITS,
@@ -12,8 +13,11 @@ import {
 } from '../calc/timeToTargetInputs'
 import { DigitInput } from '../ui/DigitInput'
 import { TimeToTargetResult } from '../ui/TimeToTargetResult'
+import { WaitingForCalculation } from '../ui/WaitingForCalculation'
+import { Window } from '../ui/Window'
 import { normalizeDigits } from '../utils/digits'
 import { PROBLEM_MESSAGES } from '../utils/problemMessages'
+import { isBelowFold } from '../utils/isBelowFold'
 
 
 const EMPTY: TimeToTargetFields = { annualRate: '', target: '', monthlyInvestment: '', initialAmount: '' }
@@ -58,6 +62,7 @@ function openLink(link: RawTimeToTargetFields): CalculatorState {
 export function TimeToTargetRoute() {
   const [link, setLink] = useQueryStates(LINK_KEYS, { urlKeys: LINK_URL_KEYS })
   const [{ fields, problems, result }, setState] = useState<CalculatorState>(() => openLink(link))
+  const resultWindow = useRef<HTMLDivElement>(null)
 
   function change(name: TimeToTargetField, digits: string) {
     // UC-001 BR-009: (A5) changing an input while a result is shown clears the result and the inputs in the page
@@ -76,28 +81,38 @@ export function TimeToTargetRoute() {
     event.preventDefault()
     // UC-001 BR-008: (step 4) before the check, the page address takes the four inputs as entered, valid or not.
     void setLink(fields)
-    setState({ fields, ...calculate(fields) })
+    const calculation = calculate(fields)
+    flushSync(() => setState({ fields, ...calculation }))
+    const panel = resultWindow.current
+    if (calculation.result && panel && isBelowFold(panel.getBoundingClientRect().top, window.innerHeight))
+      panel.scrollIntoView({ block: 'start' })
   }
 
   return (
-    <section>
-      <h2>Tempo até a meta</h2>
-      <form noValidate onSubmit={requestCalculation}>
-        {INPUTS.map(({ name, ...input }) => {
-          const problem = problems[name]
-          return (
-            <DigitInput
-              key={name}
-              {...input}
-              value={fields[name]}
-              problem={problem && PROBLEM_MESSAGES[problem]}
-              onChange={(digits) => change(name, digits)}
-            />
-          )
-        })}
-        <button type="submit">Calcular</button>
-      </form>
-      {result && <TimeToTargetResult result={result} />}
+    <section className="calculator">
+      <Window title="ENTRADA.DAT">
+        <h2>Tempo até a meta</h2>
+        <form noValidate onSubmit={requestCalculation}>
+          {INPUTS.map(({ name, ...input }) => {
+            const problem = problems[name]
+            return (
+              <DigitInput
+                key={name}
+                {...input}
+                value={fields[name]}
+                problem={problem && PROBLEM_MESSAGES[problem]}
+                onChange={(digits) => change(name, digits)}
+              />
+            )
+          })}
+          <button type="submit" className="calculate">
+            Calcular <span aria-hidden="true">↵</span>
+          </button>
+        </form>
+      </Window>
+      <Window title="RESULTADO.TXT" ref={resultWindow}>
+        {result ? <TimeToTargetResult result={result} /> : <WaitingForCalculation />}
+      </Window>
     </section>
   )
 }

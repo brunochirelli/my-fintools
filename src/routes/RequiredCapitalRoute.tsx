@@ -1,5 +1,6 @@
 import { parseAsString, useQueryStates } from "nuqs";
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
+import { flushSync } from "react-dom";
 import { requiredCapital } from "../calc/requiredCapital";
 import {
   checkRequiredCapitalInputs,
@@ -11,8 +12,11 @@ import {
 import { AMOUNT_MAX_DIGITS, RATE_MAX_DIGITS } from "../calc/timeToTargetInputs";
 import { DigitInput } from "../ui/DigitInput";
 import { RequiredCapitalResult } from "../ui/RequiredCapitalResult";
+import { WaitingForCalculation } from "../ui/WaitingForCalculation";
+import { Window } from "../ui/Window";
 import { normalizeDigits } from "../utils/digits";
 import { PROBLEM_MESSAGES } from "../utils/problemMessages";
+import { isBelowFold } from "../utils/isBelowFold";
 
 const EMPTY: RequiredCapitalFields = {
   annualDividendYield: "",
@@ -88,6 +92,7 @@ export function RequiredCapitalRoute() {
   const [{ fields, problems, result }, setState] = useState<CalculatorState>(
     () => openLink(link),
   );
+  const resultWindow = useRef<HTMLDivElement>(null);
 
   // UC-002 BR-007: changing an input clears the shown required capital, its copy option and the shareable link.
   function change(name: RequiredCapitalField, digits: string) {
@@ -103,28 +108,46 @@ export function RequiredCapitalRoute() {
   function requestCalculation(event: FormEvent) {
     event.preventDefault();
     void setLink(fields);
-    setState({ fields, ...calculate(fields) });
+    const calculation = calculate(fields);
+    flushSync(() => setState({ fields, ...calculation }));
+    const panel = resultWindow.current;
+    if (
+      calculation.result !== null &&
+      panel &&
+      isBelowFold(panel.getBoundingClientRect().top, window.innerHeight)
+    )
+      panel.scrollIntoView({ block: "start" });
   }
 
   return (
-    <section>
-      <h2>Capital necessário</h2>
-      <form noValidate onSubmit={requestCalculation}>
-        {INPUTS.map(({ name, ...input }) => {
-          const problem = problems[name];
-          return (
-            <DigitInput
-              key={name}
-              {...input}
-              value={fields[name]}
-              problem={problem && PROBLEM_MESSAGES[problem]}
-              onChange={(digits) => change(name, digits)}
-            />
-          );
-        })}
-        <button type="submit">Calcular</button>
-      </form>
-      {result !== null && <RequiredCapitalResult requiredCapital={result} />}
+    <section className="calculator">
+      <Window title="ENTRADA.DAT">
+        <h2>Capital necessário</h2>
+        <form noValidate onSubmit={requestCalculation}>
+          {INPUTS.map(({ name, ...input }) => {
+            const problem = problems[name];
+            return (
+              <DigitInput
+                key={name}
+                {...input}
+                value={fields[name]}
+                problem={problem && PROBLEM_MESSAGES[problem]}
+                onChange={(digits) => change(name, digits)}
+              />
+            );
+          })}
+          <button type="submit" className="calculate">
+            Calcular <span aria-hidden="true">↵</span>
+          </button>
+        </form>
+      </Window>
+      <Window title="RESULTADO.TXT" ref={resultWindow}>
+        {result !== null ? (
+          <RequiredCapitalResult requiredCapital={result} />
+        ) : (
+          <WaitingForCalculation />
+        )}
+      </Window>
     </section>
   );
 }

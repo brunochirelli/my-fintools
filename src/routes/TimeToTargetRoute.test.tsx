@@ -259,10 +259,12 @@ describe('UC-001 Calculate Time to Target: entering the inputs', () => {
     expect(field.annualRate()).toHaveValue('12,50')
   })
 
-  it('UC-001 NFR-006: Tab reaches the four inputs in reading order, then the request', async () => {
+  it('UC-001 NFR-006: Tab reaches the navigation, the four inputs and the request in reading order', async () => {
     const { user } = renderCalculator()
 
     const order = [
+      screen.getByRole('link', { name: 'Capital necessário' }),
+      screen.getByRole('link', { name: 'Tempo até a meta' }),
       field.annualRate(),
       field.target(),
       field.monthlyInvestment(),
