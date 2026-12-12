@@ -1,15 +1,22 @@
 import { NuqsAdapter } from 'nuqs/adapters/react-router/v8'
-import { Outlet } from 'react-router'
+import { NavLink, Outlet, useLocation } from 'react-router'
 
 export function AppLayout() {
+  const { key } = useLocation()
+
   return (
     <NuqsAdapter>
       <header>
         <h1>Fintools</h1>
       </header>
       <main>
-        <Outlet />
+        {/* UC-002 BR-006: a calculator opened without a shareable link starts empty, also when it is already open. */}
+        <Outlet key={key} />
       </main>
+      <nav aria-label="Calculadoras">
+        <NavLink to="/capital-necessario">Capital necessário</NavLink>
+        <NavLink to="/tempo-ate-a-meta">Tempo até a meta</NavLink>
+      </nav>
     </NuqsAdapter>
   )
 }

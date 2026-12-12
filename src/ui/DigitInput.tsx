@@ -24,6 +24,7 @@ export function DigitInput({
 }: DigitInputProps) {
   const problemId = `${id}-problem`;
 
+  // UC-002 BR-001: both inputs accept digits only and are formatted as in UC-001 BR-001.
   // UC-001 BR-001: digits only, formatted while typing; any other typed character is dropped, and an input that
   // holds its maximum number of digits ignores a further typed digit.
   function handleChange(event: ChangeEvent<HTMLInputElement>) {

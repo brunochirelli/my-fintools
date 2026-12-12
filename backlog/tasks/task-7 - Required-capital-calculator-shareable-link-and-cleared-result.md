@@ -1,10 +1,11 @@
 ---
 id: TASK-7
 title: 'Required-capital calculator: shareable link and cleared result'
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-09T08:11:51Z'
-updated_date: '2026-12-10T07:40:41Z'
+updated_date: '2026-12-12T10:06:40Z'
 labels:
   - UC-002
   - R2
@@ -33,3 +34,18 @@ Story map step: 'Share or keep the link' (activity 'Plan around the date'). Same
 - [ ] #5 NFR-007: no network request carries an input or result other than the page address itself
 - [ ] #6 UC-002 BR-001/BR-006: a link value above its maximum (an income over R$ 9.999.999.999.999,99 or a yield over 99.999,99%) opens marked "Valor inválido." with no result
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Route reads and writes both inputs as digits in the query string (keys rendimento and renda) with nuqs, as UC-001 BR-008 does: written on each request before the check, restored and calculated on opening
+2. Changing an input after a result clears the result, the copy option and both keys
+3. Opening a calculator from the navigation starts it empty, also when it is already open
+4. No tests in this run: /use-case-test UC-002 writes them
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Built: both inputs in the query string as digits (rendimento, renda), written before the check, restored on opening, cleared with the result. AppLayout remounts the calculator on each router navigation, so opening it from the navigation starts empty. Checked: npm run build; the 73 existing tests pass unedited; production build driven in Chrome at 360 px with a scratchpad script. No automated UC-002 tests exist yet, so no acceptance criterion is checked; next is /use-case-test UC-002.
+<!-- SECTION:NOTES:END -->

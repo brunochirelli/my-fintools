@@ -23,7 +23,7 @@ export type InputCheck = { ok: true; value: TimeToTargetInputs } | { ok: false; 
 /** A field as the page holds it: missing (not in the page address) counts as empty. */
 export type RawTimeToTargetFields = Record<TimeToTargetField, string | null | undefined>
 
-const problem = (code: InputProblem) => ({ error: code })
+export const problem = (code: InputProblem) => ({ error: code })
 
 // UC-001 BR-001: every amount holds at most 15 digits (R$ 9.999.999.999.999,99).
 export const AMOUNT_MAX_DIGITS = 15
@@ -32,7 +32,7 @@ export const RATE_MAX_DIGITS = 7
 
 // UC-001 BR-001: all four inputs are required, hold digits only, and stay within their number of digits.
 // UC-001 BR-008: a link value that holds another character (a minus sign included) or too many digits is invalid.
-const digits = (maxDigits: number) =>
+export const digits = (maxDigits: number) =>
   z
     .string()
     .nullish()

@@ -1,10 +1,11 @@
 ---
 id: TASK-5
 title: 'Required-capital calculator: enter inputs and show the required capital'
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-09T08:11:51Z'
-updated_date: '2026-12-10T07:40:41Z'
+updated_date: '2026-12-12T10:06:40Z'
 labels:
   - UC-002
   - R2
@@ -35,3 +36,19 @@ Story map steps: 'Decide the monthly income I want', 'Pick a dividend yield I be
 - [ ] #6 Usable at 360 CSS px without horizontal scrolling (NFR-005) and operable by keyboard with visible focus (NFR-006)
 - [ ] #7 UC-002 BR-001: the target monthly passive income stops at R$ 9.999.999.999.999,99 and the annual dividend yield at 99.999,99%; at its maximum a field ignores a further typed digit and ignores a longer pasted value as a whole
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. src/calc: Zod schema for annualDividendYield and targetMonthlyPassiveIncome (required, digits only, at most 7/15 digits, greater than 0), sharing the digit schema and limits of UC-001
+2. src/calc: required capital in whole centavos with BigInt, rounded half up (results reach about 1.2e20 centavos, beyond the exact range of Number)
+3. src/ui: RequiredCapitalResult shows R$ 1.234.567,89 with the estimate notice of UC-002 BR-004
+4. src/routes: RequiredCapitalRoute at /capital-necessario; route table entry; navigation between the calculators in src/layout
+5. No tests in this run: /use-case-test UC-002 writes them
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Built: src/calc/requiredCapitalInputs.ts and requiredCapital.ts (BigInt centavos, half up), RequiredCapitalResult, RequiredCapitalRoute at /capital-necessario, navigation between the calculators below the content (a header navigation would precede the form in the Tab order that the UC-001 test fixes). Checked: npm run build; the 73 existing tests pass unedited; production build driven in Chrome at 360 px with a scratchpad script. No automated UC-002 tests exist yet, so no acceptance criterion is checked; next is /use-case-test UC-002. AC #5 still names the reference spreadsheet; NFR-001 now names the reference formula, so the wording needs the same change TASK-3 AC #7 had.
+<!-- SECTION:NOTES:END -->

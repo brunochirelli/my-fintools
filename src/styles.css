@@ -14,7 +14,8 @@ body {
 }
 
 header,
-main {
+main,
+nav {
   max-width: 40rem;
   margin: 0 auto;
   padding: 0 1rem;
@@ -62,6 +63,25 @@ button {
 .result {
   margin-top: 1.5rem;
   overflow-wrap: anywhere;
+}
+
+.copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+}
+
+nav a[aria-current="page"] {
+  font-weight: 600;
 }
 
 :focus-visible {

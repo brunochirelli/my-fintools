@@ -364,3 +364,44 @@ Readings: (a) amounts 15,2 and rates 7,2, with the BR-001 lower bounds and the p
 **Answer:** (a) amounts in reais with 15 digits and 2 decimal places (at most R$ 9.999.999.999.999,99); rates as percentages with 7 digits and 2 decimal places (at most 99.999,99%); the lower bounds of BR-001 stay; the precision ceiling is the upper limit of each input.  
 **Answered by:** Bruno Chirelli, 2026-12-10  
 **Resolved in:** UC-001 BR-001, UC-002 BR-001  
+
+## OQ-026: Which text confirms that the required capital was copied?
+
+**Element:** UC-002 A3  
+**Raised by:** /use-case-implement, 2026-12-12  
+**Blocking:** No  
+**Status:** Answered  
+
+A3 says the system confirms that the value was copied but gives no wording. Readings: (a) "Valor copiado."; (b)
+"Capital necessário copiado."; (c) a confirmation that repeats the copied text, "Copiado: 1234567,89".
+
+**Answer:** (a) "Valor copiado."  
+**Answered by:** Bruno Chirelli, 2026-12-12  
+
+## OQ-027: What happens when the required capital cannot be copied?
+
+**Element:** UC-002 A3  
+**Raised by:** /use-case-implement, 2026-12-12  
+**Blocking:** No  
+**Status:** Answered  
+
+A browser can refuse access to the clipboard, and A3 has no flow for it. Readings: (a) show "Não foi possível copiar o
+valor." in place of the confirmation and keep the required capital visible; (b) show nothing.
+
+**Answer:** (a) show "Não foi possível copiar o valor." in place of the confirmation; the required capital stays visible.  
+**Answered by:** Bruno Chirelli, 2026-12-12  
+
+## OQ-028: What happens to a required capital above the maximum target amount?
+
+**Element:** UC-002 BR-005  
+**Raised by:** /use-case-implement, 2026-12-12  
+**Blocking:** No  
+**Status:** Answered  
+
+BR-005 says the copied value pastes as the target amount of UC-001, but a high target monthly passive income at a low
+annual dividend yield gives a required capital above R$ 9.999.999.999.999,99, and UC-001 BR-001 ignores a pasted value
+with more than 15 digits. Readings: (a) show and copy the value anyway; (b) show it without the option to copy it; (c)
+show and copy it with a warning that the time-to-target calculator does not take it.
+
+**Answer:** (a) show and copy the value anyway; the target amount of UC-001 ignores it when pasted.  
+**Answered by:** Bruno Chirelli, 2026-12-12  
