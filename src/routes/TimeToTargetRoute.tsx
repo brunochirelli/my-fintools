@@ -11,9 +11,9 @@ import {
   type TimeToTargetFields,
 } from '../calc/timeToTargetInputs'
 import { DigitInput } from '../ui/DigitInput'
-import { normalizeDigits } from '../ui/digits'
-import { PROBLEM_MESSAGES } from '../ui/problemMessages'
 import { TimeToTargetResult } from '../ui/TimeToTargetResult'
+import { normalizeDigits } from '../utils/digits'
+import { PROBLEM_MESSAGES } from '../utils/problemMessages'
 
 
 const EMPTY: TimeToTargetFields = { annualRate: '', target: '', monthlyInvestment: '', initialAmount: '' }

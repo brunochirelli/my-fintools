@@ -5,7 +5,7 @@ independent of how the team documents its architecture. The Layers table says wh
 each technical layer: `/use-case-implement` runs the Skill column bottom-up, `/use-case-test` runs the Test skill
 column from the integration layer up, and `/use-case-coverage` searches for the markers in the last table.
 
-**Last updated:** 2026-12-10
+**Last updated:** 2026-12-12
 
 ## Layers
 
@@ -16,7 +16,7 @@ column from the integration layer up, and `/use-case-coverage` searches for the 
 | Client      | –                                                                                                       | –     | –          | –                                     |
 | Service     | TypeScript calculation module (pure functions, runs in the browser), Zod 4 input schemas, Vitest        | –     | –          | `src/calc/`                           |
 | API         | –                                                                                                       | –     | –          | –                                     |
-| UI          | React 19 + Vite + TypeScript single-page app, React Router 8, nuqs 2, Vitest + Testing Library          | –     | –          | `src/layout/`, `src/routes/`, `src/ui/` |
+| UI          | React 19 + Vite + TypeScript single-page app, React Router 8, nuqs 2, Vitest + Testing Library          | –     | –          | `src/layout/`, `src/routes/`, `src/ui/`, `src/utils/` |
 | E2E         | Playwright (Chromium, Firefox, WebKit)                                                                  | –     | –          | `e2e/`                                |
 
 **Integration layer:**
@@ -82,13 +82,14 @@ A single flat Vite application at the repository root, with no workspace and no 
 |----------------|---------|----------------------------------------------------------------------------------------------------|
 | `src/layout/`  | UI      | The app shell around every route (header, navigation between the calculators, footer). It hosts the nuqs adapter, which needs the router context |
 | `src/routes/`  | UI      | The route components, one per calculator. Each reads and writes its inputs as search params with nuqs |
-| `src/ui/`      | UI      | Presentational components: input fields, results, estimate notice, pt-BR formatting, and their component tests (`*.test.tsx`) |
+| `src/ui/`      | UI      | Presentational components only (`*.tsx`): input fields, results, estimate notice, and their component tests (`*.test.tsx`) |
+| `src/utils/`   | UI      | Pure functions and constants the components and routes share: digit handling, pt-BR formatting and wording, problem messages, and their unit tests (`*.test.ts`). No React, no router, no nuqs |
 | `src/calc/`    | Service | Pure calculation functions, the Zod input schemas, and their Vitest unit tests (`*.test.ts`). No React, no router, no nuqs |
 | `src/router.tsx` | –     | The route table: wires `layout` to the route components. It sits above the chain, with the entry point |
 | `src/main.tsx` | –       | Entry point: creates the browser router from the route table and mounts it                         |
 | `e2e/`         | E2E     | Playwright browser tests (`*.spec.ts`)                                                             |
 
-**Dependency direction:** `layout → routes → ui → calc`. Each folder imports only from the folders to its right,
+**Dependency direction:** `layout → routes → ui → utils → calc`. Each folder imports only from the folders to its right,
 never from the left. `calc` imports nothing from the app.
 
 ## Commands

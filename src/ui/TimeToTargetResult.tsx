@@ -1,5 +1,5 @@
 import type { TimeToTarget } from "../calc/timeToTarget";
-import { timeToTargetText } from "./timeToTargetText";
+import { timeToTargetText } from "../utils/timeToTargetText";
 
 // UC-001 BR-007: every result is shown with the estimate notice.
 const ESTIMATE_NOTICE =

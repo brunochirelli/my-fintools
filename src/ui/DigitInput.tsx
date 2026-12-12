@@ -1,5 +1,5 @@
 import type { ChangeEvent, ClipboardEvent } from "react";
-import { digitsOf, formatDigits, normalizeDigits } from "./digits";
+import { digitsOf, formatDigits, normalizeDigits } from "../utils/digits";
 
 type DigitInputProps = {
   id: string;
