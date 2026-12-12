@@ -8,6 +8,11 @@ To handle the tasks and project management, we use Backlog.md.
 
 Every implementation task should follow the Backlog.md workflow and guidelines, ensuring that it is properly created, executed, and finalized using the `backlog` CLI commands linked to requirements, glossary, entities, use cases, and other relevant project artifacts.
 
+## Standards
+
+- Architectural rules, how layers depend on each other and how data flows, see [ARCHITECTURE_STANDARDS.md](./ARCHITECTURE_STANDARDS.md).
+- Code-level rules for writing components, hooks and modules, see [CODING_STANDARDS.md](./CODING_STANDARDS.md).
+
 <!-- BACKLOG.MD GUIDELINES START -->
 <!-- backlog.md-instructions-version: 1.57.4 -->
 
