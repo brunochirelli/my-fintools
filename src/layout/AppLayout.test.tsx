@@ -47,6 +47,20 @@ describe("theme button", () => {
     expect(document.documentElement.dataset.theme).toBeUndefined();
   });
 
+  it("shows an icon instead of text, named after the theme it switches to", async () => {
+    const { user } = renderApp();
+    const icon = () => screen.getByRole("button", { name: /^Tema/ }).querySelector("path")?.getAttribute("d");
+    const moon = icon();
+
+    expect(button("Tema escuro").textContent).toBe("");
+    expect(button("Tema escuro")).toHaveAttribute("title", "Tema escuro");
+
+    await user.click(button("Tema escuro"));
+
+    expect(button("Tema claro")).toHaveAttribute("title", "Tema claro");
+    expect(icon()).not.toBe(moon);
+  });
+
   it("keeps the choice between calculators", async () => {
     const { user } = renderApp();
 

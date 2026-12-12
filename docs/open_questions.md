@@ -405,3 +405,36 @@ show and copy it with a warning that the time-to-target calculator does not take
 
 **Answer:** (a) show and copy the value anyway; the target amount of UC-001 ignores it when pasted.  
 **Answered by:** Bruno Chirelli, 2026-12-12  
+
+## OQ-029: Where do the five points up to the time to target fall?
+
+**Element:** UC-001 BR-012  
+**Raised by:** /use-case-spec, 2026-12-12  
+**Blocking:** No  
+**Status:** Open  
+**Assumed:** Point k is at month k × time to target ÷ 5, rounded to the nearest month; the fifth is the time to target.  
+
+The design shows 3, 6, 9, 12 and 15 years for 180 months. It does not say what happens when the time to target does
+not divide into five whole years. Readings: (a) equal fifths rounded to the month, as assumed; (b) rounded to whole
+years; (c) five points strictly before the time to target, followed by the arrival.
+
+## OQ-030: What do the points show for a time to target under five months?
+
+**Element:** UC-001 BR-012  
+**Raised by:** /use-case-spec, 2026-12-12  
+**Blocking:** No  
+**Status:** Open  
+**Assumed:** A month that is 0 or repeats is left out, so fewer than five points are shown.  
+
+Readings: (a) one row for each distinct month, as assumed; (b) no points at all under five months.
+
+## OQ-031: Which results offer the link, and which texts confirm or refuse the copy?
+
+**Element:** UC-001 BR-013  
+**Raised by:** /use-case-spec, 2026-12-12  
+**Blocking:** No  
+**Status:** Open  
+**Assumed:** Every result offers the link, including an already reached target and a target not reached; the texts are "Link copiado." and "Não foi possível copiar o link.".  
+
+The design shows the button with a time to target only and gives no confirmation or failure text. Readings: (a) every
+result, as assumed; (b) a time to target only.

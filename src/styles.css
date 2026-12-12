@@ -234,6 +234,13 @@ nav a[aria-current="page"] {
   }
 }
 
+button.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  padding: 0;
+}
+
 button.calculate {
   margin-top: 0.25rem;
   min-height: 3.375rem;
