@@ -336,3 +336,65 @@ describe('UC-001 Calculate Time to Target: entering the inputs', () => {
     expect(field.annualRate()).toHaveValue('12,50')
   })
 })
+
+// Expected amounts come from an independent computation of the UC-001 BR-003 recurrence (Python Decimal).
+const DESIGN_LINK = `${PATH}?taxa=1000&meta=100000000&aporte=200000&inicial=5000000`
+
+const points = () => screen.queryAllByRole('listitem').map((item) => item.textContent)
+
+describe('UC-001 steps 6–7: own money, interest earned and points up to the time to target', () => {
+  it('UC-001 BR-011: shows own money and interest earned to the centavo', () => {
+    renderCalculator(DESIGN_LINK)
+
+    expect(result()).toHaveTextContent('Você investeR$ 410.000,00')
+    expect(result()).toHaveTextContent('JurosR$ 595.750,35')
+  })
+
+  it('UC-001 BR-012: shows the invested amount at five points under "No caminho"', () => {
+    renderCalculator(DESIGN_LINK)
+
+    expect(screen.getByRole('heading', { name: 'No caminho' })).toBeInTheDocument()
+    expect(points()).toEqual([
+      '3 anosR$ 149.568',
+      '6 anosR$ 282.094',
+      '9 anosR$ 458.485',
+      '12 anosR$ 693.262',
+      '15 anosR$ 1.005.750',
+    ])
+  })
+
+  it.each([
+    ['an already reached target', 'taxa=1000&meta=100000&aporte=0&inicial=100000'],
+    ['a target not reached within 100 years', 'taxa=0&meta=120001&aporte=100&inicial=0'],
+  ])('UC-001 A3/A4/BR-011/BR-012: %s shows no split and no points, and still offers the link', (_, query) => {
+    renderCalculator(`${PATH}?${query}`)
+
+    expect(screen.queryByText('Juros')).not.toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'No caminho' })).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Copiar link deste cálculo' })).toBeInTheDocument()
+  })
+})
+
+describe('UC-001 A6/A7: copying the shareable link', () => {
+  const copy = (user: ReturnType<typeof userEvent.setup>) =>
+    user.click(screen.getByRole('button', { name: 'Copiar link deste cálculo' }))
+
+  it('UC-001 A6/BR-013: shows the query string, copies the whole page address and confirms it', async () => {
+    const { user } = renderCalculator(DESIGN_LINK)
+    expect(screen.getByText('?taxa=1000&meta=100000000&aporte=200000&inicial=5000000')).toBeInTheDocument()
+
+    await copy(user)
+
+    expect(await navigator.clipboard.readText()).toBe(`${window.location.origin}${DESIGN_LINK}`)
+    expect(screen.getByText('Link copiado.')).toBeInTheDocument()
+  })
+
+  it('UC-001 A7/BR-013: says so when the clipboard refuses', async () => {
+    const { user } = renderCalculator(DESIGN_LINK)
+    vi.spyOn(navigator.clipboard, 'writeText').mockRejectedValueOnce(new Error('denied'))
+
+    await copy(user)
+
+    expect(screen.getByText('Não foi possível copiar o link.')).toBeInTheDocument()
+  })
+})

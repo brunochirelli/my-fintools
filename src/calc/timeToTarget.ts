@@ -21,6 +21,10 @@ export function monthlyInterestRate(annualRateHundredthsOfPercent: number): numb
   return (1 + annual) ** (1 / 12) - 1
 }
 
+export function investedAtMonthEnd(invested: number, monthlyGrowth: number, monthlyInvestment: number): number {
+  return invested * monthlyGrowth + monthlyInvestment
+}
+
 // UC-001 BR-003: the invested amount starts at the initial amount; at the end of each month it compounds at the
 // monthly interest rate and the monthly investment is added. Amounts stay in centavos and are never rounded, so a
 // 0% rate adds whole centavos exactly.
@@ -33,7 +37,7 @@ export function timeToTarget({ annualRate, target, monthlyInvestment, initialAmo
   let invested = initialAmount
   // UC-001 BR-005: a target first reached after month 1,200 has no time to target; month 1,200 itself is shown.
   for (let month = 1; month <= CALCULATION_HORIZON_MONTHS; month++) {
-    invested = invested * growth + monthlyInvestment
+    invested = investedAtMonthEnd(invested, growth, monthlyInvestment)
     if (invested >= reached) return { kind: 'months', months: month }
   }
   return { kind: 'beyondHorizon' }

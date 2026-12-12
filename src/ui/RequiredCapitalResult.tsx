@@ -22,6 +22,8 @@ export function RequiredCapitalResult({
       <CopyButton
         label="Copiar valor"
         text={copiedRequiredCapitalText(requiredCapital)}
+        copiedMessage="Valor copiado."
+        failedMessage="Não foi possível copiar o valor."
       />
     </div>
   );

@@ -1,6 +1,7 @@
 import { parseAsString, useQueryStates } from 'nuqs'
 import { useRef, useState, type FormEvent } from 'react'
 import { flushSync } from 'react-dom'
+import { projection, type Projection } from '../calc/projection'
 import { timeToTarget, type TimeToTarget } from '../calc/timeToTarget'
 import {
   AMOUNT_MAX_DIGITS,
@@ -34,16 +35,34 @@ const linkValue = parseAsString.withOptions({ history: 'replace' })
 const LINK_KEYS = { annualRate: linkValue, target: linkValue, monthlyInvestment: linkValue, initialAmount: linkValue }
 const LINK_URL_KEYS = { annualRate: 'taxa', target: 'meta', monthlyInvestment: 'aporte', initialAmount: 'inicial' }
 
+type Calculation = { outcome: TimeToTarget; projection: Projection | null; target: number }
+
 type CalculatorState = {
   fields: TimeToTargetFields
   problems: InputProblems
-  result: TimeToTarget | null
+  result: Calculation | null
 }
 
 // UC-001 steps 5–6 and A2: every input is checked against BR-001; only valid inputs give a time to target.
 function calculate(fields: RawTimeToTargetFields): Omit<CalculatorState, 'fields'> {
   const check = checkTimeToTargetInputs(fields)
-  return check.ok ? { problems: {}, result: timeToTarget(check.value) } : { problems: check.problems, result: null }
+  if (!check.ok) return { problems: check.problems, result: null }
+  const outcome = timeToTarget(check.value)
+  return {
+    problems: {},
+    result: {
+      outcome,
+      projection: outcome.kind === 'months' ? projection(check.value, outcome.months) : null,
+      target: check.value.target,
+    },
+  }
+}
+
+// UC-001 BR-008: the shareable link is this page's address with the four inputs as its query string, and nothing else.
+function shareableLink(fields: TimeToTargetFields) {
+  const names = Object.keys(LINK_URL_KEYS) as TimeToTargetField[]
+  const query = `?${new URLSearchParams(names.map((name) => [LINK_URL_KEYS[name], fields[name]]))}`
+  return { url: `${window.location.origin}${window.location.pathname}${query}`, query }
 }
 
 // UC-001 BR-008: (A1) opening a shareable link fills the four inputs and calculates without a request. An input that
@@ -111,7 +130,16 @@ export function TimeToTargetRoute() {
         </form>
       </Window>
       <Window title="RESULTADO.TXT" ref={resultWindow}>
-        {result ? <TimeToTargetResult result={result} /> : <WaitingForCalculation />}
+        {result ? (
+          <TimeToTargetResult
+            result={result.outcome}
+            projection={result.projection}
+            target={result.target}
+            {...shareableLink(fields)}
+          />
+        ) : (
+          <WaitingForCalculation />
+        )}
       </Window>
     </section>
   )

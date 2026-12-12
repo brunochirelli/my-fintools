@@ -12,6 +12,9 @@
 | Target Amount                   | The amount the investor wants to reach: the price of an asset, or the required capital.                                                                   | Goal Amount                    |
 | Monthly Investment              | The fixed amount the investor adds at the end of every month of the period, after that month's interest.                                                                                          | Contribution, Deposit          |
 | Initial Amount                  | The amount the investor already holds invested at the start of the period, before the first month.                                                                                    | Principal, Starting Balance    |
+| Invested Amount                 | What the investor has invested at the end of a month of the calculation: the initial amount, the monthly investments made so far and the interest earned on them. | |
+| Own Money                       | The part of an invested amount the investor put in: the initial amount plus the monthly investments made so far. | |
+| Interest Earned                 | The part of an invested amount that the monthly interest rate added: the invested amount minus the own money. | |
 | Time to Target                  | The number of whole months until the invested amount first reaches the target amount, shown in years and months and as total months.                      | Payback Period                 |
 | Calculation Horizon             | The longest time to target Fintools shows: 1,200 months (100 years); a target amount not reached by then has no time to target. |                                |
 | Annual Dividend Yield           | The yearly percentage of capital paid out as dividends; constant over the whole period.                                                                   | Dividend Rate                  |

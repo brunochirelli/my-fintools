@@ -16,6 +16,9 @@ Source: [vision.md](vision.md). Domain terms follow [glossary.md](glossary.md).
 | FR-008 | Reject Invalid Input | As an investor, I want an empty, non-numeric or negative input, an input above its maximum (R$ 9.999.999.999.999,99 for an amount, 99.999,99% for a rate), or a zero in an input that must be greater than zero (the target amount, the annual dividend yield, the target monthly passive income), to be marked at its field with a message that names the problem, without a result being shown, so that I never act on a result computed from a wrong input. | High | Open |
 | FR-009 | Copy Required Capital | As an investor planning for retirement, I want to copy the required capital with one click as a number with a decimal comma and without currency symbol or thousands separators (1234567,89) so that I can paste it into the target amount of the time-to-target calculator or into a spreadsheet. | High | Open |
 | FR-010 | Share Calculation by Link | As an investor, I want the page address to take my inputs each time I request a calculation, and opening that address to restore those inputs and calculate again, so that I can bookmark the calculation or send it to another person as a shareable link. | High | Open |
+| FR-011 | Show Projections up to the Time to Target | As an investor, I want to see the invested amount at five points up to the time to target so that I can follow my progress toward it. | Medium | Open |
+| FR-012 | Show Own Money and Interest Earned | As an investor, I want the invested amount at the time to target split into my own money and the interest earned so that I know how much of my target the interest pays for. | Medium | Open |
+| FR-013 | Copy Shareable Link | As an investor, I want to copy the shareable link of a result with one click so that I can send the calculation to another person. | Medium | Open |
 
 ## Non-Functional Requirements
 

@@ -3,16 +3,13 @@ import { useState } from "react";
 type CopyButtonProps = {
   label: string;
   text: string;
+  copiedMessage: string;
+  failedMessage: string;
 };
 
 type CopyOutcome = "copied" | "failed";
 
-const OUTCOME_MESSAGES: Record<CopyOutcome, string> = {
-  copied: "Valor copiado.",
-  failed: "Não foi possível copiar o valor.",
-};
-
-export function CopyButton({ label, text }: CopyButtonProps) {
+export function CopyButton({ label, text, copiedMessage, failedMessage }: CopyButtonProps) {
   const [outcome, setOutcome] = useState<CopyOutcome | null>(null);
 
   async function copy() {
@@ -29,7 +26,9 @@ export function CopyButton({ label, text }: CopyButtonProps) {
       <button type="button" onClick={copy}>
         {label}
       </button>
-      <span role="status">{outcome && OUTCOME_MESSAGES[outcome]}</span>
+      <span aria-live="polite">
+        {outcome && (outcome === "copied" ? copiedMessage : failedMessage)}
+      </span>
     </div>
   );
 }
