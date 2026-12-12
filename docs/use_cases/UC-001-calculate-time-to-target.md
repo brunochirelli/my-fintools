@@ -18,13 +18,11 @@ _None._
 
 ## Main Success Scenario
 
-1. The investor opens the time-to-target calculator.
-2. The investor enters the annual interest rate, the target amount (BR-010), the monthly investment and the initial amount.
-3. The investor requests the calculation.
-4. The system puts the four inputs into the page address (BR-008).
-5. The system checks every input against BR-001.
-6. The system converts the annual interest rate to the monthly interest rate (BR-002) and calculates the time to target (BR-003).
-7. The system shows the time to target in years and months and as total months (BR-006), together with the estimate notice (BR-007).
+1. The investor provides the annual interest rate, target amount, monthly investment and initial amount.
+2. The investor requests the estimated time to reach the target.
+3. The system validates the supplied parameters against the calculation rules.
+4. The system calculates the estimated time required to reach the target amount.
+5. The system informs the investor of the estimated time and communicates that the result is an estimate.
 
 ## Alternative Flows
 
@@ -33,17 +31,17 @@ _None._
 **Trigger:** The investor opens a shareable link of the time-to-target calculator (step 1)  
 **Flow:**
 
-1. The system fills the four inputs from the page address (BR-008).
-2. Use case continues at step 5.
+1. The system retrieves the parameters associated with the shared calculation.
+2. The system continues validating the parameters.
 
 ### A2: Invalid Input
 
 **Trigger:** One or more inputs break BR-001 (step 5)  
 **Flow:**
 
-1. The system marks each invalid input at its field with a message that names the problem.
-2. The system shows no time to target; the page address keeps the inputs as entered (BR-008).
-3. The investor corrects the marked inputs.
+1. The system informs the investor which parameters violate the calculation rules.
+2. The system does not produce a result.
+3. The investor corrects the invalid parameters.
 4. Use case continues at step 3.
 
 ### A3: Target Already Reached
@@ -51,7 +49,7 @@ _None._
 **Trigger:** The initial amount is equal to or greater than the target amount (step 6)  
 **Flow:**
 
-1. The system shows a time to target of "0 meses" and states that the investor already holds the target amount (BR-004), together with the estimate notice (BR-007).
+1. The system informs the investor that the target has already been reached.
 2. Use case ends.
 
 ### A4: Target Not Reached Within the Calculation Horizon
@@ -59,7 +57,7 @@ _None._
 **Trigger:** The invested amount does not reach the target amount within the calculation horizon (step 6)  
 **Flow:**
 
-1. The system states that the target amount is not reached within 100 years and shows no time to target (BR-005), together with the estimate notice (BR-007).
+1. The system informs the investor that the target cannot be reached within the 100-year calculation horizon.
 2. Use case ends.
 
 ### A5: Input Changed After a Result
