@@ -1,9 +1,12 @@
 import { NuqsAdapter } from 'nuqs/adapters/react-router/v8'
 import { NavLink, Outlet, useLocation } from 'react-router'
 import { Logo } from '../ui/Logo'
+import { ThemeToggle } from '../ui/ThemeToggle'
+import { useTheme } from './useTheme'
 
 export function AppLayout() {
   const { key } = useLocation()
+  const { theme, toggle } = useTheme()
 
   return (
     <NuqsAdapter>
@@ -12,6 +15,7 @@ export function AppLayout() {
           <Logo />
           Fintools
         </h1>
+        <ThemeToggle theme={theme} onToggle={toggle} />
         <nav aria-label="Calculadoras">
           <NavLink to="/capital-necessario">Capital necessário</NavLink>
           <NavLink to="/tempo-ate-a-meta">Tempo até a meta</NavLink>

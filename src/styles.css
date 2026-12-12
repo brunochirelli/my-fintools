@@ -6,37 +6,28 @@
 
 :root {
   color-scheme: light dark;
-  --bg: #ebe5d2;
-  --panel: #fbf8ee;
-  --ink: #16150f;
-  --muted: #545043;
-  --line: #16150f;
-  --accent: #2b2bd6;
-  --on-accent: #fff;
-  --error: #a8150b;
-  --glitch-a: #ff2d8a;
-  --glitch-b: #00a9c4;
-  --grid: rgb(22 21 15 / 0.08);
-  --scanline: rgb(0 0 0 / 0.05);
+  --bg: light-dark(#ebe5d2, #07110d);
+  --panel: light-dark(#fbf8ee, #0b1a13);
+  --ink: light-dark(#16150f, #d9ffe9);
+  --muted: light-dark(#545043, #85bb9d);
+  --line: light-dark(#16150f, #2f6b4c);
+  --accent: light-dark(#2b2bd6, #5dff9a);
+  --on-accent: light-dark(#fff, #04150b);
+  --error: light-dark(#a8150b, #ff8593);
+  --glitch-a: light-dark(#ff2d8a, #ff3ea5);
+  --glitch-b: light-dark(#00a9c4, #2ee6ff);
+  --grid: light-dark(rgb(22 21 15 / 0.08), rgb(93 255 154 / 0.07));
+  --scanline: light-dark(rgb(0 0 0 / 0.05), rgb(0 0 0 / 0.16));
   --pixel: "Pixelify Sans", monospace;
   --mono: "IBM Plex Mono", ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #07110d;
-    --panel: #0b1a13;
-    --ink: #d9ffe9;
-    --muted: #85bb9d;
-    --line: #2f6b4c;
-    --accent: #5dff9a;
-    --on-accent: #04150b;
-    --error: #ff8593;
-    --glitch-a: #ff3ea5;
-    --glitch-b: #2ee6ff;
-    --grid: rgb(93 255 154 / 0.07);
-    --scanline: rgb(0 0 0 / 0.16);
-  }
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 body {
@@ -71,7 +62,7 @@ header {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 0.75rem;
   padding-block: 1rem;
 }
@@ -85,7 +76,7 @@ h1 {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  margin: 0;
+  margin: 0 auto 0 0;
   font-size: 2rem;
   text-transform: uppercase;
   text-shadow:

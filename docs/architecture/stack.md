@@ -43,7 +43,7 @@ alone, and a use case is tested in its integration layer. A project without an E
 **Why there is no backend.** Fintools has no accounts (C-004), stores no input or result on a server or in browser
 storage (C-005), and runs every calculation in the investor's browser (NFR-007). So there is no Migration,
 Persistence, Client, or API layer. The app is a static single-page app, and its only state is the page address
-(FR-010). The use cases name no secondary actors, so the project calls no external system.
+(FR-010) and the remembered theme choice (ADR-003). The use cases name no secondary actors, so the project calls no external system.
 
 **The Service layer runs in the browser.** In this project, the Service layer is a pure TypeScript calculation
 module under `src/calc/`. It holds the business rules (rate conversion, time to target, required capital), has no
@@ -70,7 +70,8 @@ were not chosen, because their skills build on an API layer.
 
 The Zod schemas are part of the calculation module, because the input rules are business rules. The UI only maps a
 failed check to the message shown at its field. The UI never stores inputs in `localStorage`, `sessionStorage`,
-or cookies (C-005). The page address is the only state that outlives a render.
+or cookies (C-005). Besides the page address, the only state that outlives a render is the theme choice, kept in
+`localStorage` (ADR-003).
 
 **E2E covers the browsers of C-002.** Playwright runs Chromium, Firefox, and WebKit (Safari's engine) at a desktop
 viewport and at a 360 CSS px mobile viewport (NFR-005).

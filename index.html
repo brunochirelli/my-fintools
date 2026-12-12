@@ -6,6 +6,13 @@
     <meta name="referrer" content="no-referrer" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Fintools</title>
+    <!-- ADR-003: a remembered theme applies before the first paint. -->
+    <script>
+      try {
+        const theme = localStorage.getItem('fintools.theme')
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme
+      } catch {}
+    </script>
   </head>
   <body>
     <div id="root"></div>
