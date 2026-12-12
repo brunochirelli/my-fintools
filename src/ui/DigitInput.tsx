@@ -4,12 +4,10 @@ import { digitsOf, formatDigits, normalizeDigits } from "../utils/digits";
 type DigitInputProps = {
   id: string;
   label: string;
-  /** The value as digits, last two are the decimal places; empty when nothing is entered. */
   value: string;
   maxDigits: number;
   prefix?: string;
   suffix?: string;
-  /** The message that marks the input as invalid. */
   problem?: string;
   onChange: (digits: string) => void;
 };
@@ -32,8 +30,8 @@ export function DigitInput({
     const typed = digitsOf(event.target.value);
     const shown = digitsOf(formatDigits(value));
     let next = normalizeDigits(typed);
-    // Deleting a digit from R$ 0,00 empties the input instead of keeping it at zero.
-    if (value === "0" && typed.length < shown.length) next = "";
+    const deletedDigitFromZero = value === "0" && typed.length < shown.length;
+    if (deletedDigitFromZero) next = "";
     // A dropped character leaves the digits as they were: the input did not change (BR-009).
     if (next.length > maxDigits || next === value) return;
     onChange(next);
