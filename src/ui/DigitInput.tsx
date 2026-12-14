@@ -1,5 +1,6 @@
 import type { ChangeEvent, ClipboardEvent } from "react";
 import { digitsOf, formatDigits, normalizeDigits } from "../utils/digits";
+import "./DigitInput.css";
 
 type DigitInputProps = {
   id: string;
@@ -49,9 +50,9 @@ export function DigitInput({
   }
 
   return (
-    <div className="field">
+    <div className="digit-input">
       <label htmlFor={id}>{label}</label>
-      <div className="field-box">
+      <div className="digit-input-box">
         {prefix && <span aria-hidden="true">{prefix}</span>}
         <input
           id={id}
@@ -68,7 +69,7 @@ export function DigitInput({
       </div>
 
       {problem && (
-        <p id={problemId} className="field-problem">
+        <p id={problemId} className="digit-input-problem">
           {problem}
         </p>
       )}
