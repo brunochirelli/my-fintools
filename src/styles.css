@@ -4,32 +4,6 @@
   box-sizing: border-box;
 }
 
-:root {
-  color-scheme: light dark;
-  --bg: light-dark(#ebe5d2, #07110d);
-  --panel: light-dark(#fbf8ee, #0b1a13);
-  --ink: light-dark(#16150f, #d9ffe9);
-  --muted: light-dark(#545043, #85bb9d);
-  --line: light-dark(#16150f, #2f6b4c);
-  --accent: light-dark(#2b2bd6, #5dff9a);
-  --on-accent: light-dark(#fff, #04150b);
-  --error: light-dark(#a8150b, #ff8593);
-  --glitch-a: light-dark(#ff2d8a, #ff3ea5);
-  --glitch-b: light-dark(#00a9c4, #2ee6ff);
-  --grid: light-dark(rgb(22 21 15 / 0.08), rgb(93 255 154 / 0.07));
-  --scanline: light-dark(rgb(0 0 0 / 0.05), rgb(0 0 0 / 0.16));
-  --pixel: "Pixelify Sans", monospace;
-  --mono: "IBM Plex Mono", ui-monospace, monospace;
-}
-
-:root[data-theme="light"] {
-  color-scheme: light;
-}
-
-:root[data-theme="dark"] {
-  color-scheme: dark;
-}
-
 body {
   margin: 0;
   min-height: 100vh;

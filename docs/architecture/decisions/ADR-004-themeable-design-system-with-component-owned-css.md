@@ -15,13 +15,13 @@
 
 ## Decision
 
-- A theme is a set of CSS custom properties (tokens). Components take colors and fonts from tokens only, never
-  as literal values.
+- A theme is a set of CSS custom properties (tokens), declared in `src/theme.css`. Components take colors and
+  fonts from tokens only, never as literal values.
 - A design system component lives in `src/ui/` with its own stylesheet beside it, named after it
   (`Button.tsx`, `Button.css`), and imports that stylesheet.
 - Callers choose a look through the component's props. A class name passed by a caller, or a selector in
   `src/styles.css`, only places the component, such as its margin.
-- `src/styles.css` keeps the tokens, the page layout and the styles of parts that are not yet components.
+- `src/styles.css` keeps the page layout and the styles of parts that are not yet components.
 - Components move one at a time, starting with the button.
 
 ## Consequences
