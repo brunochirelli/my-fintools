@@ -11,7 +11,13 @@
       // Tells the debugger when the server is ready, so Chrome opens only after that
       "problemMatcher": {
         "owner": "vite",
-        "pattern": { "regexp": "^(.+):(\\d+):(\\d+): (.+)$", "file": 1, "line": 2, "column": 3, "message": 4 },
+        "pattern": {
+          "regexp": "^(.+):(\\d+):(\\d+): (.+)$",
+          "file": 1,
+          "line": 2,
+          "column": 3,
+          "message": 4
+        },
         "background": {
           "activeOnStart": true,
           "beginsPattern": "> vite",

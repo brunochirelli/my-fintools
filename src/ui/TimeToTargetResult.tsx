@@ -21,7 +21,13 @@ type TimeToTargetResultProps = {
   query: string;
 };
 
-export function TimeToTargetResult({ result, projection, target, url, query }: TimeToTargetResultProps) {
+export function TimeToTargetResult({
+  result,
+  projection,
+  target,
+  url,
+  query,
+}: TimeToTargetResultProps) {
   return (
     <div className="result">
       <div role="status">
@@ -39,7 +45,10 @@ export function TimeToTargetResult({ result, projection, target, url, query }: T
         )}
         {projection && (
           <>
-            <MoneySplit ownMoney={projection.ownMoney} interest={projection.interest} />
+            <MoneySplit
+              ownMoney={projection.ownMoney}
+              interest={projection.interest}
+            />
             <ProjectionPoints points={projection.points} target={target} />
           </>
         )}

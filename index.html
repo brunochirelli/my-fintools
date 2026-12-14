@@ -9,8 +9,9 @@
     <!-- ADR-003: a remembered theme applies before the first paint. -->
     <script>
       try {
-        const theme = localStorage.getItem('fintools.theme')
-        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme
+        const theme = localStorage.getItem("fintools.theme");
+        if (theme === "light" || theme === "dark")
+          document.documentElement.dataset.theme = theme;
       } catch {}
     </script>
   </head>

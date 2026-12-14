@@ -49,7 +49,11 @@ describe("theme button", () => {
 
   it("shows an icon instead of text, named after the theme it switches to", async () => {
     const { user } = renderApp();
-    const icon = () => screen.getByRole("button", { name: /^Tema/ }).querySelector("path")?.getAttribute("d");
+    const icon = () =>
+      screen
+        .getByRole("button", { name: /^Tema/ })
+        .querySelector("path")
+        ?.getAttribute("d");
     const moon = icon();
 
     expect(button("Tema escuro").textContent).toBe("");
@@ -87,11 +91,19 @@ describe("theme button", () => {
 
     await user.click(button("Tema escuro"));
     await user.click(screen.getByRole("link", { name: "Capital necessário" }));
-    await user.type(screen.getByLabelText("Rendimento anual de dividendos"), "600");
-    await user.type(screen.getByLabelText("Renda passiva mensal desejada"), "500000");
+    await user.type(
+      screen.getByLabelText("Rendimento anual de dividendos"),
+      "600",
+    );
+    await user.type(
+      screen.getByLabelText("Renda passiva mensal desejada"),
+      "500000",
+    );
     await user.click(button("Calcular"));
 
-    expect(Object.entries({ ...localStorage })).toEqual([["fintools.theme", "dark"]]);
+    expect(Object.entries({ ...localStorage })).toEqual([
+      ["fintools.theme", "dark"],
+    ]);
     expect(sessionStorage.length).toBe(0);
     expect(document.cookie).toBe("");
   });
@@ -100,7 +112,11 @@ describe("theme button", () => {
     const blocked = () => {
       throw new DOMException("blocked", "SecurityError");
     };
-    vi.stubGlobal("localStorage", { getItem: blocked, setItem: blocked, clear: () => {} });
+    vi.stubGlobal("localStorage", {
+      getItem: blocked,
+      setItem: blocked,
+      clear: () => {},
+    });
     const { user } = renderApp();
 
     await user.click(button("Tema escuro"));

@@ -13,5 +13,10 @@ export function projectionRows(points: ProjectionPoint[], target: number) {
     amount: wholeReaisText(invested),
     share: Math.min(invested / target, 1),
   }));
-  return { rows, stacked: rows.some(({ amount }) => amount.length > LONGEST_AMOUNT_BESIDE_BAR) };
+  return {
+    rows,
+    stacked: rows.some(
+      ({ amount }) => amount.length > LONGEST_AMOUNT_BESIDE_BAR,
+    ),
+  };
 }

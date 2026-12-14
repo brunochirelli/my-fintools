@@ -1,8 +1,8 @@
-import { parseAsString, useQueryStates } from 'nuqs'
-import { useRef, useState, type FormEvent } from 'react'
-import { flushSync } from 'react-dom'
-import { projection, type Projection } from '../calc/projection'
-import { timeToTarget, type TimeToTarget } from '../calc/timeToTarget'
+import { parseAsString, useQueryStates } from "nuqs";
+import { useRef, useState, type FormEvent } from "react";
+import { flushSync } from "react-dom";
+import { projection, type Projection } from "../calc/projection";
+import { timeToTarget, type TimeToTarget } from "../calc/timeToTarget";
 import {
   AMOUNT_MAX_DIGITS,
   checkTimeToTargetInputs,
@@ -11,100 +11,165 @@ import {
   type RawTimeToTargetFields,
   type TimeToTargetField,
   type TimeToTargetFields,
-} from '../calc/timeToTargetInputs'
-import { DigitInput } from '../ui/DigitInput'
-import { TimeToTargetResult } from '../ui/TimeToTargetResult'
-import { WaitingForCalculation } from '../ui/WaitingForCalculation'
-import { Window } from '../ui/Window'
-import { normalizeDigits } from '../utils/digits'
-import { PROBLEM_MESSAGES } from '../utils/problemMessages'
-import { isBelowFold } from '../utils/isBelowFold'
+} from "../calc/timeToTargetInputs";
+import { DigitInput } from "../ui/DigitInput";
+import { TimeToTargetResult } from "../ui/TimeToTargetResult";
+import { WaitingForCalculation } from "../ui/WaitingForCalculation";
+import { Window } from "../ui/Window";
+import { normalizeDigits } from "../utils/digits";
+import { PROBLEM_MESSAGES } from "../utils/problemMessages";
+import { isBelowFold } from "../utils/isBelowFold";
 
+const EMPTY: TimeToTargetFields = {
+  annualRate: "",
+  target: "",
+  monthlyInvestment: "",
+  initialAmount: "",
+};
 
-const EMPTY: TimeToTargetFields = { annualRate: '', target: '', monthlyInvestment: '', initialAmount: '' }
-
-const INPUTS: { name: TimeToTargetField; id: string; label: string; maxDigits: number; prefix?: string; suffix?: string }[] = [
-  { name: 'annualRate', id: 'annual-rate', label: 'Taxa de juros anual', maxDigits: RATE_MAX_DIGITS, suffix: '%' },
-  { name: 'target', id: 'target', label: 'Valor da meta', maxDigits: AMOUNT_MAX_DIGITS, prefix: 'R$' },
-  { name: 'monthlyInvestment', id: 'monthly-investment', label: 'Aporte mensal', maxDigits: AMOUNT_MAX_DIGITS, prefix: 'R$' },
-  { name: 'initialAmount', id: 'initial-amount', label: 'Valor inicial', maxDigits: AMOUNT_MAX_DIGITS, prefix: 'R$' },
-]
+const INPUTS: {
+  name: TimeToTargetField;
+  id: string;
+  label: string;
+  maxDigits: number;
+  prefix?: string;
+  suffix?: string;
+}[] = [
+  {
+    name: "annualRate",
+    id: "annual-rate",
+    label: "Taxa de juros anual",
+    maxDigits: RATE_MAX_DIGITS,
+    suffix: "%",
+  },
+  {
+    name: "target",
+    id: "target",
+    label: "Valor da meta",
+    maxDigits: AMOUNT_MAX_DIGITS,
+    prefix: "R$",
+  },
+  {
+    name: "monthlyInvestment",
+    id: "monthly-investment",
+    label: "Aporte mensal",
+    maxDigits: AMOUNT_MAX_DIGITS,
+    prefix: "R$",
+  },
+  {
+    name: "initialAmount",
+    id: "initial-amount",
+    label: "Valor inicial",
+    maxDigits: AMOUNT_MAX_DIGITS,
+    prefix: "R$",
+  },
+];
 
 // UC-001 BR-008: the shareable link holds the four inputs, each as its digits, under these keys.
-const linkValue = parseAsString.withOptions({ history: 'replace' })
-const LINK_KEYS = { annualRate: linkValue, target: linkValue, monthlyInvestment: linkValue, initialAmount: linkValue }
-const LINK_URL_KEYS = { annualRate: 'taxa', target: 'meta', monthlyInvestment: 'aporte', initialAmount: 'inicial' }
+const linkValue = parseAsString.withOptions({ history: "replace" });
+const LINK_KEYS = {
+  annualRate: linkValue,
+  target: linkValue,
+  monthlyInvestment: linkValue,
+  initialAmount: linkValue,
+};
+const LINK_URL_KEYS = {
+  annualRate: "taxa",
+  target: "meta",
+  monthlyInvestment: "aporte",
+  initialAmount: "inicial",
+};
 
-type Calculation = { outcome: TimeToTarget; projection: Projection | null; target: number }
+type Calculation = {
+  outcome: TimeToTarget;
+  projection: Projection | null;
+  target: number;
+};
 
 type CalculatorState = {
-  fields: TimeToTargetFields
-  problems: InputProblems
-  result: Calculation | null
-}
+  fields: TimeToTargetFields;
+  problems: InputProblems;
+  result: Calculation | null;
+};
 
 // UC-001 steps 5–6 and A2: every input is checked against BR-001; only valid inputs give a time to target.
-function calculate(fields: RawTimeToTargetFields): Omit<CalculatorState, 'fields'> {
-  const check = checkTimeToTargetInputs(fields)
-  if (!check.ok) return { problems: check.problems, result: null }
-  const outcome = timeToTarget(check.value)
+function calculate(
+  fields: RawTimeToTargetFields,
+): Omit<CalculatorState, "fields"> {
+  const check = checkTimeToTargetInputs(fields);
+  if (!check.ok) return { problems: check.problems, result: null };
+  const outcome = timeToTarget(check.value);
   return {
     problems: {},
     result: {
       outcome,
-      projection: outcome.kind === 'months' ? projection(check.value, outcome.months) : null,
+      projection:
+        outcome.kind === "months"
+          ? projection(check.value, outcome.months)
+          : null,
       target: check.value.target,
     },
-  }
+  };
 }
 
 // UC-001 BR-008: the shareable link is this page's address with the four inputs as its query string, and nothing else.
 function shareableLink(fields: TimeToTargetFields) {
-  const names = Object.keys(LINK_URL_KEYS) as TimeToTargetField[]
-  const query = `?${new URLSearchParams(names.map((name) => [LINK_URL_KEYS[name], fields[name]]))}`
-  return { url: `${window.location.origin}${window.location.pathname}${query}`, query }
+  const names = Object.keys(LINK_URL_KEYS) as TimeToTargetField[];
+  const query = `?${new URLSearchParams(names.map((name) => [LINK_URL_KEYS[name], fields[name]]))}`;
+  return {
+    url: `${window.location.origin}${window.location.pathname}${query}`,
+    query,
+  };
 }
 
 // UC-001 BR-008: (A1) opening a shareable link fills the four inputs and calculates without a request. An input that
 // is missing or invalid in the link opens empty and marked. An address with none of the four inputs is no link.
 function openLink(link: RawTimeToTargetFields): CalculatorState {
-  if (Object.values(link).every((value) => value == null)) return { fields: EMPTY, problems: {}, result: null }
-  const { problems, result } = calculate(link)
-  const fields = { ...EMPTY }
+  if (Object.values(link).every((value) => value == null))
+    return { fields: EMPTY, problems: {}, result: null };
+  const { problems, result } = calculate(link);
+  const fields = { ...EMPTY };
   for (const name of Object.keys(fields) as TimeToTargetField[]) {
-    const value = link[name]
-    if (value != null && problems[name] !== 'invalid') fields[name] = normalizeDigits(value)
+    const value = link[name];
+    if (value != null && problems[name] !== "invalid")
+      fields[name] = normalizeDigits(value);
   }
-  return { fields, problems, result }
+  return { fields, problems, result };
 }
 
 export function TimeToTargetRoute() {
-  const [link, setLink] = useQueryStates(LINK_KEYS, { urlKeys: LINK_URL_KEYS })
-  const [{ fields, problems, result }, setState] = useState<CalculatorState>(() => openLink(link))
-  const resultWindow = useRef<HTMLDivElement>(null)
+  const [link, setLink] = useQueryStates(LINK_KEYS, { urlKeys: LINK_URL_KEYS });
+  const [{ fields, problems, result }, setState] = useState<CalculatorState>(
+    () => openLink(link),
+  );
+  const resultWindow = useRef<HTMLDivElement>(null);
 
   function change(name: TimeToTargetField, digits: string) {
     // UC-001 BR-009: (A5) changing an input while a result is shown clears the result and the inputs in the page
     // address until the next calculation.
-    if (result) void setLink(null)
+    if (result) void setLink(null);
     setState((current) => ({
       fields: { ...current.fields, [name]: digits },
       // A mark stays until the investor changes that input.
       problems: { ...current.problems, [name]: undefined },
       result: null,
-    }))
+    }));
   }
 
   // UC-001 steps 3–7: the investor requests the calculation.
   function requestCalculation(event: FormEvent) {
-    event.preventDefault()
+    event.preventDefault();
     // UC-001 BR-008: (step 4) before the check, the page address takes the four inputs as entered, valid or not.
-    void setLink(fields)
-    const calculation = calculate(fields)
-    flushSync(() => setState({ fields, ...calculation }))
-    const panel = resultWindow.current
-    if (calculation.result && panel && isBelowFold(panel.getBoundingClientRect().top, window.innerHeight))
-      panel.scrollIntoView({ block: 'start' })
+    void setLink(fields);
+    const calculation = calculate(fields);
+    flushSync(() => setState({ fields, ...calculation }));
+    const panel = resultWindow.current;
+    if (
+      calculation.result &&
+      panel &&
+      isBelowFold(panel.getBoundingClientRect().top, window.innerHeight)
+    )
+      panel.scrollIntoView({ block: "start" });
   }
 
   return (
@@ -113,7 +178,7 @@ export function TimeToTargetRoute() {
         <h2>Tempo até a meta</h2>
         <form noValidate onSubmit={requestCalculation}>
           {INPUTS.map(({ name, ...input }) => {
-            const problem = problems[name]
+            const problem = problems[name];
             return (
               <DigitInput
                 key={name}
@@ -122,7 +187,7 @@ export function TimeToTargetRoute() {
                 problem={problem && PROBLEM_MESSAGES[problem]}
                 onChange={(digits) => change(name, digits)}
               />
-            )
+            );
           })}
           <button type="submit" className="calculate">
             Calcular <span aria-hidden="true">↵</span>
@@ -142,5 +207,5 @@ export function TimeToTargetRoute() {
         )}
       </Window>
     </section>
-  )
+  );
 }

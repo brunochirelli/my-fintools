@@ -1,12 +1,12 @@
-import { NuqsAdapter } from 'nuqs/adapters/react-router/v8'
-import { NavLink, Outlet, useLocation } from 'react-router'
-import { Logo } from '../ui/Logo'
-import { ThemeToggle } from '../ui/ThemeToggle'
-import { useTheme } from './useTheme'
+import { NuqsAdapter } from "nuqs/adapters/react-router/v8";
+import { NavLink, Outlet, useLocation } from "react-router";
+import { Logo } from "../ui/Logo";
+import { ThemeToggle } from "../ui/ThemeToggle";
+import { useTheme } from "./useTheme";
 
 export function AppLayout() {
-  const { key } = useLocation()
-  const { theme, toggle } = useTheme()
+  const { key } = useLocation();
+  const { theme, toggle } = useTheme();
 
   return (
     <NuqsAdapter>
@@ -26,5 +26,5 @@ export function AppLayout() {
         <Outlet key={key} />
       </main>
     </NuqsAdapter>
-  )
+  );
 }

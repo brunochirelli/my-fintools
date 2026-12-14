@@ -9,7 +9,12 @@ type CopyButtonProps = {
 
 type CopyOutcome = "copied" | "failed";
 
-export function CopyButton({ label, text, copiedMessage, failedMessage }: CopyButtonProps) {
+export function CopyButton({
+  label,
+  text,
+  copiedMessage,
+  failedMessage,
+}: CopyButtonProps) {
   const [outcome, setOutcome] = useState<CopyOutcome | null>(null);
 
   async function copy() {

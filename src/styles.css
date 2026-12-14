@@ -48,7 +48,11 @@ body::after {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  background: repeating-linear-gradient(0deg, var(--scanline) 0 1px, transparent 1px 4px);
+  background: repeating-linear-gradient(
+    0deg,
+    var(--scanline) 0 1px,
+    transparent 1px 4px
+  );
 }
 
 header,
@@ -125,7 +129,11 @@ h2 {
   content: "";
   flex: 1;
   height: 0.75rem;
-  background: repeating-linear-gradient(0deg, var(--line) 0 2px, transparent 2px 5px);
+  background: repeating-linear-gradient(
+    0deg,
+    var(--line) 0 2px,
+    transparent 2px 5px
+  );
 }
 
 .window-body {
@@ -326,7 +334,11 @@ h3 {
 
 .split-interest,
 .legend-interest::before {
-  background: repeating-linear-gradient(90deg, var(--accent) 0 6px, transparent 6px 9px);
+  background: repeating-linear-gradient(
+    90deg,
+    var(--accent) 0 6px,
+    transparent 6px 9px
+  );
 }
 
 .split-legend {
@@ -391,7 +403,11 @@ h3 {
 .points-bar span {
   display: block;
   height: 100%;
-  background: repeating-linear-gradient(90deg, var(--accent) 0 6px, transparent 6px 9px);
+  background: repeating-linear-gradient(
+    90deg,
+    var(--accent) 0 6px,
+    transparent 6px 9px
+  );
 }
 
 .points-amount {
