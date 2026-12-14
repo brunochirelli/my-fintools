@@ -1,0 +1,10 @@
+/* The pixel font is for the logo and window bars only: its 5 reads as an S and its C as an O. */
+.result-value {
+  margin: 0 0 1rem;
+  font-size: clamp(1.75rem, 5vw, 3rem);
+  font-weight: 700;
+  line-height: 1.15;
+  text-shadow:
+    -1px 0 var(--glitch-a),
+    1px 0 var(--glitch-b);
+}

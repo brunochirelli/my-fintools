@@ -1,0 +1,5 @@
+.estimate-notice {
+  max-width: 64ch;
+  color: var(--muted);
+  font-size: 0.75rem;
+}

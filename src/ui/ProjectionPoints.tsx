@@ -1,5 +1,6 @@
 import type { ProjectionPoint } from "../calc/projection";
 import { projectionRows } from "../utils/projectionRows";
+import "./ProjectionPoints.css";
 
 type ProjectionPointsProps = {
   points: ProjectionPoint[];
@@ -11,15 +12,21 @@ export function ProjectionPoints({ points, target }: ProjectionPointsProps) {
 
   return (
     <>
-      <h3>No caminho</h3>
-      <ol className={stacked ? "points points-stacked" : "points"}>
+      <h3 className="projection-points-title">No caminho</h3>
+      <ol
+        className={
+          stacked
+            ? "projection-points projection-points-stacked"
+            : "projection-points"
+        }
+      >
         {rows.map(({ month, duration, amount, share }) => (
           <li key={month}>
             <span>{duration}</span>
-            <span className="points-bar" aria-hidden="true">
+            <span className="projection-points-bar" aria-hidden="true">
               <span style={{ width: `${share * 100}%` }} />
             </span>
-            <span className="points-amount">{amount}</span>
+            <span className="projection-points-amount">{amount}</span>
           </li>
         ))}
       </ol>

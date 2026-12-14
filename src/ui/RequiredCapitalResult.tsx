@@ -3,6 +3,9 @@ import {
   requiredCapitalText,
 } from "../utils/requiredCapitalText";
 import { CopyButton } from "./CopyButton";
+import { EstimateNotice } from "./EstimateNotice";
+import { Result } from "./Result";
+import { ResultValue } from "./ResultValue";
 
 // UC-002 BR-004: every required capital is shown with the estimate notice.
 const ESTIMATE_NOTICE =
@@ -14,17 +17,18 @@ export function RequiredCapitalResult({
   requiredCapital: bigint;
 }) {
   return (
-    <div className="result">
-      <div role="status">
-        <p className="result-value">{requiredCapitalText(requiredCapital)}</p>
-        <p className="estimate-notice">{ESTIMATE_NOTICE}</p>
-      </div>
-      <CopyButton
-        label="Copiar valor"
-        text={copiedRequiredCapitalText(requiredCapital)}
-        copiedMessage="Valor copiado."
-        failedMessage="Não foi possível copiar o valor."
-      />
-    </div>
+    <Result
+      actions={
+        <CopyButton
+          label="Copiar valor"
+          text={copiedRequiredCapitalText(requiredCapital)}
+          copiedMessage="Valor copiado."
+          failedMessage="Não foi possível copiar o valor."
+        />
+      }
+    >
+      <ResultValue>{requiredCapitalText(requiredCapital)}</ResultValue>
+      <EstimateNotice>{ESTIMATE_NOTICE}</EstimateNotice>
+    </Result>
   );
 }

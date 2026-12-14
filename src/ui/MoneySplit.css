@@ -1,0 +1,60 @@
+.money-split {
+  padding: 0.875rem;
+  border: 2px solid var(--line);
+}
+
+.money-split-bar {
+  display: flex;
+  gap: 3px;
+  height: 1.25rem;
+}
+
+.money-split-bar span {
+  flex-basis: 0;
+}
+
+.money-split-own,
+.money-split-legend-own::before {
+  background: var(--ink);
+}
+
+.money-split-interest,
+.money-split-legend-interest::before {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--accent) 0 6px,
+    transparent 6px 9px
+  );
+}
+
+.money-split-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin: 0.75rem 0 0;
+}
+
+.money-split-legend div:last-child {
+  margin-left: auto;
+  text-align: right;
+}
+
+.money-split-legend dt {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.money-split-legend dt::before {
+  content: "";
+  display: inline-block;
+  width: 0.625rem;
+  height: 0.625rem;
+  margin-right: 0.5rem;
+}
+
+.money-split-legend dd {
+  margin: 0;
+  font-size: clamp(0.875rem, 4.8cqi, 1.125rem);
+  font-weight: 700;
+}

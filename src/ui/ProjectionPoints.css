@@ -1,0 +1,75 @@
+.projection-points-title {
+  margin: 1.25rem 0 0.75rem;
+  font-size: 1.125rem;
+}
+
+.projection-points {
+  display: grid;
+  grid-template-columns: fit-content(40%) minmax(3rem, 1fr) max-content;
+  gap: 0.625rem 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8125rem;
+}
+
+.projection-points li {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+}
+
+.projection-points li:last-child {
+  font-weight: 700;
+}
+
+.projection-points-bar {
+  height: 1.25rem;
+  padding: 2px;
+  border: 1px solid var(--line);
+}
+
+.projection-points-bar span {
+  display: block;
+  height: 100%;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--accent) 0 6px,
+    transparent 6px 9px
+  );
+}
+
+.projection-points-amount {
+  text-align: right;
+}
+
+.projection-points-stacked {
+  grid-template-columns: 1fr max-content;
+}
+
+.projection-points-stacked .projection-points-bar {
+  grid-row: 2;
+  grid-column: 1 / -1;
+}
+
+.projection-points-stacked .projection-points-amount {
+  grid-row: 1;
+  grid-column: 2;
+}
+
+@container (max-width: 16rem) {
+  .projection-points {
+    grid-template-columns: 1fr max-content;
+  }
+
+  .projection-points-bar {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+
+  .projection-points-amount {
+    grid-row: 1;
+    grid-column: 2;
+  }
+}
