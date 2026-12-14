@@ -84,7 +84,7 @@ A single flat Vite application at the repository root, with no workspace and no 
 |----------------|---------|----------------------------------------------------------------------------------------------------|
 | `src/layout/`  | UI      | The app shell around every route (header, navigation between the calculators, footer). It hosts the nuqs adapter, which needs the router context |
 | `src/routes/`  | UI      | The route components, one per calculator. Each reads and writes its inputs as search params with nuqs |
-| `src/ui/`      | UI      | Presentational components only (`*.tsx`): input fields, results, estimate notice, and their component tests (`*.test.tsx`) |
+| `src/ui/`      | UI      | Presentational components only (`*.tsx`): the design system components such as the button, input fields, results, estimate notice, each with its own stylesheet (`*.css`) when it has one, and their component tests (`*.test.tsx`) |
 | `src/utils/`   | UI      | Pure functions and constants the components and routes share: digit handling, pt-BR formatting and wording, problem messages, and their unit tests (`*.test.ts`). No React, no router, no nuqs |
 | `src/calc/`    | Service | Pure calculation functions, the Zod input schemas, and their Vitest unit tests (`*.test.ts`). No React, no router, no nuqs |
 | `src/router.tsx` | –     | The route table: wires `layout` to the route components. It sits above the chain, with the entry point |

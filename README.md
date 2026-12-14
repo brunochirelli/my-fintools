@@ -5,7 +5,6 @@ target amount. Everything runs in the browser. See [docs/vision.md](docs/vision.
 
 <img width="960" height="608" alt="fintools-demo" src="https://github.com/user-attachments/assets/2f0d0538-aea7-40bc-ab1c-21f2dfb5120c" />
 
-
 ## Run
 
 Requires Node.js 22 or later.

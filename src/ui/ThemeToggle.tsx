@@ -1,4 +1,5 @@
 import type { Theme } from "../utils/theme";
+import { Button } from "./Button";
 
 type ThemeToggleProps = {
   theme: Theme;
@@ -14,13 +15,7 @@ export function ThemeToggle({ theme, onToggle }: ThemeToggleProps) {
   const label = theme === "dark" ? "Tema claro" : "Tema escuro";
 
   return (
-    <button
-      type="button"
-      className="theme-toggle"
-      aria-label={label}
-      title={label}
-      onClick={onToggle}
-    >
+    <Button variant="icon" aria-label={label} title={label} onClick={onToggle}>
       <svg
         aria-hidden="true"
         width="18"
@@ -31,6 +26,6 @@ export function ThemeToggle({ theme, onToggle }: ThemeToggleProps) {
       >
         <path d={theme === "dark" ? SUN : MOON} />
       </svg>
-    </button>
+    </Button>
   );
 }

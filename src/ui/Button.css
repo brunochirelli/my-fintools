@@ -1,0 +1,29 @@
+.button {
+  min-height: 2.75rem;
+  padding: 0.5rem 0.875rem;
+  border: 2px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  font: 700 0.8125rem var(--mono);
+  cursor: pointer;
+}
+
+.button-primary {
+  min-height: 3.375rem;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 1.125rem;
+  box-shadow: 4px 4px 0 var(--line);
+}
+
+.button-primary:active {
+  transform: translate(4px, 4px);
+  box-shadow: none;
+}
+
+.button-icon {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  padding: 0;
+}

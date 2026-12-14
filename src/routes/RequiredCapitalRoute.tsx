@@ -10,6 +10,7 @@ import {
   type RequiredCapitalProblems,
 } from "../calc/requiredCapitalInputs";
 import { AMOUNT_MAX_DIGITS, RATE_MAX_DIGITS } from "../calc/timeToTargetInputs";
+import { Button } from "../ui/Button";
 import { DigitInput } from "../ui/DigitInput";
 import { RequiredCapitalResult } from "../ui/RequiredCapitalResult";
 import { WaitingForCalculation } from "../ui/WaitingForCalculation";
@@ -136,9 +137,9 @@ export function RequiredCapitalRoute() {
               />
             );
           })}
-          <button type="submit" className="calculate">
+          <Button type="submit" variant="primary">
             Calcular <span aria-hidden="true">↵</span>
-          </button>
+          </Button>
         </form>
       </Window>
       <Window title="RESULTADO.TXT" ref={resultWindow}>

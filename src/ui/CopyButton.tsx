@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Button } from "./Button";
 
 type CopyButtonProps = {
   label: string;
@@ -28,9 +29,7 @@ export function CopyButton({
 
   return (
     <div className="copy">
-      <button type="button" onClick={copy}>
-        {label}
-      </button>
+      <Button onClick={copy}>{label}</Button>
       <span aria-live="polite">
         {outcome && (outcome === "copied" ? copiedMessage : failedMessage)}
       </span>

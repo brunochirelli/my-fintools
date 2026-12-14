@@ -12,6 +12,7 @@ import {
   type TimeToTargetField,
   type TimeToTargetFields,
 } from "../calc/timeToTargetInputs";
+import { Button } from "../ui/Button";
 import { DigitInput } from "../ui/DigitInput";
 import { TimeToTargetResult } from "../ui/TimeToTargetResult";
 import { WaitingForCalculation } from "../ui/WaitingForCalculation";
@@ -189,9 +190,9 @@ export function TimeToTargetRoute() {
               />
             );
           })}
-          <button type="submit" className="calculate">
+          <Button type="submit" variant="primary">
             Calcular <span aria-hidden="true">↵</span>
-          </button>
+          </Button>
         </form>
       </Window>
       <Window title="RESULTADO.TXT" ref={resultWindow}>

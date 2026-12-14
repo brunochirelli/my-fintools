@@ -195,7 +195,6 @@ form {
   content: "! " / "";
 }
 
-button,
 nav a {
   min-height: 2.75rem;
   padding: 0.5rem 0.875rem;
@@ -242,25 +241,8 @@ nav a[aria-current="page"] {
   }
 }
 
-button.theme-toggle {
-  display: grid;
-  place-items: center;
-  width: 2.75rem;
-  padding: 0;
-}
-
-button.calculate {
+form > .button {
   margin-top: 0.25rem;
-  min-height: 3.375rem;
-  background: var(--accent);
-  color: var(--on-accent);
-  font: 700 1.125rem var(--mono);
-  box-shadow: 4px 4px 0 var(--line);
-}
-
-button.calculate:active {
-  transform: translate(4px, 4px);
-  box-shadow: none;
 }
 
 .waiting {
