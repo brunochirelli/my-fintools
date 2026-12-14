@@ -11,6 +11,8 @@
       "webRoot": "${workspaceFolder}",
       // Saved Chrome profile: keeps extensions (React Developer Tools) and settings between sessions
       "userDataDir": "${userHome}/.chrome-debug-profiles/fintools",
+      // Lets the chrome-devtools MCP (see .mcp.json) attach to this same Chrome
+      "port": 9222,
       "skipFiles": [
         "<node_internals>/**",
         "**/node_modules/**",
