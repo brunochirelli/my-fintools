@@ -16,7 +16,9 @@ function storedTheme(): Theme | null {
 function storeTheme(theme: Theme) {
   try {
     localStorage.setItem(STORAGE_KEY, theme);
-  } catch {}
+  } catch {
+    return;
+  }
 }
 
 function subscribe(onChange: () => void) {

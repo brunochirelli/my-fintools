@@ -16,10 +16,12 @@ The app runs at http://localhost:5173.
 
 ## Test and build
 
-| Purpose                  | Command         |
-|--------------------------|-----------------|
-| Unit and component tests | `npm test`      |
-| Production build         | `npm run build` |
+| Purpose                  | Command          |
+| ------------------------ | ---------------- |
+| Unit and component tests | `npm test`       |
+| Production build         | `npm run build`  |
+| Lint                     | `npm run lint`   |
+| Format                   | `npm run format` |
 
 The stack, the layers and every command are recorded in [docs/architecture/stack.md](docs/architecture/stack.md).
 The reason for this stack is in [ADR-001](docs/architecture/decisions/ADR-001-static-react-spa-with-in-browser-calculation-module.md).

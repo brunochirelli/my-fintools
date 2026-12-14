@@ -5,7 +5,7 @@ independent of how the team documents its architecture. The Layers table says wh
 each technical layer: `/use-case-implement` runs the Skill column bottom-up, `/use-case-test` runs the Test skill
 column from the integration layer up, and `/use-case-coverage` searches for the markers in the last table.
 
-**Last updated:** 2026-12-12
+**Last updated:** 2026-12-14
 
 ## Layers
 
@@ -100,9 +100,15 @@ never from the left. `calc` imports nothing from the app.
 |-----------------------------|----------------------|
 | Run locally                 | `npm run dev`        |
 | Build                       | `npm run build`      |
+| Lint                        | `npm run lint` (`npm run lint:fix` applies fixes) |
+| Format                      | `npm run format` (`npm run format:check` only checks) |
 | Unit and component tests    | `npm test`           |
 | Integration tests           | `npm test` (UI component tests with the real calculation module) |
 | End-to-end tests            | `npx playwright test` |
+
+The `typescript` package in `package.json` is an alias of TypeScript 6, because typescript-eslint does not support
+TypeScript 7 yet. `tsc` is still TypeScript 7, installed as `@typescript/native`. Remove the alias once typescript-eslint
+supports TypeScript 7. A Husky pre-commit hook runs lint-staged, which lints and formats the staged files.
 
 ## Markers
 

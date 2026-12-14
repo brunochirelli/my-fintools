@@ -1,0 +1,10 @@
+# Written only through the backlog CLI
+backlog/
+# Specifications maintained by the AIUP skills
+docs/
+# Generated
+dist/
+coverage/
+.vercel/
+package-lock.json
+src/calc/fixtures/
