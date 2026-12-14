@@ -36,28 +36,6 @@ main {
   padding: 0 1rem;
 }
 
-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 0.75rem;
-  padding-block: 1rem;
-}
-
-h1 {
-  font-family: var(--pixel);
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin: 0 auto 0 0;
-  font-size: 2rem;
-  text-transform: uppercase;
-  text-shadow:
-    -2px 0 var(--glitch-a),
-    2px 0 var(--glitch-b);
-}
-
 h2 {
   margin: 0 0 1rem;
   font-size: 1.375rem;
@@ -85,52 +63,6 @@ h2 {
 form {
   display: grid;
   gap: 0.875rem;
-}
-
-nav a {
-  min-height: 2.75rem;
-  padding: 0.5rem 0.875rem;
-  border: 2px solid var(--line);
-  background: var(--panel);
-  color: var(--ink);
-  font: 700 0.8125rem var(--mono);
-  cursor: pointer;
-}
-
-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  counter-reset: program;
-}
-
-nav a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  text-decoration: none;
-  counter-increment: program;
-}
-
-nav a::before {
-  content: counter(program, decimal-leading-zero);
-  content: counter(program, decimal-leading-zero) / "";
-  opacity: 0.75;
-}
-
-nav a[aria-current="page"] {
-  background: var(--accent);
-  color: var(--on-accent);
-}
-
-@media (max-width: 30rem) {
-  nav {
-    width: 100%;
-  }
-
-  nav a {
-    flex: 1 1 0;
-  }
 }
 
 form > .button {
@@ -339,10 +271,6 @@ h3 {
     scroll-behavior: smooth;
   }
 
-  h1 {
-    animation: twitch 6s steps(1) infinite;
-  }
-
   .result {
     animation: burst 0.5s steps(2) 1;
   }
@@ -364,18 +292,6 @@ h3 {
   50% {
     clip-path: inset(28% -20px 34% -20px);
     transform: translateX(-5px);
-  }
-}
-
-@keyframes twitch {
-  93% {
-    transform: translateX(4px) skewX(-14deg);
-    text-shadow:
-      -7px 0 var(--glitch-a),
-      7px 0 var(--glitch-b);
-  }
-  96% {
-    transform: translateX(-3px);
   }
 }
 

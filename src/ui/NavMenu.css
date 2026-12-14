@@ -1,0 +1,42 @@
+.nav-menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  counter-reset: program;
+}
+
+.nav-menu-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.875rem;
+  border: 2px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  font: 700 0.8125rem var(--mono);
+  text-decoration: none;
+  cursor: pointer;
+  counter-increment: program;
+}
+
+.nav-menu-link::before {
+  content: counter(program, decimal-leading-zero);
+  content: counter(program, decimal-leading-zero) / "";
+  opacity: 0.75;
+}
+
+.nav-menu-link[aria-current="page"] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+@media (max-width: 30rem) {
+  .nav-menu {
+    width: 100%;
+  }
+
+  .nav-menu-link {
+    flex: 1 1 0;
+  }
+}
