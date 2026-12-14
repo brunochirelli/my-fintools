@@ -22,6 +22,7 @@ The app runs at http://localhost:5173.
 | Production build         | `npm run build`  |
 | Lint                     | `npm run lint`   |
 | Format                   | `npm run format` |
+| All checks (on push)     | `npm run check`  |
 
 The stack, the layers and every command are recorded in [docs/architecture/stack.md](docs/architecture/stack.md).
 The reason for this stack is in [ADR-001](docs/architecture/decisions/ADR-001-static-react-spa-with-in-browser-calculation-module.md).

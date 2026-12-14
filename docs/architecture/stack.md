@@ -102,13 +102,15 @@ never from the left. `calc` imports nothing from the app.
 | Build                       | `npm run build`      |
 | Lint                        | `npm run lint` (`npm run lint:fix` applies fixes) |
 | Format                      | `npm run format` (`npm run format:check` only checks) |
+| All checks                  | `npm run check` (lint, format check, build, tests) |
 | Unit and component tests    | `npm test`           |
 | Integration tests           | `npm test` (UI component tests with the real calculation module) |
 | End-to-end tests            | `npx playwright test` |
 
 The `typescript` package in `package.json` is an alias of TypeScript 6, because typescript-eslint does not support
 TypeScript 7 yet. `tsc` is still TypeScript 7, installed as `@typescript/native`. Remove the alias once typescript-eslint
-supports TypeScript 7. A Husky pre-commit hook runs lint-staged, which lints and formats the staged files.
+supports TypeScript 7. A Husky pre-commit hook runs lint-staged, which lints and formats the staged files, and a pre-push
+hook runs `npm run check`.
 
 ## Markers
 
