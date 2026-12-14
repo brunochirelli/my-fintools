@@ -3,6 +3,30 @@
   container-type: inline-size;
 }
 
+.result-body > * {
+  margin-block: 0;
+}
+
+.result-body > * + * {
+  margin-top: 1rem;
+}
+
+.result-body > .projection-points {
+  margin-top: 1.25rem;
+}
+
+.result-body > .projection-points + .estimate-notice {
+  margin-top: 0.75rem;
+}
+
+.result > .copy-button {
+  margin-top: 0.75rem;
+}
+
+.result > .share-link {
+  margin-top: 1.25rem;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .result {
     animation: burst 0.5s steps(2) 1;

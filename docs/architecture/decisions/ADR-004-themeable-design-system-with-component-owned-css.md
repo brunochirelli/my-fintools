@@ -19,9 +19,11 @@
   fonts from tokens only, never as literal values.
 - A design system component lives in `src/ui/` with its own stylesheet beside it, named after it
   (`Button.tsx`, `Button.css`), and imports that stylesheet.
-- Callers choose a look through the component's props. A class name passed by a caller, or a selector in
-  `src/styles.css`, only places the component, such as its margin.
-- `src/styles.css` keeps the page layout and the styles of parts that are not yet components.
+- Callers choose a look through the component's props, not through class names of their own.
+- Composition goes from outer to inner: the outer component defines the spacing and sizing of the components
+  inside it, in its own stylesheet, by selecting their root class. A component sets no outer margin of its own.
+- `src/styles.css` holds only page-wide base styles: the box model, the page background, the focus indicator and
+  scrolling.
 - Components move one at a time, starting with the button.
 
 ## Consequences

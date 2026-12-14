@@ -22,3 +22,11 @@ Code-level rules for writing components, hooks and modules. For where code lives
 - Prefer to use `useReducer` for complex state management within components rather than multiple `useState` calls.
 
 - One component exported per file.
+
+## Styles
+
+- Each component owns its stylesheet, named after it, and takes colors and fonts from the tokens in `src/theme.css` only.
+
+- Composition goes from outer to inner: the outer component defines the spacing and sizing of the components inside it. A component sets no outer margin of its own.
+
+- `src/styles.css` holds only page-wide base styles. No component styles and no composition.

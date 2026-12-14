@@ -29,46 +29,6 @@ body::after {
   );
 }
 
-header,
-main {
-  max-width: 72rem;
-  margin: 0 auto;
-  padding: 0 1rem;
-}
-
-h2 {
-  margin: 0 0 1rem;
-  font-size: 1.375rem;
-  line-height: 1.2;
-}
-
-/* NFR-005: usable at 360 CSS px without horizontal scrolling. */
-.calculator {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 1.5rem;
-  margin-bottom: 2rem;
-}
-
-.calculator > .window {
-  flex: 999 1 26rem;
-  min-width: 0;
-}
-
-.calculator > .window:first-child {
-  flex: 1 1 20rem;
-}
-
-form {
-  display: grid;
-  gap: 0.875rem;
-}
-
-form > .button {
-  margin-top: 0.25rem;
-}
-
 /* NFR-006: a visible focus indicator. */
 :focus-visible {
   outline: 3px solid var(--accent);

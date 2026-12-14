@@ -11,13 +11,13 @@ export function ProjectionPoints({ points, target }: ProjectionPointsProps) {
   const { rows, stacked } = projectionRows(points, target);
 
   return (
-    <>
+    <div className="projection-points">
       <h3 className="projection-points-title">No caminho</h3>
       <ol
         className={
           stacked
-            ? "projection-points projection-points-stacked"
-            : "projection-points"
+            ? "projection-points-list projection-points-stacked"
+            : "projection-points-list"
         }
       >
         {rows.map(({ month, duration, amount, share }) => (
@@ -30,6 +30,6 @@ export function ProjectionPoints({ points, target }: ProjectionPointsProps) {
           </li>
         ))}
       </ol>
-    </>
+    </div>
   );
 }

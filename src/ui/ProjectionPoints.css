@@ -1,9 +1,9 @@
 .projection-points-title {
-  margin: 1.25rem 0 0.75rem;
+  margin: 0 0 0.75rem;
   font-size: 1.125rem;
 }
 
-.projection-points {
+.projection-points-list {
   display: grid;
   grid-template-columns: fit-content(40%) minmax(3rem, 1fr) max-content;
   gap: 0.625rem 0.75rem;
@@ -13,14 +13,14 @@
   font-size: 0.8125rem;
 }
 
-.projection-points li {
+.projection-points-list li {
   display: grid;
   grid-column: 1 / -1;
   grid-template-columns: subgrid;
   align-items: center;
 }
 
-.projection-points li:last-child {
+.projection-points-list li:last-child {
   font-weight: 700;
 }
 
@@ -59,7 +59,7 @@
 }
 
 @container (max-width: 16rem) {
-  .projection-points {
+  .projection-points-list {
     grid-template-columns: 1fr max-content;
   }
 

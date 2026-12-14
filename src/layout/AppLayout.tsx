@@ -2,6 +2,7 @@ import { NuqsAdapter } from "nuqs/adapters/react-router/v8";
 import { Outlet, useLocation } from "react-router";
 import { Header } from "../ui/Header";
 import { NavMenu } from "../ui/NavMenu";
+import { Page } from "../ui/Page";
 import { ThemeToggle } from "../ui/ThemeToggle";
 import { useTheme } from "./useTheme";
 
@@ -16,14 +17,17 @@ export function AppLayout() {
 
   return (
     <NuqsAdapter>
-      <Header>
-        <ThemeToggle theme={theme} onToggle={toggle} />
-        <NavMenu label="Calculadoras" links={CALCULATORS} />
-      </Header>
-      <main>
+      <Page
+        header={
+          <Header>
+            <ThemeToggle theme={theme} onToggle={toggle} />
+            <NavMenu label="Calculadoras" links={CALCULATORS} />
+          </Header>
+        }
+      >
         {/* UC-002 BR-006: a calculator opened without a shareable link starts empty, also when it is already open. */}
         <Outlet key={key} />
-      </main>
+      </Page>
     </NuqsAdapter>
   );
 }

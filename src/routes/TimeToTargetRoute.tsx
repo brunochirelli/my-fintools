@@ -13,10 +13,11 @@ import {
   type TimeToTargetFields,
 } from "../calc/timeToTargetInputs";
 import { Button } from "../ui/Button";
+import { Calculator } from "../ui/Calculator";
 import { DigitInput } from "../ui/DigitInput";
+import { Form } from "../ui/Form";
 import { TimeToTargetResult } from "../ui/TimeToTargetResult";
 import { WaitingForCalculation } from "../ui/WaitingForCalculation";
-import { Window } from "../ui/Window";
 import { normalizeDigits } from "../utils/digits";
 import { PROBLEM_MESSAGES } from "../utils/problemMessages";
 import { isBelowFold } from "../utils/isBelowFold";
@@ -174,10 +175,11 @@ export function TimeToTargetRoute() {
   }
 
   return (
-    <section className="calculator">
-      <Window title="ENTRADA.DAT">
-        <h2>Tempo até a meta</h2>
-        <form noValidate onSubmit={requestCalculation}>
+    <Calculator
+      title="Tempo até a meta"
+      resultRef={resultWindow}
+      input={
+        <Form onSubmit={requestCalculation}>
           {INPUTS.map(({ name, ...input }) => {
             const problem = problems[name];
             return (
@@ -193,10 +195,10 @@ export function TimeToTargetRoute() {
           <Button type="submit" variant="primary">
             Calcular <span aria-hidden="true">↵</span>
           </Button>
-        </form>
-      </Window>
-      <Window title="RESULTADO.TXT" ref={resultWindow}>
-        {result ? (
+        </Form>
+      }
+      result={
+        result ? (
           <TimeToTargetResult
             result={result.outcome}
             projection={result.projection}
@@ -205,8 +207,8 @@ export function TimeToTargetRoute() {
           />
         ) : (
           <WaitingForCalculation />
-        )}
-      </Window>
-    </section>
+        )
+      }
+    />
   );
 }

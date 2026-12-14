@@ -20,6 +20,12 @@
     2px 0 var(--glitch-b);
 }
 
+@media (max-width: 30rem) {
+  .header > .nav-menu {
+    width: 100%;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .header-title {
     animation: twitch 6s steps(1) infinite;

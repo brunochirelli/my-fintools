@@ -11,10 +11,11 @@ import {
 } from "../calc/requiredCapitalInputs";
 import { AMOUNT_MAX_DIGITS, RATE_MAX_DIGITS } from "../calc/timeToTargetInputs";
 import { Button } from "../ui/Button";
+import { Calculator } from "../ui/Calculator";
 import { DigitInput } from "../ui/DigitInput";
+import { Form } from "../ui/Form";
 import { RequiredCapitalResult } from "../ui/RequiredCapitalResult";
 import { WaitingForCalculation } from "../ui/WaitingForCalculation";
-import { Window } from "../ui/Window";
 import { normalizeDigits } from "../utils/digits";
 import { PROBLEM_MESSAGES } from "../utils/problemMessages";
 import { isBelowFold } from "../utils/isBelowFold";
@@ -121,10 +122,11 @@ export function RequiredCapitalRoute() {
   }
 
   return (
-    <section className="calculator">
-      <Window title="ENTRADA.DAT">
-        <h2>Capital necessário</h2>
-        <form noValidate onSubmit={requestCalculation}>
+    <Calculator
+      title="Capital necessário"
+      resultRef={resultWindow}
+      input={
+        <Form onSubmit={requestCalculation}>
           {INPUTS.map(({ name, ...input }) => {
             const problem = problems[name];
             return (
@@ -140,15 +142,15 @@ export function RequiredCapitalRoute() {
           <Button type="submit" variant="primary">
             Calcular <span aria-hidden="true">↵</span>
           </Button>
-        </form>
-      </Window>
-      <Window title="RESULTADO.TXT" ref={resultWindow}>
-        {result !== null ? (
+        </Form>
+      }
+      result={
+        result !== null ? (
           <RequiredCapitalResult requiredCapital={result} />
         ) : (
           <WaitingForCalculation />
-        )}
-      </Window>
-    </section>
+        )
+      }
+    />
   );
 }

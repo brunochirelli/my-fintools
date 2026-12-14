@@ -1,0 +1,22 @@
+/* NFR-005: usable at 360 CSS px without horizontal scrolling. */
+.calculator {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+
+.calculator > .window {
+  flex: 999 1 26rem;
+  min-width: 0;
+}
+
+.calculator > .window:first-child {
+  flex: 1 1 20rem;
+}
+
+.calculator-title {
+  margin: 0 0 1rem;
+  font-size: 1.375rem;
+  line-height: 1.2;
+}

@@ -32,10 +32,6 @@
 }
 
 @media (max-width: 30rem) {
-  .nav-menu {
-    width: 100%;
-  }
-
   .nav-menu-link {
     flex: 1 1 0;
   }
