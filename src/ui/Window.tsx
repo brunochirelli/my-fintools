@@ -1,4 +1,5 @@
 import type { ReactNode, Ref } from "react";
+import "./Window.css";
 
 type WindowProps = {
   title: string;
