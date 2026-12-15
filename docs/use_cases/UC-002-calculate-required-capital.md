@@ -7,7 +7,7 @@
 **Primary Actor:** Investor Planning for Retirement  
 **Goal:** The investor learns how much capital is required to generate a target monthly passive income at a given annual dividend yield, so they can determine how much capital they need to accumulate.  
 **Trigger:** The investor asks for the required capital, opens a shareable link of the required-capital calculator, or returns to the calculator from the time-to-target calculator.  
-**Status:** Reviewed
+**Status:** Approved
 
 **Requirements:** [FR-005, FR-007, FR-008, FR-009, FR-010, FR-014, FR-015, NFR-001, NFR-005, NFR-006, NFR-007, C-003, C-005, C-006](../requirements.md)  
 **Layers:** UI

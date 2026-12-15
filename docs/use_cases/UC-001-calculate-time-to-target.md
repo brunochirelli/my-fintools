@@ -7,7 +7,7 @@
 **Primary Actor:** Investor Saving for an Asset, Investor Planning for Retirement  
 **Goal:** The investor learns how many months it takes to reach a target amount at a given annual interest rate, monthly investment and initial amount, so that they can plan around that date.  
 **Trigger:** The investor asks for the time to target, opens a shareable link of the time-to-target calculator, or returns to the calculator from the required-capital calculator.  
-**Status:** Reviewed
+**Status:** Approved
 
 **Requirements:** [FR-001, FR-002, FR-003, FR-004, FR-007, FR-008, FR-010, FR-011, FR-012, FR-013, FR-014, FR-015, NFR-002, NFR-005, NFR-006, NFR-007, C-003, C-005, C-006](../requirements.md)  
 **Layers:** UI
