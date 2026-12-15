@@ -1,4 +1,7 @@
-import { NuqsAdapter } from "nuqs/adapters/react-router/v8";
+import {
+  NuqsAdapter,
+  useOptimisticSearchParams,
+} from "nuqs/adapters/react-router/v8";
 import { Outlet, useLocation } from "react-router";
 import { Header } from "../ui/Header";
 import { NavMenu } from "../ui/NavMenu";
@@ -13,7 +16,13 @@ const CALCULATORS = [
 
 export function AppLayout() {
   const { key } = useLocation();
+  const query = useOptimisticSearchParams().toString();
   const { theme, toggle } = useTheme();
+  // UC-001 BR-014, UC-002 BR-008: switching keeps the query string, so the address holds the inputs of both calculators.
+  const links = CALCULATORS.map(({ to, label }) => ({
+    to: query ? `${to}?${query}` : to,
+    label,
+  }));
 
   return (
     <NuqsAdapter>
@@ -21,11 +30,11 @@ export function AppLayout() {
         header={
           <Header>
             <ThemeToggle theme={theme} onToggle={toggle} />
-            <NavMenu label="Calculadoras" links={CALCULATORS} />
+            <NavMenu label="Calculadoras" links={links} />
           </Header>
         }
       >
-        {/* UC-002 BR-006: a calculator opened without a shareable link starts empty, also when it is already open. */}
+        {/* UC-001 A8, UC-002 A6: a calculator opened from the navigation, also when it is already open, reads its last calculation request from the address again. */}
         <Outlet key={key} />
       </Page>
     </NuqsAdapter>

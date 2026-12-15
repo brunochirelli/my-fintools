@@ -1,4 +1,5 @@
-import { parseAsString, useQueryStates } from "nuqs";
+import { createSerializer, parseAsString, useQueryStates } from "nuqs";
+import { useOptimisticSearchParams } from "nuqs/adapters/react-router/v8";
 import { useRef, useState, type FormEvent } from "react";
 import { flushSync } from "react-dom";
 import { projection, type Projection } from "../calc/projection";
@@ -67,7 +68,7 @@ const INPUTS: {
   },
 ];
 
-// UC-001 BR-008: the shareable link holds the four inputs, each as its digits, under these keys.
+// UC-001 BR-008: the page address holds the four inputs, each as its digits, under these keys.
 const linkValue = parseAsString.withOptions({ history: "replace" });
 const LINK_KEYS = {
   annualRate: linkValue,
@@ -114,18 +115,22 @@ function calculate(
   };
 }
 
-// UC-001 BR-008: the shareable link is this page's address with the four inputs as its query string, and nothing else.
-function shareableLink(fields: TimeToTargetFields) {
-  const names = Object.keys(LINK_URL_KEYS) as TimeToTargetField[];
-  const query = `?${new URLSearchParams(names.map((name) => [LINK_URL_KEYS[name], fields[name]]))}`;
+const serializeLink = createSerializer(LINK_KEYS, { urlKeys: LINK_URL_KEYS });
+
+// UC-001 BR-008, BR-013: the shareable link is this page's address with the four inputs as entered, next to the
+// inputs of the required-capital calculator that the address already holds, and nothing else.
+function shareableLink(fields: TimeToTargetFields, search: URLSearchParams) {
+  const query = serializeLink(search, fields);
   return {
     url: `${window.location.origin}${window.location.pathname}${query}`,
     query,
   };
 }
 
-// UC-001 BR-008: (A1) opening a shareable link fills the four inputs and calculates without a request. An input that
-// is missing or invalid in the link opens empty and marked. An address with none of the four inputs is no link.
+// UC-001 BR-008, BR-014: (A1, A8) opening a shareable link, or returning from the other calculator, fills the four
+// inputs from the page address and calculates without a request. An input that is missing or invalid in the address
+// opens empty and marked. An address with none of the four inputs, also one that holds only the inputs of the
+// required-capital calculator, is no link: the calculator opens empty.
 function openLink(link: RawTimeToTargetFields): CalculatorState {
   if (Object.values(link).every((value) => value == null))
     return { fields: EMPTY, problems: {}, result: null };
@@ -144,12 +149,12 @@ export function TimeToTargetRoute() {
   const [{ fields, problems, result }, setState] = useState<CalculatorState>(
     () => openLink(link),
   );
+  const search = useOptimisticSearchParams();
   const resultWindow = useRef<HTMLDivElement>(null);
 
   function change(name: TimeToTargetField, digits: string) {
-    // UC-001 BR-009: (A5) changing an input while a result is shown clears the result and the inputs in the page
-    // address until the next calculation.
-    if (result) void setLink(null);
+    // UC-001 BR-009, BR-014: (A5) changing an input while a result is shown clears the result only; the page address
+    // keeps the inputs of the last calculation request until the next request.
     setState((current) => ({
       fields: { ...current.fields, [name]: digits },
       // A mark stays until the investor changes that input.
@@ -203,7 +208,7 @@ export function TimeToTargetRoute() {
             result={result.outcome}
             projection={result.projection}
             target={result.target}
-            {...shareableLink(fields)}
+            {...shareableLink(fields, search)}
           />
         ) : (
           <WaitingForCalculation />

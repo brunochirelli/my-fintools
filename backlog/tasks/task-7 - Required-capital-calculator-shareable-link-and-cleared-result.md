@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-09T08:11:51Z'
-updated_date: '2026-12-12T10:06:40Z'
+updated_date: '2026-12-15T08:09:21Z'
 labels:
   - UC-002
   - R2
@@ -27,10 +27,10 @@ Story map step: 'Share or keep the link' (activity 'Plan around the date'). Same
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 UC-002 BR-006: each calculation request puts both inputs, as entered, valid or not, and nothing else into the query string
+- [ ] #1 UC-002 BR-006: each calculation request puts both inputs, as entered, valid or not, into the query string, next to the inputs of the time-to-target calculator that it already holds
 - [ ] #2 UC-002 A1: opening that address fills both inputs and shows the same required capital without a further request
 - [ ] #3 UC-002 BR-006: a link with a missing or invalid input opens with that input marked as in A2 and no result
-- [ ] #4 UC-002 A4/BR-007: changing any input after a result clears the required capital, the copy option, and the inputs in the address
+- [ ] #4 UC-002 A4/BR-007: changing any input after a result clears the required capital and the copy option, and leaves the inputs of the last calculation request in the address
 - [ ] #5 NFR-007: no network request carries an input or result other than the page address itself
 - [ ] #6 UC-002 BR-001/BR-006: a link value above its maximum (an income over R$ 9.999.999.999.999,99 or a yield over 99.999,99%) opens marked "Valor inválido." with no result
 <!-- AC:END -->
@@ -48,4 +48,6 @@ Story map step: 'Share or keep the link' (activity 'Plan around the date'). Same
 
 <!-- SECTION:NOTES:BEGIN -->
 Built: both inputs in the query string as digits (rendimento, renda), written before the check, restored on opening, cleared with the result. AppLayout remounts the calculator on each router navigation, so opening it from the navigation starts empty. Checked: npm run build; the 73 existing tests pass unedited; production build driven in Chrome at 360 px with a scratchpad script. No automated UC-002 tests exist yet, so no acceptance criterion is checked; next is /use-case-test UC-002.
+
+2026-12-15: AC #1 and #4 rewritten at the user's request after FR-014 and FR-015 changed UC-002 BR-006 and BR-007 (the address keeps the last calculation request and holds the other calculator's inputs). Plan items 2 and 3 above describe the earlier behaviour (clear both keys on edit; open empty from the navigation); TASK-24 changes them.
 <!-- SECTION:NOTES:END -->

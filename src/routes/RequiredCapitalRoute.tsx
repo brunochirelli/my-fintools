@@ -49,7 +49,8 @@ const INPUTS: {
   },
 ];
 
-// UC-002 BR-006: the shareable link holds both inputs, each as its digits, and nothing else.
+// UC-002 BR-006: the page address holds both inputs, each as its digits, next to the inputs of the time-to-target
+// calculator.
 const linkValue = parseAsString.withOptions({ history: "replace" });
 const LINK_KEYS = {
   annualDividendYield: linkValue,
@@ -75,7 +76,9 @@ function calculate(
     : { problems: check.problems, result: null };
 }
 
-// UC-002 BR-006: opening the link fills both inputs and calculates; an address with neither input is no link.
+// UC-002 BR-006, BR-008: (A1, A6) opening a shareable link, or returning from the other calculator, fills both inputs
+// from the page address and calculates; an address with neither input, also one that holds only the inputs of the
+// time-to-target calculator, is no link: the calculator opens empty.
 function openLink(link: RawRequiredCapitalFields): CalculatorState {
   if (Object.values(link).every((value) => value == null))
     return { fields: EMPTY, problems: {}, result: null };
@@ -96,9 +99,9 @@ export function RequiredCapitalRoute() {
   );
   const resultWindow = useRef<HTMLDivElement>(null);
 
-  // UC-002 BR-007: changing an input clears the shown required capital, its copy option and the shareable link.
+  // UC-002 BR-007, BR-008: changing an input clears the shown required capital and its copy option; the page address
+  // keeps the inputs of the last calculation request until the next request.
   function change(name: RequiredCapitalField, digits: string) {
-    if (result !== null) void setLink(null);
     setState((current) => ({
       fields: { ...current.fields, [name]: digits },
       problems: { ...current.problems, [name]: undefined },
