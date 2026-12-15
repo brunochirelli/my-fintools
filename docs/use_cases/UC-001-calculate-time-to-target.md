@@ -6,10 +6,10 @@
 **Use Case Name:** Calculate Time to Target  
 **Primary Actor:** Investor Saving for an Asset, Investor Planning for Retirement  
 **Goal:** The investor learns how many months it takes to reach a target amount at a given annual interest rate, monthly investment and initial amount, so that they can plan around that date.  
-**Trigger:** The investor asks for the time to target, or opens a shareable link of the time-to-target calculator.  
-**Status:** Draft
+**Trigger:** The investor asks for the time to target, opens a shareable link of the time-to-target calculator, or returns to the calculator from the required-capital calculator.  
+**Status:** Reviewed
 
-**Requirements:** [FR-001, FR-002, FR-003, FR-004, FR-007, FR-008, FR-010, FR-011, FR-012, FR-013, NFR-002, NFR-005, NFR-006, NFR-007, C-003, C-005, C-006](../requirements.md)  
+**Requirements:** [FR-001, FR-002, FR-003, FR-004, FR-007, FR-008, FR-010, FR-011, FR-012, FR-013, FR-014, FR-015, NFR-002, NFR-005, NFR-006, NFR-007, C-003, C-005, C-006](../requirements.md)  
 **Layers:** UI
 
 ## Preconditions
@@ -86,6 +86,14 @@ _None._
 1. The system informs the investor that the link could not be copied (BR-013).
 2. Use case ends.
 
+### A8: Calculator Returned To
+
+**Trigger:** The investor switches to the time-to-target calculator, whose last calculation request the page address holds (step 1)  
+**Flow:**
+
+1. The system retrieves the inputs of the last calculation request of this calculator (BR-014).
+2. Use case continues at step 3.
+
 ## Postconditions
 
 ### Success Postconditions
@@ -93,6 +101,7 @@ _None._
 - The investor sees the time to target for the entered inputs in years and months and as total months, with the estimate notice.
 - For a time to target of 1 to 1,200 months, the investor also sees the own money, the interest earned and the invested amount at the points up to the time to target.
 - The shareable link holds the inputs of this calculation, so that opening it shows the same time to target.
+- The inputs of this calculation stay in the page address when the investor switches to the required-capital calculator, so that returning shows the same time to target.
 
 ### Failure Postconditions
 
@@ -144,11 +153,11 @@ Every result of this use case — a time to target, an already reached target, o
 
 ### BR-008: Shareable Link
 
-Each time the investor requests a calculation, the shareable link takes the annual interest rate, the target amount, the monthly investment and the initial amount as entered, valid or not, and nothing else. Each value is held as the digits of its input, without thousands separators, decimal separator, currency symbol or percent sign, with the last two digits as the decimal places as in BR-001: R$ 5.000,00 is held as "500000" and 12,50% as "1250". Opening the link fills the four inputs and calculates without a further request by the investor. A link with a missing or invalid input opens with that input marked as in A2 and no result. When the investor opens the calculator without a shareable link, it opens with empty inputs, nothing marked and no result (step 1).
+Each time the investor requests a calculation, the shareable link takes the annual interest rate, the target amount, the monthly investment and the initial amount as entered, valid or not, next to the two inputs of the required-capital calculator that it already holds (UC-002 BR-006), and nothing else. Each value is held as the digits of its input, without thousands separators, decimal separator, currency symbol or percent sign, with the last two digits as the decimal places as in BR-001: R$ 5.000,00 is held as "500000" and 12,50% as "1250". Opening the link fills the four inputs and calculates without a further request by the investor. A link with a missing or invalid input opens with that input marked as in A2 and no result. When the address holds none of the four inputs, because it is a first visit or holds only inputs of the required-capital calculator, the calculator opens with empty inputs, nothing marked and no result (step 1).
 
 ### BR-009: Cleared Result
 
-When the investor changes an input after a result is shown — a time to target, an already reached target, or a target not reached within the calculation horizon — the result is cleared and the shareable link holds no inputs until the next calculation. A result is never shown next to inputs it was not calculated from, and earlier results are not kept for comparison: the calculator shows one result at a time.
+When the investor changes an input after a result is shown — a time to target, an already reached target, or a target not reached within the calculation horizon — the result is cleared and the shareable link keeps the inputs of the last calculation request until the next calculation request (BR-014). A result is never shown next to inputs it was not calculated from, and earlier results are not kept for comparison: the calculator shows one result at a time.
 
 ### BR-010: Target Amount
 
@@ -164,4 +173,8 @@ Under the heading "No caminho", point k of 5 is at month k × time to target ÷ 
 
 ### BR-013: Copying the Shareable Link
 
-Every result is offered with the action "Copiar link deste cálculo", and the query string of the shareable link (BR-008) is shown with it. Copying places the whole page address on the clipboard and shows "Link copiado.". When the clipboard refuses, "Não foi possível copiar o link." is shown.
+Every result is offered with the action "Copiar link deste cálculo", and the query string of the shareable link (BR-008), which also holds the inputs of the required-capital calculator, is shown with it. Copying places the whole page address on the clipboard and shows "Link copiado.". When the clipboard refuses, "Não foi possível copiar o link." is shown.
+
+### BR-014: Last Calculation
+
+The page address keeps the inputs of the last calculation request of each calculator, valid or not, when the investor switches from one calculator to the other (BR-008). Returning to this calculator fills its four inputs and calculates again without a further request by the investor (A8); an invalid input is marked as in A2 and no result is shown. Only a calculation request replaces the last calculation: an input the investor changed without a new request is not kept, so returning shows the inputs of the last calculation request, not the changed input. A calculator whose inputs the address does not hold opens as in BR-008.

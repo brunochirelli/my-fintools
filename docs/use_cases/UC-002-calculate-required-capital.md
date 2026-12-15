@@ -6,10 +6,10 @@
 **Use Case Name:** Calculate Required Capital  
 **Primary Actor:** Investor Planning for Retirement  
 **Goal:** The investor learns how much capital is required to generate a target monthly passive income at a given annual dividend yield, so they can determine how much capital they need to accumulate.  
-**Trigger:** The investor asks for the required capital, or opens a shareable link of the required-capital calculator.  
-**Status:** Draft
+**Trigger:** The investor asks for the required capital, opens a shareable link of the required-capital calculator, or returns to the calculator from the time-to-target calculator.  
+**Status:** Reviewed
 
-**Requirements:** [FR-005, FR-007, FR-008, FR-009, FR-010, NFR-001, NFR-005, NFR-006, NFR-007, C-003, C-005, C-006](../requirements.md)  
+**Requirements:** [FR-005, FR-007, FR-008, FR-009, FR-010, FR-014, FR-015, NFR-001, NFR-005, NFR-006, NFR-007, C-003, C-005, C-006](../requirements.md)  
 **Layers:** UI
 
 ## Preconditions
@@ -53,7 +53,7 @@ _None._
 
 1. The investor requests a copy of the required capital.
 2. The system makes the required capital available for pasting elsewhere.
-3. The system confirms that the value was copied.
+3. The system confirms that the value was copied (BR-005).
 4. Use case ends.
 
 ### A4: Input Changed After a Result
@@ -65,12 +65,29 @@ _None._
 2. The investor requests a new calculation.
 3. Use case continues at step 4.
 
+### A5: Required Capital Cannot Be Copied
+
+**Trigger:** The clipboard refuses the required capital the investor asks to copy (step 7)  
+**Flow:**
+
+1. The system informs the investor that the value could not be copied (BR-005).
+2. Use case ends.
+
+### A6: Calculator Returned To
+
+**Trigger:** The investor switches to the required-capital calculator, whose last calculation request the page address holds (step 1)  
+**Flow:**
+
+1. The system retrieves the inputs of the last calculation request of this calculator (BR-008).
+2. Use case continues at step 5.
+
 ## Postconditions
 
 ### Success Postconditions
 
 - The investor receives the required capital for the entered inputs, with the estimate notice.
 - The calculation can be reproduced using the parameters associated with the shared calculation.
+- The inputs of this calculation stay in the page address when the investor switches to the time-to-target calculator, so that returning shows the same required capital.
 
 ### Failure Postconditions
 
@@ -96,12 +113,16 @@ Every required capital this use case shows is shown with the estimate notice, wo
 
 ### BR-005: Copied Value
 
-The copied value is the required capital as shown, rounded to the centavo (BR-003), written with a decimal comma and without currency symbol or thousands separators, e.g. "1234567,89". It pastes as the target amount of UC-001 or as a number into a pt-BR spreadsheet.
+The copied value is the required capital as shown, rounded to the centavo (BR-003), written with a decimal comma and without currency symbol or thousands separators, e.g. "1234567,89". It pastes as the target amount of UC-001 or as a number into a pt-BR spreadsheet. A required capital above R$ 9.999.999.999.999,99 is shown and copied all the same; the target amount of UC-001 ignores it when pasted (UC-001 BR-001). A successful copy is confirmed with "Valor copiado."; when the clipboard refuses, "Não foi possível copiar o valor." is shown in place of the confirmation and the required capital stays visible.
 
 ### BR-006: Shareable Link
 
-Each time the investor requests a calculation, the shareable link takes the annual dividend yield and the target monthly passive income as entered, valid or not, and nothing else. Opening the link fills both inputs and calculates the required capital without a further request by the investor. A link with a missing or invalid input opens with that input marked as in A2 and no result. When the investor opens the calculator without a shareable link, it opens with empty inputs, nothing marked and no result (step 1).
+Each time the investor requests a calculation, the shareable link takes the annual dividend yield and the target monthly passive income as entered, valid or not, next to the four inputs of the time-to-target calculator that it already holds (UC-001 BR-008), and nothing else. Opening the link fills both inputs and calculates the required capital without a further request by the investor. A link with a missing or invalid input opens with that input marked as in A2 and no result. When the address holds neither of the two inputs, because it is a first visit or holds only inputs of the time-to-target calculator, the calculator opens with empty inputs, nothing marked and no result (step 1).
 
 ### BR-007: Cleared Result
 
-When the investor changes an input after a required capital is shown, the required capital and the option to copy it are cleared, and the shareable link holds no inputs until the next calculation. A required capital is never shown next to inputs it was not calculated from.
+When the investor changes an input after a required capital is shown, the required capital and the option to copy it are cleared, and the shareable link keeps the inputs of the last calculation request until the next calculation request (BR-008). A required capital is never shown next to inputs it was not calculated from.
+
+### BR-008: Last Calculation
+
+The page address keeps the inputs of the last calculation request of each calculator, valid or not, when the investor switches from one calculator to the other (BR-006). Returning to this calculator fills its two inputs and calculates again without a further request by the investor (A6); an invalid input is marked as in A2 and no result is shown. Only a calculation request replaces the last calculation: an input the investor changed without a new request is not kept, so returning shows the inputs of the last calculation request, not the changed input. A calculator whose inputs the address does not hold opens as in BR-006.

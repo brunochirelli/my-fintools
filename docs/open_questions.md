@@ -370,33 +370,35 @@ Readings: (a) amounts 15,2 and rates 7,2, with the BR-001 lower bounds and the p
 **Element:** UC-002 A3  
 **Raised by:** /use-case-implement, 2026-12-12  
 **Blocking:** No  
-**Status:** Answered  
+**Status:** Resolved  
 
 A3 says the system confirms that the value was copied but gives no wording. Readings: (a) "Valor copiado."; (b)
 "Capital necessário copiado."; (c) a confirmation that repeats the copied text, "Copiado: 1234567,89".
 
 **Answer:** (a) "Valor copiado."  
 **Answered by:** Bruno Chirelli, 2026-12-12  
+**Resolved in:** UC-002 A3, UC-002 BR-005  
 
 ## OQ-027: What happens when the required capital cannot be copied?
 
 **Element:** UC-002 A3  
 **Raised by:** /use-case-implement, 2026-12-12  
 **Blocking:** No  
-**Status:** Answered  
+**Status:** Resolved  
 
 A browser can refuse access to the clipboard, and A3 has no flow for it. Readings: (a) show "Não foi possível copiar o
 valor." in place of the confirmation and keep the required capital visible; (b) show nothing.
 
 **Answer:** (a) show "Não foi possível copiar o valor." in place of the confirmation; the required capital stays visible.  
 **Answered by:** Bruno Chirelli, 2026-12-12  
+**Resolved in:** UC-002 A5, UC-002 BR-005  
 
 ## OQ-028: What happens to a required capital above the maximum target amount?
 
 **Element:** UC-002 BR-005  
 **Raised by:** /use-case-implement, 2026-12-12  
 **Blocking:** No  
-**Status:** Answered  
+**Status:** Resolved  
 
 BR-005 says the copied value pastes as the target amount of UC-001, but a high target monthly passive income at a low
 annual dividend yield gives a required capital above R$ 9.999.999.999.999,99, and UC-001 BR-001 ignores a pasted value
@@ -405,6 +407,7 @@ show and copy it with a warning that the time-to-target calculator does not take
 
 **Answer:** (a) show and copy the value anyway; the target amount of UC-001 ignores it when pasted.  
 **Answered by:** Bruno Chirelli, 2026-12-12  
+**Resolved in:** UC-002 BR-005  
 
 ## OQ-029: Where do the five points up to the time to target fall?
 
@@ -438,3 +441,59 @@ Readings: (a) one row for each distinct month, as assumed; (b) no points at all 
 
 The design shows the button with a time to target only and gives no confirmation or failure text. Readings: (a) every
 result, as assumed; (b) a time to target only.
+
+## OQ-032: Which calculation request becomes the last calculation, and does editing an input change it?
+
+**Element:** FR-014  
+**Raised by:** /requirements, 2026-12-15  
+**Blocking:** No  
+**Status:** Resolved  
+**Assumed:** Only a calculation request whose inputs all pass the input checks replaces the last calculation. A request with an invalid input, and an input edited without a new request, leave it unchanged, so returning to the calculator restores the last calculation that produced a result, not half-edited inputs.  
+
+Readings: (a) as assumed; (b) every request replaces it, valid or not, as the shareable link does (UC-001 BR-008); (c)
+every keystroke replaces it, so the restored inputs are exactly what the investor left on screen.
+
+**Answer:** invalid requests also go in the address  
+**Answered by:** Bruno Chirelli, 2026-12-15 (replaces the earlier answer "keep assumed")  
+**Resolved in:** FR-014, FR-015, Glossary: Last Calculation, Glossary: Shareable Link  
+
+## OQ-033: Does a shareable link or the last calculation win when both exist?
+
+**Element:** FR-015  
+**Raised by:** /requirements, 2026-12-15  
+**Blocking:** No  
+**Status:** Resolved  
+**Assumed:** A page address that holds at least one input (a shareable link) wins: the calculator opens with its inputs and the last calculation is ignored; if those inputs are valid, they become the last calculation. Only an address that holds none of the inputs restores the last calculation; with no last calculation either, the calculator opens empty as OQ-022 resolved.  
+
+Readings: (a) as assumed; (b) the last calculation always wins, which makes a received link show other numbers than
+the sender's.
+
+**Answer:** I had another idea. Url is the source of truth for values and when I switch tools, the search params are kept between navigation so it aways have the latest value of the input for both calculators in the same session.  
+**Answered by:** Bruno Chirelli, 2026-12-15  
+**Resolved in:** FR-010, FR-014, FR-015, C-005, Glossary: Shareable Link, Glossary: Last Calculation  
+
+## OQ-034: Does restoring the last calculation put its inputs into the page address?
+
+**Element:** FR-015  
+**Raised by:** /requirements, 2026-12-15  
+**Blocking:** No  
+**Status:** Withdrawn  
+**Assumed:** Yes: restoring counts as a calculation request, so the page address takes the restored inputs (FR-010) and the investor can copy the shareable link (FR-013) without calculating again.  
+
+Readings: (a) as assumed; (b) the address stays without inputs until the investor requests a calculation, so
+copying the link right after a restore shares an address with no inputs.
+
+**Withdrawn:** FR-015 was rewritten so that the page address is the source of truth (answer to OQ-033): the inputs are already in the address, so a restore has nothing to put into it.  
+
+## OQ-035: What does the page address hold after the investor changes an input following a result?
+
+**Element:** UC-001 BR-009  
+**Raised by:** /use-case-spec, 2026-12-15  
+**Blocking:** No  
+**Status:** Open  
+**Assumed:** The address keeps the inputs of the last calculation request until the next calculation request, so the result is cleared but a reload or a switch to the other calculator and back shows the last calculation again, not the changed input.  
+
+BR-009 used to clear the inputs from the shareable link when a result was cleared. FR-014 and FR-015 need the last
+calculation to survive in the address, and OQ-032 says an input changed without a request is not kept. The answer
+applies to UC-002 BR-007 as well. Readings: (a) as assumed; (b) the address is cleared as before, so a switch after an
+edit loses the last calculation; (c) the address follows the changed input at once, which OQ-032 excludes.
