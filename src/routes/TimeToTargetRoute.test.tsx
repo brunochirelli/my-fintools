@@ -253,19 +253,27 @@ describe("UC-001 A5: input changed after a result", () => {
       },
     ],
   ])(
-    "UC-001 A5/BR-009: changing an input after %s clears the result and the inputs in the page address",
+    "UC-001 A5/BR-009/BR-014: changing an input after %s clears the result and leaves the inputs of the last request in the page address",
     async (_, values) => {
       const { user } = renderCalculator();
       await enter(user, values);
       await request(user);
-      await waitFor(() => expect(query()).not.toEqual({}));
+      const lastRequest = {
+        taxa: values.annualRate,
+        meta: values.target,
+        aporte: values.monthlyInvestment,
+        inicial: values.initialAmount,
+      };
+      await waitFor(() => expect(query()).toEqual(lastRequest));
       expect(result()).toBeInTheDocument();
 
       await user.type(field.monthlyInvestment(), "5");
 
       expect(result()).not.toBeInTheDocument();
-      await waitFor(() => expect(query()).toEqual({}));
       expect(field.monthlyInvestment()).not.toHaveValue("");
+      // nuqs writes the address after its throttle, so wait past it before asserting that nothing was written.
+      await new Promise((resolve) => setTimeout(resolve, 150));
+      expect(query()).toEqual(lastRequest);
     },
   );
 

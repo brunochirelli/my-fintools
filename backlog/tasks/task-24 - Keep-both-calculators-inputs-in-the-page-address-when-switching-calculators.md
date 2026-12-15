@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-15T08:09:09Z'
-updated_date: '2026-12-15T08:26:41Z'
+updated_date: '2026-12-15T09:47:24Z'
 labels:
   - UC-001
   - UC-002
@@ -57,6 +57,8 @@ Checked: npm run build, npm run lint and npm run format:check pass. Production b
 npm test: 92 pass, 3 fail. The three failures are the cases of the existing test UC-001 A5/BR-009 in TimeToTargetRoute.test.tsx, which still expects the address to be empty after an edit. That contradicts UC-001 BR-009 and UC-002 BR-007 as now specified; the test is not edited here. /use-case-test UC-001 reconciles it. Until then npm run check fails and the pre-push hook blocks a push.
 
 Follow-up: shareableLink in TimeToTargetRoute now uses nuqs createSerializer(LINK_KEYS, { urlKeys: LINK_URL_KEYS }) with the search params from useOptimisticSearchParams as base, replacing the hand-built URLSearchParams over window.location.search; LINK_URL_KEYS is no longer read by hand. Checked: build, lint and format:check pass; npm test unchanged (92 pass, same 3 UC-001 A5/BR-009 failures awaiting /use-case-test UC-001); production build in Chrome: opened with only the required-capital keys, requested a calculation, the shown link held all six keys.
+
+Tests: the three UC-001 A5/BR-009 cases in TimeToTargetRoute.test.tsx now expect the new rule (BR-009, BR-014): the result is cleared and the page address keeps the inputs of the last request, also after the throttle of nuqs. npm run check passes (95 tests). Still open for /use-case-test: new tests for UC-001 A8 and BR-014, and the UC-002 equivalents in the required-capital tests.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
