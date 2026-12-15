@@ -1,6 +1,6 @@
 # Architecture standards
 
-Rules for where code lives, how layers depend on each other and how data flows through esp-buyer-website. For code-level rules, see [CODING_STANDARDS.md](./CODING_STANDARDS.md).
+Rules for where code lives, how layers depend on each other and how data flows. For code-level rules, see [CODING_STANDARDS.md](./CODING_STANDARDS.md).
 
 ## General
 
