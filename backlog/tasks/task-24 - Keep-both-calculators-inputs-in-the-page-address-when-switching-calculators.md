@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-15T08:09:09Z'
-updated_date: '2026-12-15T09:47:24Z'
+updated_date: '2026-12-16T09:30:34Z'
 labels:
   - UC-001
   - UC-002
@@ -47,6 +47,8 @@ Switching between the calculators loses the last calculation, because the naviga
 4. TimeToTargetRoute shareableLink: start from the current query string and overwrite its own four keys from the entered fields, so the shown and copied address also holds the keys of the required-capital calculator (UC-001 BR-008, BR-013); do not rely on the address nuqs writes after the request.
 5. Verify that nuqs keeps the other calculator keys when one route writes its own; drive the production build in the browser: calculate in both and switch back and forth, edit then switch (edit dropped), invalid request then switch (marked, no result), copy the link (six keys, reopens both).
 6. No tests in this run: the test that expects the address to be cleared after an edit (TimeToTargetRoute.test.tsx, UC-001 A5/BR-009) now contradicts the spec and goes to /use-case-test UC-001.
+
+2026-12-16, design A chosen by the user (no new dependency): automated tests in src/calc/requiredCapital.test.ts (BR-002, BR-003, NFR-001; expected values from exact fractions, not from the module) and src/routes/RequiredCapitalRoute.test.tsx (main scenario, A1-A6, BR-001 to BR-008). The code exists, so each rule is broken on purpose once to see its test fail. The code changes only if a test finds a defect. Layout, focus visibility and network requests are checked in the browser at 1280 and 360 px.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -59,6 +61,8 @@ npm test: 92 pass, 3 fail. The three failures are the cases of the existing test
 Follow-up: shareableLink in TimeToTargetRoute now uses nuqs createSerializer(LINK_KEYS, { urlKeys: LINK_URL_KEYS }) with the search params from useOptimisticSearchParams as base, replacing the hand-built URLSearchParams over window.location.search; LINK_URL_KEYS is no longer read by hand. Checked: build, lint and format:check pass; npm test unchanged (92 pass, same 3 UC-001 A5/BR-009 failures awaiting /use-case-test UC-001); production build in Chrome: opened with only the required-capital keys, requested a calculation, the shown link held all six keys.
 
 Tests: the three UC-001 A5/BR-009 cases in TimeToTargetRoute.test.tsx now expect the new rule (BR-009, BR-014): the result is cleared and the page address keeps the inputs of the last request, also after the throttle of nuqs. npm run check passes (95 tests). Still open for /use-case-test: new tests for UC-001 A8 and BR-014, and the UC-002 equivalents in the required-capital tests.
+
+2026-12-16: the UC-002 tests for A6 and BR-008 are written (src/routes/RequiredCapitalRoute.test.tsx). Still open: the UC-001 tests for A8 and BR-014.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
