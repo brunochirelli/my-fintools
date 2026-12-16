@@ -1,6 +1,7 @@
 {
   "enabledPlugins": {
-    "aiup-core@ai-unified-process-marketplace": true
+    "aiup-core@ai-unified-process-marketplace": true,
+    "figma@claude-plugins-official": false
   },
   "deniedMcpServers": [
     {
