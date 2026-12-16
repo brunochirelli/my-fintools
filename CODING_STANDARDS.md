@@ -6,6 +6,8 @@ Code-level rules for writing components, hooks and modules. For where code lives
 
 - Do not add comments explaining what the code does; the code should be self-explanatory.
 
+- Keep code comments to a concise 'why', and leave out comments that only explain what the code does.
+
 ## React
 
 - Do not use `useCallback` or `useMemo` without a clear performance reason.

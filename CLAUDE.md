@@ -13,6 +13,10 @@ Every implementation task should follow the Backlog.md workflow and guidelines, 
 - Architectural rules, how layers depend on each other and how data flows, see [ARCHITECTURE_STANDARDS.md](./ARCHITECTURE_STANDARDS.md).
 - Code-level rules for writing components, hooks and modules, see [CODING_STANDARDS.md](./CODING_STANDARDS.md).
 
+## Scope and simplicity
+
+- Implement the smallest change that meets the acceptance criteria. Before adding a new hook, mapping module, abstraction or decision record, describe it in 2-3 sentences and wait for approval.
+
 <!-- BACKLOG.MD GUIDELINES START -->
 <!-- backlog.md-instructions-version: 1.57.4 -->
 
