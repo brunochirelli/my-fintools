@@ -1,6 +1,25 @@
 {
   "enabledPlugins": {
-    "aiup-core@ai-unified-process-marketplace": true,
-    "story-mapping@story-mapping": true
-  }
+    "aiup-core@ai-unified-process-marketplace": true
+  },
+  "deniedMcpServers": [
+    {
+      "serverName": "claude.ai Linear"
+    },
+    {
+      "serverName": "claude.ai Todoist"
+    },
+    {
+      "serverName": "claude.ai Notion"
+    },
+    {
+      "serverName": "claude.ai Google Drive"
+    },
+    {
+      "serverName": "claude.ai Goodnotes"
+    },
+    {
+      "serverName": "claude.ai Wispr Flow"
+    }
+  ]
 }
