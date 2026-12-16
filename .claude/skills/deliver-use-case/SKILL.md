@@ -1,6 +1,6 @@
 ---
 name: deliver-use-case
-description: Delivers one Fintools use case (UC-XXX) end to end, from reading the spec to a drafted commit and PR, with a design choice by the user, acceptance tests per flow, browser checks and two independent reviews. Use when the user asks to "deliver UC-002", "take UC-003 from spec to PR", "run the pipeline on UC-001", or wants a use case that has code but no automated tests brought to done. For a single step only (just the spec, just the code, just a coverage report), use the matching aiup-core skill instead.
+description: Delivers one Fintools use case (UC-XXX) end to end, from reading the spec to a drafted commit and PR, with a design choice by the user, acceptance tests per flow, browser checks and an independent review. Use when the user asks to "deliver UC-002", "take UC-003 from spec to PR", "run the pipeline on UC-001", or wants a use case that has code but no automated tests brought to done. For a single step only (just the spec, just the code, just a coverage report), use the matching aiup-core skill instead.
 argument-hint: UC-XXX
 ---
 
@@ -8,27 +8,50 @@ argument-hint: UC-XXX
 
 Use case: `$ARGUMENTS`. If that is not one `UC-XXX` id, ask for it.
 
-The user decides at two points: the design (stage 2) and the commit (stage 7). End your turn at both. Everything
-between them runs without asking, unless a stage says to stop.
+The user decides at two points: the design (stage 2) and the commit (stage 7). End your turn at both. Everything else
+runs without asking, unless a stage says to stop.
 
-Read `CLAUDE.md`, `ARCHITECTURE_STANDARDS.md`, `CODING_STANDARDS.md` and `docs/architecture/stack.md` first, and run
-`backlog instructions overview`. Change tasks only through the `backlog` CLI.
+Every step reads the whole conversation again, so a long session is the main cost of this skill. Use one session for
+stages 1-2 and a new one for stages 3-7:
 
-Record the starting point: `git rev-parse HEAD`, `git status --short` and the result of `npm run check`. Files that
-are already modified belong to the user: leave them out of the reviewed diff and the commit draft, and never revert,
-stash or stage them. If the checks already fail, report that and stop, because later failures could not be attributed.
+- If this session already holds other work, say once that a new session would be cheaper, then go on.
+- If the tasks of the use case hold a plan headed `deliver-use-case UC-XXX` and are not Done, resume at stage 3: read
+  the use case, that plan and the files it names, and skip stages 1 and 2.
+
+Read `ARCHITECTURE_STANDARDS.md`, `CODING_STANDARDS.md` and the "Module layout" and "Commands" sections of
+`docs/architecture/stack.md` first, and run `backlog instructions overview`. Change tasks only through the `backlog` CLI.
+
+Record the starting point: `git rev-parse HEAD`, `git status --short` and the result of `npm run check`. When resuming,
+take the commit and the user's files from the plan. Files that were already modified at the start belong to the user:
+leave them out of the reviewed diff and the commit draft, and never revert, stash or stage them. If the checks already
+fail, report that and stop, because later failures could not be attributed.
 
 ## 1. Read
 
-- `docs/use_cases/UC-XXX-*.md`, and the row in `docs/requirements.md` of every requirement it links.
-- The terms the use case uses in `docs/glossary.md`, and its entities in `docs/entity_model.md`. Some rules are only
-  complete with the glossary definition, such as "Last Calculation".
-- The ADRs in `docs/architecture/decisions/` that share a requirement with the use case or govern a folder it touches.
-- `docs/open_questions.md`: search the whole text for the id, not only the `Element` lines. A question raised on another
-  use case can say "applies to UC-XXX as well".
-- `backlog task list --labels UC-XXX --plain`, then `backlog task view <id> --plain` for each, including notes. Notes
-  often name leftover work.
-- The code and tests that exist: `grep -rn "UC-XXX" src`.
+Read the use case in full, and only the matching parts of everything else:
+
+```bash
+UC=UC-XXX
+cat docs/use_cases/$UC-*.md
+ids=$(grep -h '^\*\*Requirements:\*\*' docs/use_cases/$UC-*.md | grep -oE '(FR|NFR|C)-[0-9]{3}' | sort -u | paste -sd'|' -)
+grep -E "^\| *($ids) " docs/requirements.md
+grep -lE "^\*\*Requirements:\*\*.*($ids)" docs/architecture/decisions/*.md   # ADRs that share a requirement
+grep -h '^# ' docs/architecture/decisions/*.md                              # titles of all ADRs
+# open questions that name the use case anywhere and are not settled
+awk -v uc=$UC 'BEGIN{RS="\n## ";ORS="\n\n"} $0 ~ uc && $0 !~ /\*\*Status:\*\* (Resolved|Withdrawn)/ {print "## " $0}' docs/open_questions.md
+backlog task list --labels $UC --plain
+grep -rn "$UC" src | cut -c1-160
+```
+
+- **ADRs**: read the Decision section of those that govern a folder this use case touches, not the whole set.
+- **Glossary and entity model**: grep `docs/glossary.md` and `docs/entity_model.md` for the terms the rules use. Some
+  rules are only complete with the definition, such as "Last Calculation".
+- **Tasks**: `backlog task view <id> --plain` for those not Done, including notes, which often name leftover work.
+- **Code**: the files the grep names. Of an existing test file, read the helpers and one test as a pattern; list the
+  names of the rest with grep.
+
+The narrow reads can miss a contradiction. Open the full document when a part you read refers to something you have not
+seen.
 
 Stop and ask when:
 
@@ -70,7 +93,16 @@ For each design or plan give:
 Recommend one, or say which extras are worth it, ask what to build, and end the turn.
 
 After the choice, read `backlog instructions task-execution` and record the plan on the existing tasks. Creating a task
-needs the user's approval.
+needs the user's approval. Put the full plan on one task and a pointer to it on the others. Head it
+`deliver-use-case UC-XXX` and make it enough for a session that knows nothing else:
+
+- the chosen design and what the user approved with it;
+- the start commit, and the files that were already modified then;
+- the flows and rules to test, the files to create or change, and the behaviour to preserve;
+- the open questions with their assumption, and the task text to correct in stage 7.
+
+Then end the turn: ask the user to run `/deliver-use-case UC-XXX` in a new session, which resumes at stage 3. Go on in
+this session only if the user asked for that.
 
 ## 3. Write the acceptance tests
 
@@ -130,33 +162,47 @@ Drive it with the `chrome-devtools` MCP tools (load them with ToolSearch). Set t
 `1280x800x1` for desktop, `360x740x2,mobile,touch` for phone (NFR-005). Pass `prefersReducedMotion: reduce` in the same
 call: without it, a screenshot catches the result mid-glitch, with the value missing.
 
-At both widths, go through every flow of the table by typing and clicking as the investor would, not only by opening
-links. Check:
+How much to check depends on the diff since the starting point:
 
-- the visible outcome of each flow;
+- **App code changed**: at both widths, go through every flow the change can affect by typing and clicking as the
+  investor would, not only by opening links. Save a screenshot for each, and look at those of the changed flows.
+- **Only tests changed**: the component tests already cover the flows. Check only what they cannot, at both widths, on
+  three states opened by link: a result, invalid inputs, and the largest values. Look at two or three phone screenshots.
+
+In both cases check:
+
 - no horizontal scrolling: `document.documentElement.scrollWidth <= innerWidth`;
 - Tab order and a visible focus indicator (NFR-006);
-- no request other than the page and its assets carries an input (NFR-007), and no new console errors. The 404 for `/favicon.ico` is
-  known.
+- no request other than the page and its assets carries an input (NFR-007);
+- no new console errors. The 404 for `/favicon.ico` is known.
 
-Save one screenshot for each flow and width to `test-results/UC-XXX/<flow>-<width>.png`. The folder is gitignored, and
-the MCP server can only write inside the repository. Open the screenshots and look at them. Headless Chrome may refuse
-the clipboard; if so, say which copy checks rest on the component tests alone.
+Save screenshots to `test-results/UC-XXX/<flow>-<width>.png`. The folder is gitignored, and the MCP server can only write
+inside the repository. Headless Chrome may refuse the clipboard; if so, say which copy checks rest on the component
+tests alone.
 
 Stop the two processes you started, and no others.
 
-## 6. Two independent reviews
+## 6. Independent review
 
 Write the diff since the starting point, without the user's own files but with new files, to
-`test-results/UC-XXX/review.diff`. Launch both agents in one message. Give them the paths and the question, not your
-conclusions, so that their view stays independent.
+`test-results/UC-XXX/review.diff`. Give a reviewer the paths, the questions and the "behaviour to preserve" list, not
+your conclusions, so that its view stays independent.
 
-1. **Spec** (`aiup-core:uc-coverage-layered`; it can only read files, so give it the diff file): does the code and do the
-   tests realize every step, alternative flow, rule and postcondition of the use case? What is missing, and what has
-   drifted?
-2. **Simplicity and lost behaviour** (`general-purpose`, told not to edit): what can be removed with the acceptance
-   criteria still met? What did the app do before this diff that it no longer does? Give it the "behaviour to preserve"
-   list of the chosen design.
+- **Only tests changed**: one `general-purpose` agent gets both sets of questions.
+- **App code changed**: two agents, launched in one message. `aiup-core:uc-coverage-layered` gets the spec questions (it
+  can only read files), and `general-purpose` gets the others.
+
+Questions on the spec: do the code and the tests realize every step, alternative flow, rule and postcondition? What is
+missing, what has drifted, and which test name claims more than its assertions check?
+
+Questions on simplicity and lost behaviour: what can be removed with the acceptance criteria still met? What did the app
+do before this diff that it no longer does? Can a test fail at random, through timing or state left by another test?
+
+Tell every reviewer:
+
+- not to edit the repository, and not to connect to port 9222;
+- that the deliberate breaks of stage 3 are done, with the list of them, and not to repeat them;
+- to read only the use case, the diff and the code it exercises, and to report in at most 500 words, findings only.
 
 Check each finding against the code and the spec yourself. Fix the valid ones, then rerun `npm run check` and the
 browser checks of the flows you touched. List every finding as fixed or rejected, with the reason for a rejection.
