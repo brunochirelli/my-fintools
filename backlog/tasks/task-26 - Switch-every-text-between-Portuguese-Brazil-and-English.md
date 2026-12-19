@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-19T10:13:19Z'
-updated_date: '2026-12-19T18:09:23Z'
+updated_date: '2026-12-19T19:28:37Z'
 labels:
   - i18n
 milestone: m-2
@@ -26,9 +26,9 @@ Fintools shows its texts only in Portuguese (Brazil), so an investor who reads E
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 FR-016: one click on the language switch changes every text of both calculators between Portuguese (Brazil) and English without a reload and without losing the entered inputs or the shown result
-- [ ] #2 NFR-009: in English no Portuguese text remains, including field labels, validation messages, the estimate notice, copy confirmations and the page title, and in Portuguese (Brazil) no English text remains
-- [ ] #3 C-003: in both languages amounts are shown as R$ 1.234,56, rates use the decimal comma, inputs are parsed in the pt-BR format and the copied required capital stays 1234567,89
+- [x] #1 FR-016: one click on the language switch changes every text of both calculators between Portuguese (Brazil) and English without a reload and without losing the entered inputs or the shown result
+- [x] #2 NFR-009: in English no Portuguese text remains, including field labels, validation messages, the estimate notice, copy confirmations and the page title, and in Portuguese (Brazil) no English text remains
+- [x] #3 C-003: in both languages amounts are shown as R$ 1.234,56, rates use the decimal comma, inputs are parsed in the pt-BR format and the copied required capital stays 1234567,89
 - [ ] #4 NFR-006: the language switch is reachable with Tab in reading order and shows a visible focus indicator
 - [ ] #5 NFR-005: the language switch fits at a viewport width of 360 CSS pixels without horizontal scrolling
 <!-- AC:END -->
@@ -48,4 +48,6 @@ Fintools shows its texts only in Portuguese (Brazil), so an investor who reads E
 Built: i18next 27.2.15 + react-i18next 18.0.3; src/i18n.ts; src/locales/pt.json and en.json with the same keys (English from UC-003 BR-007/BR-008); every text of both calculators, the header, the window titles and the waiting screen moved to keys; time to target via i18next plurals with _zero (pt counts 0 as singular), counts keep pt-BR grouping; html lang follows the language. Checked: tsc, eslint, build pass; 138/140 tests pass. The 2 failures are the NFR-006 tab-order tests of UC-001 and UC-002: their order list predates the language button, which now follows the theme button; not edited here (use-case-implement never edits tests) -> /use-case-test. Production build in Chrome: browser en-US opens English, amounts R$ 71.000,00, switch to PT keeps inputs, result and address, 360 px has no horizontal scroll.
 
 Tests (/use-case-test UC-003): src/layout/useLanguage.test.tsx (switch, BR-001/003/005/006/007, NFR-006, NFR-009, C-005), src/utils/timeToTargetText.en.test.ts (BR-008), src/locales/locales.test.ts (pt/en key parity). The NFR-006 tab-order tests of UC-001 and UC-002 now include the language switch. npm run check passes: 180 tests.
+
+UC-003 tests (UI layer, src/layout/useLanguage.test.tsx), 2026-12-19: AC 1-3 proven by passing tests (switch keeps inputs/result/address; no Portuguese left in English incl. the page title and html lang; pt-BR amounts and rates in both languages). AC 4 (visible focus indicator) and AC 5 (360 px) stay open: jsdom cannot observe them and the E2E layer (Playwright) was not added. Tab order and Enter are tested.
 <!-- SECTION:NOTES:END -->

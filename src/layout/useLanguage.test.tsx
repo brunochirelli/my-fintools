@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import i18next from "i18next";
 import { createBrowserRouter } from "react-router";
 import { RouterProvider } from "react-router/dom";
+import indexHtml from "../../index.html?raw";
 import { routes } from "../router";
 import { startingLanguage, storedLanguage } from "./useLanguage";
 
@@ -321,5 +322,89 @@ describe("UC-003 BR-005 and C-005: what the language changes outside the texts",
 
     expect(Object.keys(localStorage)).toEqual([STORAGE_KEY]);
     expect(sessionStorage.length).toBe(0);
+  });
+});
+
+describe("UC-003 BR-002 and Post-S-2: the language the app opens in", () => {
+  // Loads i18n.ts anew, as a reopened browser would, with the browser languages and the kept choice given.
+  async function openApp(browserLanguages: string[], keptChoice?: string) {
+    vi.resetModules();
+    Object.defineProperty(navigator, "languages", {
+      value: browserLanguages,
+      configurable: true,
+    });
+    if (keptChoice) localStorage.setItem(STORAGE_KEY, keptChoice);
+    const { default: opened } = await import("../i18n");
+    return opened;
+  }
+
+  afterEach(() => {
+    Object.defineProperty(navigator, "languages", {
+      value: ["pt-BR"],
+      configurable: true,
+    });
+    document.documentElement.lang = "pt-BR";
+  });
+
+  it.each([
+    [["en-US"], undefined, "en"],
+    [["fr-FR", "en-GB", "pt-BR"], undefined, "en"],
+    [["pt-PT", "en-US"], undefined, "pt"],
+    [["fr-FR", "de-DE"], undefined, "pt"],
+    [["pt-BR"], "en", "en"],
+    [["en-US"], "pt", "pt"],
+    [["en-US"], "fr", "en"],
+  ])(
+    "UC-003 BR-002/Post-S-2: browser languages %j with the kept choice %s open %s",
+    async (browserLanguages, keptChoice, expected) => {
+      const opened = await openApp(browserLanguages, keptChoice);
+
+      expect(opened.language).toBe(expected);
+      expect(opened.t("language.switchLabel")).toBe(
+        expected === "en" ? "Português" : "English",
+      );
+    },
+  );
+
+  it("UC-003 Post-S-2: a language chosen in one visit opens the next visit, also when the browser prefers the other", async () => {
+    const { user } = renderApp();
+    await switchToEnglish(user);
+
+    const opened = await openApp(["pt-BR"], localStorage.getItem(STORAGE_KEY)!);
+
+    expect(opened.language).toBe("en");
+  });
+});
+
+describe("UC-003 BR-001 and NFR-009: the page follows the language", () => {
+  it("UC-003 BR-001/NFR-009: the language of the document follows the language shown", async () => {
+    const { user } = renderApp();
+    expect(document.documentElement.lang).toBe("pt-BR");
+
+    await switchToEnglish(user);
+    expect(document.documentElement.lang).toBe("en");
+
+    await user.click(button("Português"));
+    expect(document.documentElement.lang).toBe("pt-BR");
+  });
+
+  it("UC-003 BR-001/NFR-009: the page title is the name Fintools, which is the same in both languages", () => {
+    const title = /<title>([^<]*)<\/title>/.exec(indexHtml)?.[1];
+
+    expect(title).toBe("Fintools");
+  });
+});
+
+describe("UC-003 BR-004 and NFR-007: no network request carries the language", () => {
+  it("UC-003 NFR-007: switching the language, back and forth, makes no network request", async () => {
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
+    const xhrSpy = vi.spyOn(XMLHttpRequest.prototype, "open");
+    const { user } = renderApp(TIME_LINK);
+
+    await switchToEnglish(user);
+    await user.click(button("Português"));
+
+    expect(fetchSpy).not.toHaveBeenCalled();
+    expect(xhrSpy).not.toHaveBeenCalled();
   });
 });
