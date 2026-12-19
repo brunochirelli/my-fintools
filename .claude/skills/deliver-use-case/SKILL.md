@@ -41,12 +41,16 @@ grep -h '^# ' docs/architecture/decisions/*.md                              # ti
 awk -v uc=$UC 'BEGIN{RS="\n## ";ORS="\n\n"} $0 ~ uc && $0 !~ /\*\*Status:\*\* (Resolved|Withdrawn)/ {print "## " $0}' docs/open_questions.md
 backlog task list --labels $UC --plain
 grep -rn "$UC" src | cut -c1-160
+npx storymaps pull -f docs/storymap.yml --yes   # the map may have been edited in the browser
+grep -n "$UC" docs/storymap.yml
 ```
 
 - **ADRs**: read the Decision section of those that govern a folder this use case touches, not the whole set.
 - **Glossary and entity model**: grep `docs/glossary.md` and `docs/entity_model.md` for the terms the rules use. Some
   rules are only complete with the definition, such as "Last Calculation".
 - **Tasks**: `backlog task view <id> --plain` for those not Done, including notes, which often name leftover work.
+- **Story map**: the cards of this use case in `docs/storymap.yml`, with their slice and status. The conventions are in
+  the "Story map" section of `CLAUDE.md`.
 - **Code**: the files the grep names. Of an existing test file, read the helpers and one test as a pattern; list the
   names of the rest with grep.
 
@@ -64,7 +68,8 @@ Stop and ask when:
 Task text that has fallen behind the spec is no reason to stop: the spec wins. Report it, and correct it in stage 7.
 
 Otherwise report, in a few lines: the flows and rules found, open questions and the assumption each one rests on, task
-criteria whose wording has fallen behind the spec, and which state applies:
+criteria whose wording has fallen behind the spec, flows with no card and cards whose status differs from their task,
+and which state applies:
 
 - **New**: the behaviour is not built.
 - **Built, untested**: the code exists and the tests do not. Stage 3 differs for this state.
@@ -89,6 +94,9 @@ For each design or plan give:
 - **Needs approval**: any new dependency, hook, mapping module, abstraction or ADR, described in 2-3 sentences. The
   project requires approval for these, and choosing the design gives it. Anything of that kind discovered later needs
   its own question.
+- **Story map**: the cards to add, change or move, as a diff of `docs/storymap.yml`, so the user sees what the next
+  release delivers. A new card has status `planned` and sits in the slice of its milestone. Choosing the design is the
+  agreement on the map that `CLAUDE.md` asks for.
 
 Recommend one, or say which extras are worth it, ask what to build, and end the turn.
 
@@ -100,6 +108,9 @@ needs the user's approval. Put the full plan on one task and a pointer to it on 
 - the start commit, and the files that were already modified then;
 - the flows and rules to test, the files to create or change, and the behaviour to preserve;
 - the open questions with their assumption, and the task text to correct in stage 7.
+
+Apply the chosen map change to `docs/storymap.yml` with the TASK ids of the cards, run `npm run storymap:validate`, and
+push it with `npx storymaps push -f docs/storymap.yml`.
 
 Then end the turn: ask the user to run `/deliver-use-case UC-XXX` in a new session, which resumes at stage 3. Go on in
 this session only if the user asked for that.
@@ -210,8 +221,9 @@ browser checks of the flows you touched. List every finding as fixed or rejected
 ## 7. Draft the commit and the PR, then wait
 
 Read `backlog instructions task-finalization`. Propose which acceptance criteria the evidence proves and which tasks
-could move to Done. For task text that stage 1 found behind the spec, propose the new wording, old and new side by side.
-Change the tasks only after the user approves.
+could move to Done, with the new status of their cards. For task text that stage 1 found behind the spec, propose the new
+wording, old and new side by side. Change the tasks and the cards only after the user approves, then run
+`npm run storymap:validate`.
 
 Write, in the reply:
 
@@ -224,4 +236,6 @@ Write, in the reply:
 
 Give each linked requirement a row. One with no automated test says "browser check" or "not verified", never blank.
 
-Ask for approval to commit, and end the turn. Approval to commit does not include pushing or opening the PR.
+Ask for approval to commit, and end the turn. After the commit, push the story map with
+`npx storymaps push -f docs/storymap.yml`, so the board matches the commit. Approval to commit does not include pushing
+the branch or opening the PR.
