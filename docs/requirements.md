@@ -21,6 +21,9 @@ Source: [vision.md](vision.md). Domain terms follow [glossary.md](glossary.md).
 | FR-013 | Copy Shareable Link | As an investor, I want to copy the shareable link of a result with one click so that I can send the calculation to another person. | Medium | Open |
 | FR-014 | Keep Inputs when Switching Calculators | As an investor, I want the page address to keep the inputs of my last calculation request of both calculators, valid or not, when I switch from one calculator to the other so that the last calculation of each is not lost. | High | Open |
 | FR-015 | Restore Last Calculation when Returning | As an investor, I want a calculator I return to by switching to show its last calculation, with the inputs filled and calculated again, and an invalid input marked at its field without a result, so that I continue where I left off without retyping the inputs. | High | Open |
+| FR-016 | Switch Language | As an investor, I want to switch every text of Fintools between Portuguese (Brazil) and English with one click so that I can use Fintools in the language I read best. | Medium | Open |
+| FR-017 | Start in Browser Language | As an investor without a language choice, I want Fintools to open in English when English comes before Portuguese among my browser's preferred languages, and in Portuguese (Brazil) otherwise, so that I can read it on my first visit without choosing a language. | Medium | Open |
+| FR-018 | Remember Language Choice | As an investor, I want my language choice kept in my browser and applied on every later visit, ahead of my browser's preferred languages, so that I do not choose the language again. | Medium | Open |
 
 ## Non-Functional Requirements
 
@@ -34,6 +37,7 @@ Source: [vision.md](vision.md). Domain terms follow [glossary.md](glossary.md).
 | NFR-006 | Accessibility | Every function is operable with the keyboard alone: every interactive element is reachable with Tab in reading order and shows a visible focus indicator (WCAG 2.1 SC 2.1.1, 2.4.3, 2.4.7). | Usability | Medium | Open |
 | NFR-007 | Inputs Stay on Device | Zero network requests carry an input value or a result, except the request for the page address itself, whose query string holds the inputs (FR-010); every calculation runs in the investor's browser. | Security | High | Open |
 | NFR-008 | Encrypted Transport        | Every page and asset is served over HTTPS with TLS 1.2 or higher; plain HTTP requests are redirected to HTTPS.                                                                        | Security    | High     | Open   |
+| NFR-009 | Complete Translation | In each language, 0 texts appear in the other language, including field labels, messages, the estimate notice and the page title; the name Fintools and the currency symbol R$ are the same in both languages. | Usability | Medium | Open |
 
 ## Constraints
 
@@ -41,7 +45,7 @@ Source: [vision.md](vision.md). Domain terms follow [glossary.md](glossary.md).
 |-------|-------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------|-----------|----------|--------|
 | C-001 | Responsive Web App      | Fintools is a responsive web application that runs in desktop and mobile browsers without installation.                                           | Technical | High     | Open   |
 | C-002 | Browser Support         | Fintools supports the latest 2 versions of Chrome, Safari, Firefox and Edge, on desktop and on mobile where the browser exists.                  | Technical | High     | Open   |
-| C-003 | Language and Currency   | All texts are in Portuguese (Brazil); amounts are shown in reais with the pt-BR format (R$ 1.234,56) and rates as percentages with a decimal comma. | Business  | High     | Open   |
+| C-003 | Language and Currency | Texts are in Portuguese (Brazil), the default, or English (FR-016); in both languages amounts are shown in reais with the pt-BR format (R$ 1.234,56) and rates as percentages with a decimal comma. | Business | High | Open |
 | C-004 | No Accounts             | Every function is usable without registration or login.                                                                                           | Business  | High     | Open   |
 | C-005 | No Stored Data | Fintools stores no investor input or result on a server or in browser storage; inputs persist only in the page address (FR-010). | Business | High | Open |
 | C-006 | Constant Model          | Calculations assume a constant annual interest rate and a constant monthly investment, and ignore inflation, taxes and fees.                      | Business  | High     | Open   |

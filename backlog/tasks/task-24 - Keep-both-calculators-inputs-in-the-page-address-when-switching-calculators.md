@@ -1,11 +1,11 @@
 ---
 id: TASK-24
 title: Keep both calculators' inputs in the page address when switching calculators
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-15T08:09:09Z'
-updated_date: '2026-12-16T09:30:34Z'
+updated_date: '2026-12-19T13:37:08Z'
 labels:
   - UC-001
   - UC-002
@@ -63,6 +63,8 @@ Follow-up: shareableLink in TimeToTargetRoute now uses nuqs createSerializer(LIN
 Tests: the three UC-001 A5/BR-009 cases in TimeToTargetRoute.test.tsx now expect the new rule (BR-009, BR-014): the result is cleared and the page address keeps the inputs of the last request, also after the throttle of nuqs. npm run check passes (95 tests). Still open for /use-case-test: new tests for UC-001 A8 and BR-014, and the UC-002 equivalents in the required-capital tests.
 
 2026-12-16: the UC-002 tests for A6 and BR-008 are written (src/routes/RequiredCapitalRoute.test.tsx). Still open: the UC-001 tests for A8 and BR-014.
+
+2026-12-19: closed after re-running npm run check (build, lint, format and 136 tests pass). Open for /use-case-test UC-001: tests for A8 and BR-014 (restore on return); the UC-002 equivalents exist.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
