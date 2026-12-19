@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type { ProjectionPoint } from "../calc/projection";
 import { projectionRows } from "../utils/projectionRows";
 import "./ProjectionPoints.css";
@@ -8,11 +9,14 @@ type ProjectionPointsProps = {
 };
 
 export function ProjectionPoints({ points, target }: ProjectionPointsProps) {
-  const { rows, stacked } = projectionRows(points, target);
+  const { t } = useTranslation();
+  const { rows, stacked } = projectionRows(points, target, t);
 
   return (
     <div className="projection-points">
-      <h3 className="projection-points-title">No caminho</h3>
+      <h3 className="projection-points-title">
+        {t("timeToTarget.alongTheWay")}
+      </h3>
       <ol
         className={
           stacked

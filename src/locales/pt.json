@@ -1,0 +1,65 @@
+{
+  "app": {
+    "calculators": "Calculadoras"
+  },
+  "theme": {
+    "toLight": "Tema claro",
+    "toDark": "Tema escuro"
+  },
+  "language": {
+    "switchCode": "EN",
+    "switchLabel": "English"
+  },
+  "window": {
+    "input": "ENTRADA.DAT",
+    "result": "RESULTADO.TXT"
+  },
+  "waiting": {
+    "prompt": "C:\\> aguardando cálculo",
+    "hint": "Preencha os campos e aperte Calcular."
+  },
+  "form": {
+    "calculate": "Calcular"
+  },
+  "problem": {
+    "required": "Campo obrigatório.",
+    "zero": "Informe um valor maior que zero.",
+    "invalid": "Valor inválido."
+  },
+  "duration": {
+    "year_one": "{{value}} ano",
+    "year_other": "{{value}} anos",
+    "month_zero": "{{value}} meses",
+    "month_one": "{{value}} mês",
+    "month_other": "{{value}} meses",
+    "yearsAndMonths": "{{years}} e {{months}}",
+    "withTotal": "{{duration}} ({{total}})"
+  },
+  "timeToTarget": {
+    "title": "Tempo até a meta",
+    "annualRate": "Taxa de juros anual",
+    "target": "Valor da meta",
+    "monthlyInvestment": "Aporte mensal",
+    "initialAmount": "Valor inicial",
+    "estimateNotice": "Estimativa com base nos valores informados, considerando taxa e aporte mensal constantes, sem inflação, impostos ou taxas. Não é recomendação de investimento.",
+    "alreadyReached": "Você já tem o valor da meta.",
+    "beyondHorizon": "A meta não é alcançada em 100 anos.",
+    "ownMoney": "Você investe",
+    "interest": "Juros",
+    "alongTheWay": "No caminho"
+  },
+  "requiredCapital": {
+    "title": "Capital necessário",
+    "annualDividendYield": "Rendimento anual de dividendos",
+    "targetMonthlyPassiveIncome": "Renda passiva mensal desejada",
+    "estimateNotice": "Estimativa com base nos valores informados, considerando rendimento de dividendos constante, sem inflação, impostos ou taxas. Não é recomendação de investimento.",
+    "copy": "Copiar valor",
+    "copied": "Valor copiado.",
+    "copyFailed": "Não foi possível copiar o valor."
+  },
+  "shareLink": {
+    "copy": "Copiar link deste cálculo",
+    "copied": "Link copiado.",
+    "copyFailed": "Não foi possível copiar o link."
+  }
+}

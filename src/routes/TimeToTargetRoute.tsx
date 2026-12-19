@@ -2,6 +2,7 @@ import { createSerializer, parseAsString, useQueryStates } from "nuqs";
 import { useOptimisticSearchParams } from "nuqs/adapters/react-router/v8";
 import { useRef, useState, type FormEvent } from "react";
 import { flushSync } from "react-dom";
+import { useTranslation } from "react-i18next";
 import { projection, type Projection } from "../calc/projection";
 import { timeToTarget, type TimeToTarget } from "../calc/timeToTarget";
 import {
@@ -20,7 +21,7 @@ import { Form } from "../ui/Form";
 import { TimeToTargetResult } from "../ui/TimeToTargetResult";
 import { WaitingForCalculation } from "../ui/WaitingForCalculation";
 import { normalizeDigits } from "../utils/digits";
-import { PROBLEM_MESSAGES } from "../utils/problemMessages";
+import { problemMessage } from "../utils/problemMessages";
 import { isBelowFold } from "../utils/isBelowFold";
 
 const EMPTY: TimeToTargetFields = {
@@ -33,7 +34,7 @@ const EMPTY: TimeToTargetFields = {
 const INPUTS: {
   name: TimeToTargetField;
   id: string;
-  label: string;
+  labelKey: string;
   maxDigits: number;
   prefix?: string;
   suffix?: string;
@@ -41,28 +42,28 @@ const INPUTS: {
   {
     name: "annualRate",
     id: "annual-rate",
-    label: "Taxa de juros anual",
+    labelKey: "timeToTarget.annualRate",
     maxDigits: RATE_MAX_DIGITS,
     suffix: "%",
   },
   {
     name: "target",
     id: "target",
-    label: "Valor da meta",
+    labelKey: "timeToTarget.target",
     maxDigits: AMOUNT_MAX_DIGITS,
     prefix: "R$",
   },
   {
     name: "monthlyInvestment",
     id: "monthly-investment",
-    label: "Aporte mensal",
+    labelKey: "timeToTarget.monthlyInvestment",
     maxDigits: AMOUNT_MAX_DIGITS,
     prefix: "R$",
   },
   {
     name: "initialAmount",
     id: "initial-amount",
-    label: "Valor inicial",
+    labelKey: "timeToTarget.initialAmount",
     maxDigits: AMOUNT_MAX_DIGITS,
     prefix: "R$",
   },
@@ -145,6 +146,7 @@ function openLink(link: RawTimeToTargetFields): CalculatorState {
 }
 
 export function TimeToTargetRoute() {
+  const { t } = useTranslation();
   const [link, setLink] = useQueryStates(LINK_KEYS, { urlKeys: LINK_URL_KEYS });
   const [{ fields, problems, result }, setState] = useState<CalculatorState>(
     () => openLink(link),
@@ -181,24 +183,25 @@ export function TimeToTargetRoute() {
 
   return (
     <Calculator
-      title="Tempo até a meta"
+      title={t("timeToTarget.title")}
       resultRef={resultWindow}
       input={
         <Form onSubmit={requestCalculation}>
-          {INPUTS.map(({ name, ...input }) => {
+          {INPUTS.map(({ name, labelKey, ...input }) => {
             const problem = problems[name];
             return (
               <DigitInput
                 key={name}
                 {...input}
+                label={t(labelKey)}
                 value={fields[name]}
-                problem={problem && PROBLEM_MESSAGES[problem]}
+                problem={problem && problemMessage(problem, t)}
                 onChange={(digits) => change(name, digits)}
               />
             );
           })}
           <Button type="submit" variant="primary">
-            Calcular <span aria-hidden="true">↵</span>
+            {t("form.calculate")} <span aria-hidden="true">↵</span>
           </Button>
         </Form>
       }

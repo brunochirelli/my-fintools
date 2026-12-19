@@ -451,6 +451,7 @@ describe("UC-002 step 2: entering the inputs", () => {
     };
 
     await tabTo(screen.getByRole("button", { name: "Tema escuro" }));
+    await tabTo(screen.getByRole("button", { name: "English" }));
     await tabTo(screen.getByRole("link", { name: "Capital necessário" }));
     await tabTo(screen.getByRole("link", { name: "Tempo até a meta" }));
     await tabTo(field.annualDividendYield());

@@ -1,0 +1,65 @@
+{
+  "app": {
+    "calculators": "Calculators"
+  },
+  "theme": {
+    "toLight": "Light theme",
+    "toDark": "Dark theme"
+  },
+  "language": {
+    "switchCode": "PT",
+    "switchLabel": "Português"
+  },
+  "window": {
+    "input": "INPUT.DAT",
+    "result": "RESULT.TXT"
+  },
+  "waiting": {
+    "prompt": "C:\\> waiting for calculation",
+    "hint": "Fill in the fields and press Calculate."
+  },
+  "form": {
+    "calculate": "Calculate"
+  },
+  "problem": {
+    "required": "Required field.",
+    "zero": "Enter a value greater than zero.",
+    "invalid": "Invalid value."
+  },
+  "duration": {
+    "year_one": "{{value}} year",
+    "year_other": "{{value}} years",
+    "month_zero": "{{value}} months",
+    "month_one": "{{value}} month",
+    "month_other": "{{value}} months",
+    "yearsAndMonths": "{{years}} and {{months}}",
+    "withTotal": "{{duration}} ({{total}})"
+  },
+  "timeToTarget": {
+    "title": "Time to target",
+    "annualRate": "Annual interest rate",
+    "target": "Target amount",
+    "monthlyInvestment": "Monthly investment",
+    "initialAmount": "Initial amount",
+    "estimateNotice": "Estimate based on the values entered, assuming a constant rate and monthly investment, with no inflation, taxes or fees. Not investment advice.",
+    "alreadyReached": "You already have the target amount.",
+    "beyondHorizon": "The target is not reached within 100 years.",
+    "ownMoney": "You invest",
+    "interest": "Interest",
+    "alongTheWay": "Along the way"
+  },
+  "requiredCapital": {
+    "title": "Required capital",
+    "annualDividendYield": "Annual dividend yield",
+    "targetMonthlyPassiveIncome": "Target monthly passive income",
+    "estimateNotice": "Estimate based on the values entered, assuming a constant dividend yield, with no inflation, taxes or fees. Not investment advice.",
+    "copy": "Copy value",
+    "copied": "Value copied.",
+    "copyFailed": "Could not copy the value."
+  },
+  "shareLink": {
+    "copy": "Copy link to this calculation",
+    "copied": "Link copied.",
+    "copyFailed": "Could not copy the link."
+  }
+}

@@ -1,9 +1,11 @@
 ---
 id: TASK-27
 title: Open in the browser's preferred language
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-19T10:13:27Z'
+updated_date: '2026-12-19T18:09:23Z'
 labels:
   - i18n
 milestone: m-2
@@ -28,3 +30,17 @@ An investor whose browser prefers English should not have to find the language s
 - [ ] #2 FR-017: with no language choice, Fintools opens in Portuguese (Brazil) when Portuguese comes first or when neither language is among the browser's preferred languages
 - [ ] #3 Opening a shareable link follows the same rule: the link carries no language
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Starting language in src/layout/useLanguage.ts startingLanguage(): kept choice, else first part of navigator.languages (pt or en), else pt; used by src/i18n.ts at init (UC-003 BR-002).
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Built in src/layout/useLanguage.ts. Chrome with en-US and nothing stored opened English.
+
+Tests: startingLanguage cases for BR-002 in src/layout/useLanguage.test.tsx.
+<!-- SECTION:NOTES:END -->

@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type { ReactNode, Ref } from "react";
 import { Window } from "./Window";
 import "./Calculator.css";
@@ -15,13 +16,14 @@ export function Calculator({
   result,
   resultRef,
 }: CalculatorProps) {
+  const { t } = useTranslation();
   return (
     <section className="calculator">
-      <Window title="ENTRADA.DAT">
+      <Window title={t("window.input")}>
         <h2 className="calculator-title">{title}</h2>
         {input}
       </Window>
-      <Window title="RESULTADO.TXT" ref={resultRef}>
+      <Window title={t("window.result")} ref={resultRef}>
         {result}
       </Window>
     </section>

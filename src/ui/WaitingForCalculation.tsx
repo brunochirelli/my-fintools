@@ -1,15 +1,17 @@
+import { useTranslation } from "react-i18next";
 import "./WaitingForCalculation.css";
 
 export function WaitingForCalculation() {
+  const { t } = useTranslation();
   return (
     <div className="waiting-for-calculation">
       <p className="waiting-for-calculation-prompt">
-        {"C:\\> aguardando cálculo"}
+        {t("waiting.prompt")}
         <span className="waiting-for-calculation-cursor" aria-hidden="true">
           _
         </span>
       </p>
-      <p>Preencha os campos e aperte Calcular.</p>
+      <p>{t("waiting.hint")}</p>
     </div>
   );
 }

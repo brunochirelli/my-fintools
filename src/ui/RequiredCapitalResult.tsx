@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import {
   copiedRequiredCapitalText,
   requiredCapitalText,
@@ -7,28 +8,26 @@ import { EstimateNotice } from "./EstimateNotice";
 import { Result } from "./Result";
 import { ResultValue } from "./ResultValue";
 
-// UC-002 BR-004: every required capital is shown with the estimate notice.
-const ESTIMATE_NOTICE =
-  "Estimativa com base nos valores informados, considerando rendimento de dividendos constante, sem inflação, impostos ou taxas. Não é recomendação de investimento.";
-
 export function RequiredCapitalResult({
   requiredCapital,
 }: {
   requiredCapital: bigint;
 }) {
+  const { t } = useTranslation();
   return (
     <Result
       actions={
         <CopyButton
-          label="Copiar valor"
+          label={t("requiredCapital.copy")}
           text={copiedRequiredCapitalText(requiredCapital)}
-          copiedMessage="Valor copiado."
-          failedMessage="Não foi possível copiar o valor."
+          copiedMessage={t("requiredCapital.copied")}
+          failedMessage={t("requiredCapital.copyFailed")}
         />
       }
     >
       <ResultValue>{requiredCapitalText(requiredCapital)}</ResultValue>
-      <EstimateNotice>{ESTIMATE_NOTICE}</EstimateNotice>
+      {/* UC-002 BR-004: every required capital is shown with the estimate notice. */}
+      <EstimateNotice>{t("requiredCapital.estimateNotice")}</EstimateNotice>
     </Result>
   );
 }

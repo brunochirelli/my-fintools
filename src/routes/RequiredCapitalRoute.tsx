@@ -1,6 +1,7 @@
 import { parseAsString, useQueryStates } from "nuqs";
 import { useRef, useState, type FormEvent } from "react";
 import { flushSync } from "react-dom";
+import { useTranslation } from "react-i18next";
 import { requiredCapital } from "../calc/requiredCapital";
 import {
   checkRequiredCapitalInputs,
@@ -17,7 +18,7 @@ import { Form } from "../ui/Form";
 import { RequiredCapitalResult } from "../ui/RequiredCapitalResult";
 import { WaitingForCalculation } from "../ui/WaitingForCalculation";
 import { normalizeDigits } from "../utils/digits";
-import { PROBLEM_MESSAGES } from "../utils/problemMessages";
+import { problemMessage } from "../utils/problemMessages";
 import { isBelowFold } from "../utils/isBelowFold";
 
 const EMPTY: RequiredCapitalFields = {
@@ -28,7 +29,7 @@ const EMPTY: RequiredCapitalFields = {
 const INPUTS: {
   name: RequiredCapitalField;
   id: string;
-  label: string;
+  labelKey: string;
   maxDigits: number;
   prefix?: string;
   suffix?: string;
@@ -36,14 +37,14 @@ const INPUTS: {
   {
     name: "annualDividendYield",
     id: "annual-dividend-yield",
-    label: "Rendimento anual de dividendos",
+    labelKey: "requiredCapital.annualDividendYield",
     maxDigits: RATE_MAX_DIGITS,
     suffix: "%",
   },
   {
     name: "targetMonthlyPassiveIncome",
     id: "target-monthly-passive-income",
-    label: "Renda passiva mensal desejada",
+    labelKey: "requiredCapital.targetMonthlyPassiveIncome",
     maxDigits: AMOUNT_MAX_DIGITS,
     prefix: "R$",
   },
@@ -93,6 +94,7 @@ function openLink(link: RawRequiredCapitalFields): CalculatorState {
 }
 
 export function RequiredCapitalRoute() {
+  const { t } = useTranslation();
   const [link, setLink] = useQueryStates(LINK_KEYS, { urlKeys: LINK_URL_KEYS });
   const [{ fields, problems, result }, setState] = useState<CalculatorState>(
     () => openLink(link),
@@ -126,24 +128,25 @@ export function RequiredCapitalRoute() {
 
   return (
     <Calculator
-      title="Capital necessário"
+      title={t("requiredCapital.title")}
       resultRef={resultWindow}
       input={
         <Form onSubmit={requestCalculation}>
-          {INPUTS.map(({ name, ...input }) => {
+          {INPUTS.map(({ name, labelKey, ...input }) => {
             const problem = problems[name];
             return (
               <DigitInput
                 key={name}
                 {...input}
+                label={t(labelKey)}
                 value={fields[name]}
-                problem={problem && PROBLEM_MESSAGES[problem]}
+                problem={problem && problemMessage(problem, t)}
                 onChange={(digits) => change(name, digits)}
               />
             );
           })}
           <Button type="submit" variant="primary">
-            Calcular <span aria-hidden="true">↵</span>
+            {t("form.calculate")} <span aria-hidden="true">↵</span>
           </Button>
         </Form>
       }

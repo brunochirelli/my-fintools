@@ -106,15 +106,15 @@ slices:
       Choose the language:
         - name: Open in English or Portuguese (Brazil) from the browser's preferred languages
           details: use case to be specified
-          status: planned
+          status: in-progress
           tags: [FR-017, TASK-27]
         - name: Switch every text between Portuguese (Brazil) and English with one click
           details: use case to be specified
-          status: planned
+          status: in-progress
           tags: [FR-016, NFR-009, TASK-26]
         - name: Keep the language choice for the next visit
           details: use case to be specified
-          status: planned
+          status: in-progress
           tags: [FR-018, TASK-28]
 notes: |
   How this map fits AIUP and Backlog.md:

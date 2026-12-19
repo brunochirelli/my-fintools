@@ -380,6 +380,7 @@ describe("UC-001 Calculate Time to Target: entering the inputs", () => {
 
     const order = [
       screen.getByRole("button", { name: "Tema escuro" }),
+      screen.getByRole("button", { name: "English" }),
       screen.getByRole("link", { name: "Capital necessário" }),
       screen.getByRole("link", { name: "Tempo até a meta" }),
       field.annualRate(),

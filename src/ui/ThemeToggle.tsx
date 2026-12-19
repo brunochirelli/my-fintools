@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type { Theme } from "../utils/theme";
 import { Button } from "./Button";
 
@@ -12,7 +13,8 @@ const MOON =
   "M3 0h3v1H3zM1 1h4v1H1zM1 2h3v1H1zM0 3h4v2H0zM0 5h5v1H0zM8 5h1v1H8zM1 6h8v1H1zM1 7h7v1H1zM3 8h3v1H3z";
 
 export function ThemeToggle({ theme, onToggle }: ThemeToggleProps) {
-  const label = theme === "dark" ? "Tema claro" : "Tema escuro";
+  const { t } = useTranslation();
+  const label = theme === "dark" ? t("theme.toLight") : t("theme.toDark");
 
   return (
     <Button variant="icon" aria-label={label} title={label} onClick={onToggle}>
