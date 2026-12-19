@@ -145,7 +145,7 @@ The calculation horizon is 1,200 months (100 years). When the invested amount do
 
 ### BR-006: Display of the Time to Target
 
-Years are the time to target divided by 12, rounded down; months are the remainder. Both are shown in Portuguese (Brazil) with singular and plural forms, followed by the total months, e.g. "12 anos e 3 meses (147 meses)" or "1 ano e 1 mês (13 meses)". A part that is 0 is left out ("2 anos (24 meses)"). A time to target under 12 months is shown as months only, without the total ("5 meses"). A time to target of 0 months follows BR-004.
+Years are the time to target divided by 12, rounded down; months are the remainder. Both are shown in the current language (UC-003 BR-001) with singular and plural forms, followed by the total months; in Portuguese (Brazil), e.g. "12 anos e 3 meses (147 meses)" or "1 ano e 1 mês (13 meses)". A part that is 0 is left out ("2 anos (24 meses)"). A time to target under 12 months is shown as months only, without the total ("5 meses"). A time to target of 0 months follows BR-004. The English forms are in UC-003 BR-008.
 
 ### BR-007: Estimate Notice
 

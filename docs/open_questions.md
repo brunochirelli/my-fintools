@@ -497,3 +497,64 @@ BR-009 used to clear the inputs from the shareable link when a result was cleare
 calculation to survive in the address, and OQ-032 says an input changed without a request is not kept. The answer
 applies to UC-002 BR-007 as well. Readings: (a) as assumed; (b) the address is cleared as before, so a switch after an
 edit loses the last calculation; (c) the address follows the changed input at once, which OQ-032 excludes.
+
+## OQ-036: Which browser languages open English, and which open Portuguese (Brazil)?
+
+**Element:** UC-003 BR-002  
+**Raised by:** /use-case-spec, 2026-12-19  
+**Blocking:** No  
+**Status:** Resolved  
+**Assumed:** Every regional variant counts as its language: "en", "en-US" or "en-GB" open English, and "pt", "pt-BR" or "pt-PT" open Portuguese (Brazil); the first of the two among the browser's preferred languages wins, and Portuguese (Brazil) opens when neither is there.  
+
+FR-017 names English and Portuguese but not their regional variants. Readings: (a) as assumed; (b) only "pt-BR"
+counts as Portuguese, so a browser that prefers "pt-PT" and then English opens English; (c) only exact "en" and
+"pt-BR" tags count.
+
+**Answer:** use the first part and generalize it, "pt" for "pt-PT, pt or pt-BR" with Portuguese Brazil being the default.  
+**Answered by:** Bruno Chirelli, 2026-12-19  
+**Resolved in:** UC-003 BR-002  
+
+## OQ-037: How is the language switch labelled?
+
+**Element:** UC-003 BR-006  
+**Raised by:** /use-case-spec, 2026-12-19  
+**Blocking:** No  
+**Status:** Resolved  
+**Assumed:** The switch names the language it switches to, in that language: "English" while Portuguese (Brazil) is shown, "Português" while English is shown.  
+
+Readings: (a) as assumed; (b) short codes "EN" and "PT"; (c) both languages are shown and the current one is
+marked.
+
+**Answer:** short codes like the dark/light switcher  
+**Answered by:** Bruno Chirelli, 2026-12-19  
+**Resolved in:** UC-003 BR-006  
+
+## OQ-038: What happens when the browser refuses to keep the language choice?
+
+**Element:** UC-003 A2  
+**Raised by:** /use-case-spec, 2026-12-19  
+**Blocking:** No  
+**Status:** Resolved  
+**Assumed:** The chosen language holds until the page is closed, without a message, as the theme choice does under ADR-003; the next visit follows BR-002 again.  
+
+FR-018 assumes the browser keeps the choice; private windows and blocked storage do not. Readings: (a) as assumed;
+(b) the investor is told that the choice will not be remembered.
+
+**Answer:** browser should keep the choice between sessions  
+**Answered by:** Bruno Chirelli, 2026-12-19 (confirmed: keep A2 as assumed; the main scenario keeps the choice between sessions)  
+**Resolved in:** UC-003 A2, UC-003 BR-004  
+
+## OQ-039: Does a total of months keep the pt-BR digit grouping in English?
+
+**Element:** UC-003 BR-008  
+**Raised by:** /use-case-spec, 2026-12-19  
+**Blocking:** No  
+**Status:** Resolved  
+**Assumed:** Yes: in English a total of 1,000 months or more reads "(1.200 months)", because C-003 keeps the pt-BR number format in both languages.  
+
+Only totals from 1,000 to 1,200 months are affected. Readings: (a) as assumed; (b) English totals use no grouping,
+"(1200 months)"; (c) English grouping, "(1,200 months)", which C-003 excludes.
+
+**Answer:** keep assumed for now  
+**Answered by:** Bruno Chirelli, 2026-12-19  
+**Resolved in:** UC-003 BR-008  

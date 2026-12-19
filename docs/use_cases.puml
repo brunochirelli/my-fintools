@@ -5,18 +5,25 @@ actor "Investor Saving for an Asset" as assetInvestor
 actor "Investor Planning for Retirement" as retirementInvestor
 
 rectangle "Fintools" {
-    usecase "UC-001\nCalculate Time to Target" as UC001
-    usecase "UC-002\nCalculate Required Capital" as UC002
+    usecase "UC-001\nCalculate Time to Target" as UC001 #PaleTurquoise
+    usecase "UC-002\nCalculate Required Capital" as UC002 #PaleTurquoise
+    usecase "UC-003\nChoose Language" as UC003
 }
 
 assetInvestor --> UC001
 retirementInvestor --> UC002
 retirementInvestor --> UC001
+assetInvestor --> UC003
+retirementInvestor --> UC003
 
 note right of UC002
   The investor copies the required capital
   (FR-009) and pastes it as the target
   amount of UC-001.
 end note
+
+legend right
+  |<#PaleTurquoise>| Status: Approved |
+endlegend
 
 @enduml
