@@ -1,6 +1,6 @@
 import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { createMemoryRouter } from "react-router";
+import { createBrowserRouter, createMemoryRouter } from "react-router";
 import { RouterProvider } from "react-router/dom";
 import { routes } from "../router";
 
@@ -540,5 +540,99 @@ describe("UC-001 A6/A7: copying the shareable link", () => {
     expect(
       screen.getByText("Não foi possível copiar o link."),
     ).toBeInTheDocument();
+  });
+});
+
+const open = (user: ReturnType<typeof userEvent.setup>, calculator: string) =>
+  user.click(screen.getByRole("link", { name: calculator }));
+
+// A switch must move window.location as the browser does, because nuqs reads the inputs from it; the memory
+// router leaves it where it was, so a link that dropped the query string would go unnoticed.
+function renderInBrowser(url = PATH) {
+  window.history.replaceState(null, "", url);
+  const router = createBrowserRouter(routes);
+  const user = userEvent.setup();
+  render(<RouterProvider router={router} />);
+  return { user };
+}
+
+describe("UC-001 A8: calculator returned to", () => {
+  it("UC-001 A8/BR-014: switching keeps the last request of both calculators in the address, and returning calculates again", async () => {
+    const { user } = renderInBrowser(`${PATH}?rendimento=600&renda=500000`);
+    await enter(user, {
+      annualRate: "1200",
+      target: "10000000",
+      monthlyInvestment: "100000",
+      initialAmount: "0",
+    });
+    await request(user);
+    await waitFor(() => expect(query()).toMatchObject({ meta: "10000000" }));
+
+    await open(user, "Capital necessário");
+    expect(query()).toEqual({
+      taxa: "1200",
+      meta: "10000000",
+      aporte: "100000",
+      inicial: "0",
+      rendimento: "600",
+      renda: "500000",
+    });
+    expect(result()).toHaveTextContent("R$ 1.000.000,00");
+
+    await open(user, "Tempo até a meta");
+    expect(field.annualRate()).toHaveValue("12,00");
+    expect(field.target()).toHaveValue("100.000,00");
+    expect(field.monthlyInvestment()).toHaveValue("1.000,00");
+    expect(field.initialAmount()).toHaveValue("0,00");
+    expect(result()).toHaveTextContent("5 anos e 11 meses (71 meses)");
+    expect(result()).toHaveTextContent(ESTIMATE_NOTICE);
+  });
+
+  it("UC-001 A8/BR-014: an input changed without a request is not kept, so returning shows the last request", async () => {
+    const { user } = renderInBrowser(
+      `${PATH}?taxa=1200&meta=10000000&aporte=100000&inicial=0`,
+    );
+    await enter(user, { target: "20000000" });
+
+    await open(user, "Capital necessário");
+    await open(user, "Tempo até a meta");
+
+    expect(field.target()).toHaveValue("100.000,00");
+    expect(result()).toHaveTextContent("5 anos e 11 meses (71 meses)");
+  });
+
+  it("UC-001 BR-014/BR-008: switching to this calculator when the address holds only the other one's inputs opens it empty", async () => {
+    const { user } = renderInBrowser(
+      "/capital-necessario?rendimento=600&renda=500000",
+    );
+
+    await open(user, "Tempo até a meta");
+
+    for (const input of Object.values(field)) {
+      expect(input()).toHaveValue("");
+      expect(input()).not.toHaveAttribute("aria-invalid");
+    }
+    expect(result()).not.toBeInTheDocument();
+  });
+
+  it("UC-001 A8/BR-014: a last request with an invalid input returns with that input marked and no result", async () => {
+    const { user } = renderInBrowser();
+    await enter(user, {
+      annualRate: "1200",
+      target: "0",
+      monthlyInvestment: "100000",
+      initialAmount: "0",
+    });
+    await request(user);
+    await waitFor(() => expect(query()).toMatchObject({ meta: "0" }));
+
+    await open(user, "Capital necessário");
+    await open(user, "Tempo até a meta");
+
+    expect(field.target()).toHaveAccessibleDescription(
+      "Informe um valor maior que zero.",
+    );
+    expect(field.annualRate()).toHaveValue("12,00");
+    expect(result()).not.toBeInTheDocument();
   });
 });
