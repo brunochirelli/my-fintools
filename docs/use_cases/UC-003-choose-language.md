@@ -7,7 +7,7 @@
 **Primary Actor:** Investor Saving for an Asset, Investor Planning for Retirement  
 **Goal:** The investor reads every text of Fintools in Portuguese (Brazil) or English, whichever they read best, so they understand the calculators and their results.  
 **Trigger:** The investor opens Fintools.  
-**Status:** Draft
+**Status:** Reviewed
 
 **Requirements:** [FR-016, FR-017, FR-018, NFR-005, NFR-006, NFR-007, NFR-009, C-003, C-005](../requirements.md)  
 **Layers:** UI

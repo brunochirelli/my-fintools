@@ -16,7 +16,7 @@ column from the integration layer up, and `/use-case-coverage` searches for the 
 | Client      | –                                                                                                       | –     | –          | –                                     |
 | Service     | TypeScript calculation module (pure functions, runs in the browser), Zod 4 input schemas, Vitest        | –     | –          | `src/calc/`                           |
 | API         | –                                                                                                       | –     | –          | –                                     |
-| UI          | React 19 + Vite + TypeScript single-page app, React Router 8, nuqs 2, Vitest + Testing Library          | –     | –          | `src/layout/`, `src/routes/`, `src/ui/`, `src/utils/` |
+| UI          | React 19 + Vite + TypeScript single-page app, React Router 8, nuqs 2, i18next + react-i18next, Vitest + Testing Library | –     | –          | `src/layout/`, `src/routes/`, `src/ui/`, `src/utils/`, `src/locales/` |
 | E2E         | Playwright (Chromium, Firefox, WebKit)                                                                  | –     | –          | `e2e/`                                |
 
 **Integration layer:**
@@ -67,11 +67,21 @@ were not chosen, because their skills build on an API layer.
 | nuqs         | 2.x (2.10.3)  | Search-param state: the calculator inputs live in the page address (FR-010, C-005), through the `nuqs/adapters/react-router/v8` adapter |
 | Zod          | 4.x (4.6.7)   | Input validation: the schemas of the calculator inputs (BR-001, FR-008)                            |
 | Fontsource   | 5.x           | Self-hosted fonts, Pixelify Sans and IBM Plex Mono, so that no font request leaves the app (NFR-007)   |
+| i18next      | 27.x (27.2.15) | Texts in Portuguese (Brazil) and English (FR-016, C-003, UC-003); current on 2026-12-19                |
+| react-i18next | 18.x (18.0.3) | The React binding of i18next: components read their texts in the current language; current on 2026-12-19 |
 
 The Zod schemas are part of the calculation module, because the input rules are business rules. The UI only maps a
 failed check to the message shown at its field. The UI never stores inputs in `localStorage`, `sessionStorage`,
 or cookies (C-005). Besides the page address, the only state that outlives a render is the theme choice, kept in
 `localStorage` (ADR-003).
+
+**Texts in two languages.** Every text the investor reads comes from a JSON file per language, bundled into the
+app: `src/locales/pt.json` for Portuguese (Brazil) and `src/locales/en.json` for English. The language codes are
+`pt` and `en`, the first part of a browser language (UC-003 BR-002); `pt` is the default and the fallback. Both files
+are in the bundle, so the first paint is already in the right language and no text request leaves the app (NFR-007).
+Only words are translated: amounts and rates keep the pt-BR formatting of `src/utils/` in both languages (C-003,
+UC-003 BR-001). How the starting language is detected and where the language choice is kept are left to TASK-27 and
+TASK-28; keeping the choice in browser storage needs its own decision first (ADR-003).
 
 **E2E covers the browsers of C-002.** Playwright runs Chromium, Firefox, and WebKit (Safari's engine) at a desktop
 viewport and at a 360 CSS px mobile viewport (NFR-005).

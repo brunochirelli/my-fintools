@@ -7,7 +7,7 @@ actor "Investor Planning for Retirement" as retirementInvestor
 rectangle "Fintools" {
     usecase "UC-001\nCalculate Time to Target" as UC001 #PaleTurquoise
     usecase "UC-002\nCalculate Required Capital" as UC002 #PaleTurquoise
-    usecase "UC-003\nChoose Language" as UC003
+    usecase "UC-003\nChoose Language" as UC003 #LightBlue
 }
 
 assetInvestor --> UC001
@@ -23,6 +23,7 @@ note right of UC002
 end note
 
 legend right
+  |<#LightBlue>| Status: Reviewed |
   |<#PaleTurquoise>| Status: Approved |
 endlegend
 
