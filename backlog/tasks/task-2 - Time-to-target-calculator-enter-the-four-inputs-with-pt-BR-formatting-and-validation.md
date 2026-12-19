@@ -7,7 +7,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-09T08:11:51Z'
-updated_date: '2026-12-10T08:04:57Z'
+updated_date: '2026-12-19T09:40:58Z'
 labels:
   - UC-001
   - R1
@@ -16,7 +16,7 @@ dependencies:
   - TASK-1
 documentation:
   - docs/use_cases/UC-001-calculate-time-to-target.md
-  - docs/fintools.storymap.md
+  - docs/storymap.yml
 priority: high
 type: feature
 ordinal: 2000

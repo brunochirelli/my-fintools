@@ -17,6 +17,20 @@ Every implementation task should follow the Backlog.md workflow and guidelines, 
 
 - Implement the smallest change that meets the acceptance criteria. Before adding a new hook, mapping module, abstraction or decision record, describe it in 2-3 sentences and wait for approval.
 
+## Story map
+
+[docs/storymap.yml](./docs/storymap.yml) is the plan of the releases, published at https://storymaps.io/u7351pqr. Slices are Backlog milestones, cards are use case steps or alternative flows tagged with their UC, FR and TASK ids, and a card's status follows its task (To Do = planned, In Progress = in-progress, Done = done). The `notes` of the map hold the full conventions. Commands are in the README.
+
+When planning a release, a use case or new tasks, agree on the story map before implementation starts:
+
+1. Run `npx storymaps pull -f docs/storymap.yml --yes`, because the map may have been edited in the browser.
+2. Change the map to show what the next releases will deliver: new cards with status `planned`, in the slice of their milestone, or in a new slice for a new milestone.
+3. Run `npm run storymap:validate` and show the user `npx storymaps diff docs/storymap.yml`.
+4. Wait for the user to agree on the map. Then create or update the Backlog milestones and tasks to match it, and add the TASK ids to the cards.
+5. Push with `npx storymaps push -f docs/storymap.yml` only after the user agrees, because the push publishes the map.
+
+When a task changes status, update the status of its cards in the same change.
+
 <!-- BACKLOG.MD GUIDELINES START -->
 <!-- backlog.md-instructions-version: 1.57.4 -->
 

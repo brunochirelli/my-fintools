@@ -28,3 +28,14 @@ The app runs at http://localhost:5173.
 
 The stack, the layers and every command are recorded in [docs/architecture/stack.md](docs/architecture/stack.md).
 The reason for this stack is in [ADR-001](docs/architecture/decisions/ADR-001-static-react-spa-with-in-browser-calculation-module.md).
+
+## Story map
+
+[docs/storymap.yml](docs/storymap.yml) maps the use cases and the Backlog tasks onto the user's journey, one slice per
+milestone. It uses the [Storymaps CLI](https://storymaps.io/developers), installed as a dev dependency.
+
+| Purpose                     | Command                                                                                   |
+| --------------------------- | ----------------------------------------------------------------------------------------- |
+| Check the map file          | `npm run storymap:validate`                                                               |
+| Show progress per slice     | `npm run storymap:status`                                                                 |
+| Any other Storymaps command | `npx storymaps <command> --help` shows whether the file goes after `-f` or as an argument |

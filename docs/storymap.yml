@@ -1,0 +1,106 @@
+name: Fintools
+id: u7351pqr
+users:
+  - name: Investor Planning for Retirement
+    step: Enter income and yield
+  - name: Investor Saving for an Asset
+    step: Enter the four inputs
+activities:
+  - name: Work out how much I need
+    step: Enter income and yield
+  - name: Find out when I'll get there
+    step: Enter the four inputs
+  - name: Share or keep the link
+    step: Share by link
+steps:
+  - Enter income and yield
+  - Get the required capital
+  - Copy the required capital
+  - Enter the four inputs
+  - Get the time to target
+  - See the path to the target
+  - Share by link
+  - Switch calculators
+slices:
+  - name: R1
+    goal: An investor who knows an asset's price gets a time to target without a spreadsheet (milestone m-0, UC-001).
+    cards:
+      Enter the four inputs:
+        - name: Enter rate, target, monthly and initial amount in pt-BR format
+          details: UC-001 step 1
+          status: done
+          tags: [UC-001, FR-001, TASK-2]
+        - name: Mark an invalid input at its field
+          details: UC-001 A2
+          status: done
+          tags: [UC-001, FR-008, TASK-2]
+      Get the time to target:
+        - name: Show the time to target in years and months and in total months
+          details: UC-001 steps 2-5
+          status: done
+          tags: [UC-001, FR-001, FR-002, FR-003, FR-004, FR-007, TASK-3]
+        - name: Say when the target is already reached or out of the 100-year horizon
+          details: UC-001 A3, A4
+          status: done
+          tags: [UC-001, TASK-3]
+        - name: Clear the result when an input changes
+          details: UC-001 A5
+          status: done
+          tags: [UC-001, TASK-4]
+      See the path to the target:
+        - name: Show the invested amount at five points up to the target
+          details: UC-001 step 7
+          status: done
+          tags: [UC-001, FR-011, TASK-13]
+        - name: Split the amount into own money and interest earned
+          details: UC-001 step 6
+          status: done
+          tags: [UC-001, FR-012, TASK-13]
+      Share by link:
+        - name: Open a shareable link and get the same time to target
+          details: UC-001 A1
+          status: done
+          tags: [UC-001, FR-010, TASK-4]
+        - name: Copy the shareable link
+          details: UC-001 A6, A7
+          status: done
+          tags: [UC-001, FR-013, TASK-13]
+  - name: R2
+    goal: An investor goes from a target monthly passive income to a time to target using both calculators in sequence (milestone m-1, UC-002).
+    cards:
+      Enter income and yield:
+        - name: Enter the dividend yield and the target monthly passive income
+          details: UC-002 steps 1-2, A2
+          status: done
+          tags: [UC-002, FR-005, FR-008, TASK-5]
+      Get the required capital:
+        - name: Show the required capital with the estimate notice
+          details: UC-002 steps 3-7
+          status: done
+          tags: [UC-002, FR-005, FR-007, TASK-5]
+        - name: Clear the result when an input changes
+          details: UC-002 A4
+          status: done
+          tags: [UC-002, TASK-7]
+      Copy the required capital:
+        - name: Copy the required capital as 1234567,89 for the time calculator
+          details: UC-002 A3, A5
+          status: done
+          tags: [UC-002, FR-009, TASK-6]
+      Share by link:
+        - name: Open a shareable link and get the same required capital
+          details: UC-002 A1
+          status: done
+          tags: [UC-002, FR-010, TASK-7]
+      Switch calculators:
+        - name: Keep both calculators' inputs when switching and restore them on return
+          details: UC-001 A8, UC-002 A6
+          status: in-progress
+          tags: [UC-001, UC-002, FR-014, FR-015, TASK-24]
+notes: |
+  How this map fits AIUP and Backlog.md:
+  - Users are the actors of docs/use_cases.puml.
+  - Slices are Backlog milestones (R1 = m-0, R2 = m-1).
+  - Each card is a behaviour from a use case step or alternative flow. Its details name the step or flow, and its tags name the UC, FR and TASK ids.
+  - A card's status follows its Backlog task: To Do = planned, In Progress = in-progress, Done = done. Done means done in the real product.
+  - The specifications in docs/ and the tasks in backlog/ are the source of truth. Change them first, then this map.

@@ -14,7 +14,9 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "prepare": "husky",
-    "check": "npm run lint && npm run format:check && npm run build && npm test"
+    "check": "npm run lint && npm run format:check && npm run build && npm test",
+    "storymap:validate": "storymaps validate docs/storymap.yml",
+    "storymap:status": "storymaps status -f docs/storymap.yml"
   },
   "dependencies": {
     "@fontsource/ibm-plex-mono": "^5.3.2",
@@ -45,6 +47,7 @@
     "jsdom": "^29.1.1",
     "lint-staged": "^17.7.0",
     "prettier": "^3.10.3",
+    "storymaps": "^1.5.0",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
     "typescript-eslint": "^8.75.0",
     "vite": "^8.4.2",
